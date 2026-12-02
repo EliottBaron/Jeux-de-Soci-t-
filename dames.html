@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dames - Règles de jeux</title>
+
+    <style>
+
+        :root {
+            --fond: #f3ead8;
+            --marron: #3b271c;
+            --marron-clair: #654936;
+            --creme: #fffaf0;
+            --dore: #c89b3c;
+            --dore-clair: #e4c77d;
+            --texte: #2b211b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--fond);
+            color: var(--texte);
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background-color: var(--marron);
+            color: white;
+            padding: 18px 30px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .menu-bouton {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .menu-bouton span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background-color: white;
+            margin: 5px 0;
+            border-radius: 5px;
+        }
+
+        .menu {
+            display: none;
+
+            position: absolute;
+            right: 25px;
+            top: 70px;
+
+            background-color: var(--creme);
+
+            width: 190px;
+
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+
+            border-radius: 10px;
+
+            overflow: hidden;
+
+            z-index: 10;
+        }
+
+        .menu a {
+            display: block;
+
+            padding: 14px 18px;
+
+            color: var(--texte);
+
+            text-decoration: none;
+
+            font-weight: bold;
+        }
+
+        .menu a:hover {
+            background-color: var(--dore-clair);
+        }
+
+        .contenu {
+            max-width: 950px;
+
+            margin: 40px auto;
+
+            padding: 0 20px;
+        }
+
+        h1 {
+            text-align: center;
+
+            color: var(--marron);
+
+            font-size: 40px;
+
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            color: var(--marron);
+
+            font-size: 27px;
+
+            margin-top: 0;
+        }
+
+        h3 {
+            color: var(--marron-clair);
+
+            font-size: 21px;
+        }
+
+        p,
+        li {
+            font-size: 18px;
+
+            line-height: 1.7;
+        }
+
+        .bloc {
+            background-color: var(--creme);
+
+            padding: 28px;
+
+            margin-bottom: 25px;
+
+            border-radius: 15px;
+
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .important {
+            border-left: 6px solid var(--dore);
+        }
+
+        .etape {
+            background-color: #f8efdf;
+
+            padding: 18px;
+
+            margin: 15px 0;
+
+            border-radius: 10px;
+        }
+
+        .numero {
+            color: var(--dore);
+
+            font-weight: bold;
+        }
+
+        .case {
+            display: inline-block;
+
+            padding: 12px 18px;
+
+            margin: 5px;
+
+            border-radius: 8px;
+
+            font-weight: bold;
+
+            border: 2px solid var(--marron);
+        }
+
+        .claire {
+            background-color: #f3ead8;
+        }
+
+        .foncee {
+            background-color: #654936;
+
+            color: white;
+        }
+
+        .retour {
+            display: inline-block;
+
+            margin-top: 10px;
+
+            padding: 13px 22px;
+
+            background-color: var(--marron);
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 8px;
+
+            font-weight: bold;
+        }
+
+        .retour:hover {
+            background-color: var(--marron-clair);
+        }
+
+        footer {
+            margin-top: 50px;
+
+            background-color: var(--marron);
+
+            color: white;
+
+            text-align: center;
+
+            padding: 20px;
+        }
+
+        @media (max-width: 800px) {
+
+            h1 {
+                font-size: 32px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            p,
+            li {
+                font-size: 16px;
+            }
+
+            .contenu {
+                margin-top: 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <div class="logo">
+        🎲 Règles de jeux
+    </div>
+
+
+    <button
+        class="menu-bouton"
+        onclick="ouvrirMenu()">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </button>
+
+</header>
+
+
+
+<div class="menu" id="menu">
+
+    <a href="index.html">
+        Accueil
+    </a>
+
+    <a href="index.html#jeux">
+        Tous les jeux
+    </a>
+
+    <a href="a-propos.html">
+        À propos
+    </a>
+
+</div>
+
+
+
+<main class="contenu">
+
+
+<h1>⚫⚪ Les Dames</h1>
+
+
+
+<!-- =========================
+     BUT DU JEU
+========================= -->
+
+<div class="bloc">
+
+    <h2>🎯 1. But du jeu</h2>
+
+    <p>
+
+        Le jeu de dames se joue à deux joueurs.
+
+    </p>
+
+    <p>
+
+        Chaque joueur contrôle ses propres pièces
+        et doit essayer de capturer les pièces
+        de son adversaire.
+
+    </p>
+
+    <p>
+
+        Le but est de faire en sorte que
+        l'adversaire n'ait plus aucune possibilité
+        de jouer.
+
+    </p>
+
+    <p>
+
+        Cela peut arriver de deux façons :
+
+    </p>
+
+    <ul>
+
+        <li>
+            toutes les pièces adverses sont capturées ;
+        </li>
+
+        <li>
+            les pièces restantes de l'adversaire
+            ne peuvent plus effectuer de mouvement.
+        </li>
+
+    </ul>
+
+</div>
+
+
+
+<!-- =========================
+     MATÉRIEL
+========================= -->
+
+<div class="bloc">
+
+    <h2>🎲 2. Matériel</h2>
+
+    <p>
+
+        Le jeu de dames international utilise :
+
+    </p>
+
+    <ul>
+
+        <li>
+            un damier de <strong>10 × 10 cases</strong> ;
+        </li>
+
+        <li>
+            <strong>20 pions</strong> pour chaque joueur.
+        </li>
+
+    </ul>
+
+    <p>
+
+        Seules les cases foncées du damier
+        sont utilisées pour jouer.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     DAMIER
+========================= -->
+
+<div class="bloc">
+
+    <h2>⬛ 3. Les cases du damier</h2>
+
+    <p>
+
+        Le damier possède des cases claires
+        et des cases foncées.
+
+    </p>
+
+    <p>
+
+        Les pièces se déplacent uniquement
+        sur les <strong>cases foncées</strong>.
+
+    </p>
+
+    <div class="case foncee">
+        Case jouable
+    </div>
+
+    <div class="case claire">
+        Case non jouable
+    </div>
+
+    <p>
+
+        Une pièce ne peut donc jamais
+        se déplacer sur une case claire.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     MISE EN PLACE
+========================= -->
+
+<div class="bloc">
+
+    <h2>🏁 4. Mise en place</h2>
+
+    <p>
+
+        Chaque joueur possède 20 pions.
+
+    </p>
+
+    <p>
+
+        Les pions sont placés sur les cases
+        foncées des <strong>quatre premières
+        rangées</strong> de chaque côté.
+
+    </p>
+
+    <p>
+
+        Les deux joueurs ont donc chacun
+        une zone de départ de 20 cases.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            Entre les deux camps se trouve
+            une zone centrale libre.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     TYPES DE PIECES
+========================= -->
+
+<div class="bloc important">
+
+    <h2>⚫ 5. Les deux types de pièces</h2>
+
+    <p>
+
+        Il existe principalement deux états
+        pour une pièce :
+
+    </p>
+
+    <h3>⚫ Le pion</h3>
+
+    <p>
+
+        C'est la pièce normale avec laquelle
+        la partie commence.
+
+    </p>
+
+    <h3>👑 La dame</h3>
+
+    <p>
+
+        Un pion qui atteint la dernière rangée
+        du côté adverse devient une dame.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     DÉPLACEMENT PION
+========================= -->
+
+<div class="bloc">
+
+    <h2>↗️ 6. Déplacement d'un pion</h2>
+
+    <p>
+
+        Un pion se déplace en diagonale,
+        sur une case foncée libre.
+
+    </p>
+
+    <p>
+
+        Dans le jeu de dames international,
+        un pion avance normalement
+        d'une seule case à la fois.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            Le pion se déplace donc :
+
+            <strong>↗️ ou ↖️</strong>
+
+        </p>
+
+    </div>
+
+    <p>
+
+        Il ne peut pas avancer tout droit
+        et ne peut pas se déplacer
+        horizontalement.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     DÉPLACEMENT ARRIERE
+========================= -->
+
+<div class="bloc">
+
+    <h2>↩️ 7. Déplacement en arrière</h2>
+
+    <p>
+
+        Pour un simple déplacement,
+        un pion se déplace vers l'avant.
+
+    </p>
+
+    <p>
+
+        Cependant, pour effectuer une
+        <strong>prise</strong>, un pion peut
+        capturer dans les deux directions,
+        y compris vers l'arrière.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     PRISE
+========================= -->
+
+<div class="bloc important">
+
+    <h2>⚔️ 8. Comment capturer une pièce ?</h2>
+
+    <p>
+
+        Pour capturer un pion adverse,
+        ton pion doit se trouver à côté
+        de celui-ci sur une diagonale.
+
+    </p>
+
+    <p>
+
+        La case située juste derrière
+        la pièce adverse doit être libre.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            Exemple :
+
+        </p>
+
+        <p>
+
+            ⚫ = ton pion
+
+        </p>
+
+        <p>
+
+            🔴 = pion adverse
+
+        </p>
+
+        <p>
+
+            ⬛ = case libre
+
+        </p>
+
+        <p>
+
+            Ton pion saute par-dessus
+            le pion adverse et arrive
+            sur la case libre située derrière.
+
+        </p>
+
+    </div>
+
+    <p>
+
+        La pièce adverse est alors retirée
+        du damier.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     PRISE OBLIGATOIRE
+========================= -->
+
+<div class="bloc important">
+
+    <h2>⚠️ 9. La prise est obligatoire</h2>
+
+    <p>
+
+        Dans les dames internationales,
+        lorsqu'un joueur possède au moins
+        une possibilité de capture,
+        il doit effectuer une prise.
+
+    </p>
+
+    <p>
+
+        Il ne peut donc pas choisir
+        un simple déplacement à la place.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            <strong>
+
+                S'il existe une prise possible :
+                tu dois prendre.
+
+            </strong>
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     PLUSIEURS PRISES
+========================= -->
+
+<div class="bloc important">
+
+    <h2>⚔️ 10. Les prises multiples</h2>
+
+    <p>
+
+        Une pièce peut parfois capturer
+        plusieurs pièces adverses pendant
+        le même tour.
+
+    </p>
+
+    <p>
+
+        Après une première prise,
+        on regarde si la même pièce
+        peut effectuer une nouvelle capture.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">1️⃣</span>
+
+            Première capture.
+
+        </p>
+
+        <p>
+
+            <span class="numero">2️⃣</span>
+
+            On vérifie les possibilités
+            de capture depuis la nouvelle case.
+
+        </p>
+
+        <p>
+
+            <span class="numero">3️⃣</span>
+
+            Si une autre prise est possible,
+            elle doit être effectuée.
+
+        </p>
+
+        <p>
+
+            <span class="numero">4️⃣</span>
+
+            On continue jusqu'à ce qu'il
+            n'y ait plus de capture possible
+            pour cette séquence.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     PLUSIEURS CHOIX
+========================= -->
+
+<div class="bloc">
+
+    <h2>🤔 11. Si plusieurs prises sont possibles</h2>
+
+    <p>
+
+        Il peut arriver qu'un joueur
+        possède plusieurs possibilités
+        de capture.
+
+    </p>
+
+    <p>
+
+        Dans les dames internationales,
+        lorsqu'il existe plusieurs séquences
+        possibles, la règle de la
+        <strong>prise maximale</strong>
+        s'applique.
+
+    </p>
+
+    <p>
+
+        Le joueur doit choisir une séquence
+        permettant de capturer le plus grand
+        nombre de pièces possible.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            Exemple :
+
+        </p>
+
+        <p>
+
+            Une possibilité permet de capturer
+            2 pièces.
+
+        </p>
+
+        <p>
+
+            Une autre possibilité permet de capturer
+            3 pièces.
+
+        </p>
+
+        <p>
+
+            Il faut choisir la séquence
+            qui permet d'en capturer 3.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     ARRIVEE DAME
+========================= -->
+
+<div class="bloc important">
+
+    <h2>👑 12. Comment devenir une dame ?</h2>
+
+    <p>
+
+        Lorsqu'un pion atteint la dernière
+        rangée du côté adverse,
+        il devient une <strong>dame</strong>.
+
+    </p>
+
+    <p>
+
+        On le distingue généralement
+        en plaçant un deuxième pion dessus
+        ou avec une pièce spéciale.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            ⚫ Pion
+
+            ➜
+
+            👑 Dame
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     DAME DEPLACEMENT
+========================= -->
+
+<div class="bloc important">
+
+    <h2>👑 13. Déplacement d'une dame</h2>
+
+    <p>
+
+        Une dame est beaucoup plus mobile
+        qu'un pion.
+
+    </p>
+
+    <p>
+
+        Elle peut se déplacer en diagonale
+        sur plusieurs cases libres.
+
+    </p>
+
+    <p>
+
+        Elle peut donc parcourir une grande
+        partie du damier pendant son déplacement.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            Une dame peut aller :
+
+            <strong>
+
+                ↗️ ↖️ ↘️ ↙️
+
+            </strong>
+
+            sur plusieurs cases,
+
+            tant que son chemin est libre.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     PRISE DAME
+========================= -->
+
+<div class="bloc">
+
+    <h2>👑⚔️ 14. Prise avec une dame</h2>
+
+    <p>
+
+        Une dame peut capturer une pièce
+        située sur sa diagonale.
+
+    </p>
+
+    <p>
+
+        Elle doit pouvoir atteindre
+        une case libre située derrière
+        la pièce capturée.
+
+    </p>
+
+    <p>
+
+        Contrairement au pion,
+        elle n'est pas limitée à une seule
+        case avant la capture.
+
+    </p>
+
+    <p>
+
+        La dame peut également participer
+        à des prises multiples.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     TOUR DU JOUEUR
+========================= -->
+
+<div class="bloc important">
+
+    <h2>🔄 15. Déroulement d'un tour</h2>
+
+    <p>
+
+        Chaque joueur joue à son tour.
+
+    </p>
+
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">1️⃣ Vérifier les prises</span>
+
+        </p>
+
+        <p>
+
+            Avant de déplacer une pièce,
+            le joueur regarde s'il possède
+            une capture possible.
+
+        </p>
+
+    </div>
+
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">2️⃣ Effectuer la prise</span>
+
+        </p>
+
+        <p>
+
+            Si une prise est possible,
+            elle doit être jouée.
+
+        </p>
+
+    </div>
+
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">3️⃣ Continuer la prise</span>
+
+        </p>
+
+        <p>
+
+            Si la pièce peut encore capturer,
+            la séquence continue.
+
+        </p>
+
+    </div>
+
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">4️⃣ Fin du tour</span>
+
+        </p>
+
+        <p>
+
+            Lorsque toutes les prises
+            obligatoires de la séquence
+            sont terminées, le tour passe
+            à l'adversaire.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     CE QUI CHANGE
+========================= -->
+
+<div class="bloc">
+
+    <h2>🔄 16. Ce qui change à chaque tour</h2>
+
+    <p>
+
+        Après chaque déplacement ou capture,
+        la position des pièces sur le damier
+        change.
+
+    </p>
+
+    <p>
+
+        Une capture retire une pièce adverse,
+        ce qui peut créer immédiatement
+        une nouvelle possibilité de prise.
+
+    </p>
+
+    <p>
+
+        La position des pièces peut également
+        ouvrir ou bloquer certaines diagonales.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            <strong>
+
+                C'est donc important de vérifier
+                les possibilités de capture
+                après chaque mouvement.
+
+            </strong>
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     STRATEGIE ELEMENTAIRE
+========================= -->
+
+<div class="bloc">
+
+    <h2>🧠 17. Pourquoi les prises changent la partie ?</h2>
+
+    <p>
+
+        Lorsqu'une pièce est capturée,
+        une case devient libre.
+
+    </p>
+
+    <p>
+
+        Cette nouvelle case peut permettre
+        à une autre pièce de capturer.
+
+    </p>
+
+    <p>
+
+        Une seule prise peut donc parfois
+        provoquer une longue série de captures.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     PIECE BLOQUEE
+========================= -->
+
+<div class="bloc">
+
+    <h2>🚫 18. Une pièce bloquée</h2>
+
+    <p>
+
+        Une pièce ne peut se déplacer que
+        si elle possède un déplacement légal.
+
+    </p>
+
+    <p>
+
+        Une pièce peut être bloquée par :
+
+    </p>
+
+    <ul>
+
+        <li>
+            les bords du damier ;
+        </li>
+
+        <li>
+            les autres pièces ;
+        </li>
+
+        <li>
+            les cases occupées ;
+        </li>
+
+        <li>
+            l'absence de diagonale disponible.
+        </li>
+
+    </ul>
+
+</div>
+
+
+
+<!-- =========================
+     FIN DE PARTIE
+========================= -->
+
+<div class="bloc important">
+
+    <h2>🏁 19. Quand la partie se termine</h2>
+
+    <p>
+
+        Un joueur perd lorsqu'il n'a
+        plus aucune pièce.
+
+    </p>
+
+    <p>
+
+        Il peut également perdre lorsqu'il
+        possède encore des pièces mais
+        qu'aucune ne peut effectuer
+        de mouvement légal.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            🏆 Le joueur qui possède encore
+            une possibilité de jouer
+            remporte la partie.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     EXEMPLE TOUR
+========================= -->
+
+<div class="bloc">
+
+    <h2>🎮 20. Exemple d'un tour</h2>
+
+    <p>
+
+        Imaginons qu'un joueur possède
+        un pion situé en diagonale devant
+        une pièce adverse.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            <strong>Situation :</strong>
+
+        </p>
+
+        <p>
+
+            Ton pion peut sauter
+            par-dessus le pion adverse.
+
+        </p>
+
+    </div>
+
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">1️⃣</span>
+
+            Tu effectues la première prise.
+
+        </p>
+
+    </div>
+
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">2️⃣</span>
+
+            Tu regardes la nouvelle position
+            de ton pion.
+
+        </p>
+
+    </div>
+
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">3️⃣</span>
+
+            Une deuxième prise est possible.
+
+        </p>
+
+    </div>
+
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">4️⃣</span>
+
+            Tu continues la prise.
+
+        </p>
+
+    </div>
+
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">5️⃣</span>
+
+            Lorsqu'il n'y a plus de prise
+            possible, ton tour se termine.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     RESUME
+========================= -->
+
+<div class="bloc">
+
+    <h2>📌 21. Résumé des règles</h2>
+
+    <ol>
+
+        <li>
+            Chaque joueur possède 20 pions.
+        </li>
+
+        <li>
+            Seules les cases foncées sont utilisées.
+        </li>
+
+        <li>
+            Les pions avancent en diagonale.
+        </li>
+
+        <li>
+            Une prise est obligatoire lorsqu'elle existe.
+        </li>
+
+        <li>
+            Une prise peut être effectuée vers l'arrière.
+        </li>
+
+        <li>
+            Les prises multiples continuent
+            lorsqu'elles sont possibles.
+        </li>
+
+        <li>
+            En cas de plusieurs séquences,
+            la prise permettant de capturer
+            le plus grand nombre de pièces
+            est obligatoire.
+        </li>
+
+        <li>
+            Un pion qui atteint la dernière
+            rangée devient une dame.
+        </li>
+
+        <li>
+            Une dame se déplace sur plusieurs
+            cases en diagonale.
+        </li>
+
+        <li>
+            La partie se termine lorsqu'un joueur
+            n'a plus de mouvement légal.
+        </li>
+
+    </ol>
+
+</div>
+
+
+
+<a
+    class="retour"
+    href="index.html">
+
+    ← Retour à tous les jeux
+
+</a>
+
+
+</main>
+
+
+
+<footer>
+
+    © 2026 - Règles de jeux
+
+</footer>
+
+
+
+<script>
+
+function ouvrirMenu() {
+
+    let menu = document.getElementById("menu");
+
+
+    if (menu.style.display === "block") {
+
+        menu.style.display = "none";
+
+    }
+
+    else {
+
+        menu.style.display = "block";
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Puissance 4 - Règles de jeux</title>
+
+    <style>
+
+        :root {
+            --fond: #f3ead8;
+            --marron: #3b271c;
+            --marron-clair: #654936;
+            --creme: #fffaf0;
+            --dore: #c89b3c;
+            --dore-clair: #e4c77d;
+            --texte: #2b211b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--fond);
+            color: var(--texte);
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background-color: var(--marron);
+            color: white;
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .menu-bouton {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .menu-bouton span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background-color: white;
+            margin: 5px 0;
+            border-radius: 5px;
+        }
+
+        .menu {
+            display: none;
+            position: absolute;
+            right: 25px;
+            top: 70px;
+            background-color: var(--creme);
+            width: 190px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .menu a {
+            display: block;
+            padding: 14px 18px;
+            color: var(--texte);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .menu a:hover {
+            background-color: var(--dore-clair);
+        }
+
+        .contenu {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--marron);
+            font-size: 40px;
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            color: var(--marron);
+            font-size: 27px;
+            margin-top: 0;
+        }
+
+        h3 {
+            color: var(--marron-clair);
+            font-size: 21px;
+        }
+
+        p,
+        li {
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .bloc {
+            background-color: var(--creme);
+            padding: 28px;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .important {
+            border-left: 6px solid var(--dore);
+        }
+
+        .etape {
+            background-color: #f8efdf;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+
+        .numero {
+            color: var(--dore);
+            font-weight: bold;
+        }
+
+        .exemple {
+            background-color: white;
+            border: 2px solid var(--dore-clair);
+            padding: 18px;
+            margin-top: 15px;
+            border-radius: 10px;
+        }
+
+        .retour {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 13px 22px;
+            background-color: var(--marron);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .retour:hover {
+            background-color: var(--marron-clair);
+        }
+
+        footer {
+            margin-top: 50px;
+            background-color: var(--marron);
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media (max-width: 800px) {
+
+            h1 {
+                font-size: 32px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            p,
+            li {
+                font-size: 16px;
+            }
+
+            .contenu {
+                margin-top: 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <div class="logo">
+        🎲 Règles de jeux
+    </div>
+
+    <button
+        class="menu-bouton"
+        onclick="ouvrirMenu()">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </button>
+
+</header>
+
+
+
+<div class="menu" id="menu">
+
+    <a href="index.html">
+        Accueil
+    </a>
+
+    <a href="index.html#jeux">
+        Tous les jeux
+    </a>
+
+    <a href="a-propos.html">
+        À propos
+    </a>
+
+</div>
+
+
+
+<main class="contenu">
+
+
+<h1>🔴🟡 Puissance 4</h1>
+
+
+
+<!-- BUT DU JEU -->
+
+<div class="bloc">
+
+    <h2>🎯 1. But du jeu</h2>
+
+    <p>
+
+        Puissance 4 est un jeu de stratégie
+        qui se joue à deux joueurs.
+
+    </p>
+
+    <p>
+
+        Le but est d'être le premier joueur
+        à aligner <strong>quatre pions de sa couleur</strong>.
+
+    </p>
+
+    <p>
+
+        Les quatre pions peuvent être alignés :
+
+    </p>
+
+    <ul>
+
+        <li>horizontalement ;</li>
+
+        <li>verticalement ;</li>
+
+        <li>en diagonale.</li>
+
+    </ul>
+
+</div>
+
+
+
+<!-- JOUEURS -->
+
+<div class="bloc">
+
+    <h2>👥 2. Nombre de joueurs</h2>
+
+    <p>
+
+        Puissance 4 se joue à
+        <strong>2 joueurs</strong>.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            🔴 Un joueur possède les pions rouges.
+
+        </p>
+
+        <p>
+
+            🟡 L'autre joueur possède les pions jaunes.
+
+        </p>
+
+    </div>
+
+    <p>
+
+        Chaque joueur conserve sa couleur
+        pendant toute la partie.
+
+    </p>
+
+</div>
+
+
+
+<!-- MATERIEL -->
+
+<div class="bloc">
+
+    <h2>🧩 3. Matériel</h2>
+
+    <p>
+
+        Pour jouer, il faut :
+
+    </p>
+
+    <ul>
+
+        <li>
+            une grille verticale ;
+        </li>
+
+        <li>
+            7 colonnes ;
+        </li>
+
+        <li>
+            6 lignes ;
+        </li>
+
+        <li>
+            des pions de deux couleurs différentes.
+        </li>
+
+    </ul>
+
+    <p>
+
+        La grille contient donc
+        <strong>42 emplacements</strong>.
+
+    </p>
+
+</div>
+
+
+
+<!-- GRAVITE -->
+
+<div class="bloc important">
+
+    <h2>⬇️ 4. Comment fonctionnent les pions ?</h2>
+
+    <p>
+
+        Les pions sont placés
+        dans une colonne par le haut.
+
+    </p>
+
+    <p>
+
+        Ils tombent jusqu'au premier
+        emplacement disponible.
+
+    </p>
+
+    <div class="exemple">
+
+        <p>
+
+            Si la colonne est vide,
+            le pion arrive tout en bas.
+
+        </p>
+
+        <p>
+
+            Si un pion est déjà au fond,
+            le nouveau pion se place juste
+            au-dessus.
+
+        </p>
+
+    </div>
+
+    <p>
+
+        Un joueur ne peut donc pas choisir
+        librement la hauteur de son pion.
+
+    </p>
+
+</div>
+
+
+
+<!-- MISE EN PLACE -->
+
+<div class="bloc">
+
+    <h2>🏁 5. Mise en place</h2>
+
+    <p>
+
+        Au début de la partie,
+        toutes les cases de la grille sont vides.
+
+    </p>
+
+    <p>
+
+        Les joueurs prennent chacun
+        leurs pions d'une couleur.
+
+    </p>
+
+    <p>
+
+        Le premier joueur est déterminé
+        selon la règle choisie.
+
+    </p>
+
+</div>
+
+
+
+<!-- TOUR -->
+
+<div class="bloc important">
+
+    <h2>🔄 6. Déroulement d'un tour</h2>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">1️⃣</span>
+
+            Le joueur choisit une colonne.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">2️⃣</span>
+
+            Il prend un de ses pions.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">3️⃣</span>
+
+            Il introduit le pion
+            dans la colonne choisie.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">4️⃣</span>
+
+            Le pion descend jusqu'à
+            l'emplacement disponible le plus bas.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">5️⃣</span>
+
+            On vérifie si le joueur
+            possède maintenant quatre pions alignés.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">6️⃣</span>
+
+            Si personne n'a gagné,
+            l'autre joueur joue.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- CHOIX COLONNE -->
+
+<div class="bloc">
+
+    <h2>📍 7. Choisir une colonne</h2>
+
+    <p>
+
+        Le joueur peut choisir
+        n'importe quelle colonne
+        qui possède encore une place libre.
+
+    </p>
+
+    <p>
+
+        Il peut donc choisir une colonne
+        déjà utilisée par plusieurs pions.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            ⚠️ Une colonne complètement remplie
+            ne peut plus être choisie.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- ALIGNEMENT HORIZONTAL -->
+
+<div class="bloc important">
+
+    <h2>➡️ 8. Alignement horizontal</h2>
+
+    <p>
+
+        Un joueur gagne s'il possède
+        quatre pions de sa couleur
+        côte à côte sur une même ligne.
+
+    </p>
+
+    <div class="exemple">
+
+        <p>
+
+            🔴 🔴 🔴 🔴
+
+        </p>
+
+        <p>
+
+            Les quatre pions rouges
+            sont alignés horizontalement.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- ALIGNEMENT VERTICAL -->
+
+<div class="bloc important">
+
+    <h2>⬇️ 9. Alignement vertical</h2>
+
+    <p>
+
+        Quatre pions peuvent également
+        être alignés dans une même colonne.
+
+    </p>
+
+    <div class="exemple">
+
+        <p>
+            🟡
+        </p>
+
+        <p>
+            🟡
+        </p>
+
+        <p>
+            🟡
+        </p>
+
+        <p>
+            🟡
+        </p>
+
+    </div>
+
+    <p>
+
+        Les quatre pions jaunes sont
+        alignés verticalement.
+
+    </p>
+
+</div>
+
+
+
+<!-- DIAGONALE -->
+
+<div class="bloc important">
+
+    <h2>↘️ 10. Alignement diagonal</h2>
+
+    <p>
+
+        Un joueur peut aussi gagner
+        en formant une diagonale
+        de quatre pions.
+
+    </p>
+
+    <div class="exemple">
+
+        <p>
+
+            🔴 ⬜ ⬜ ⬜
+
+        </p>
+
+        <p>
+
+            ⬜ 🔴 ⬜ ⬜
+
+        </p>
+
+        <p>
+
+            ⬜ ⬜ 🔴 ⬜
+
+        </p>
+
+        <p>
+
+            ⬜ ⬜ ⬜ 🔴
+
+        </p>
+
+    </div>
+
+    <p>
+
+        La diagonale peut aller
+        vers le haut ou vers le bas.
+
+    </p>
+
+</div>
+
+
+
+<!-- PLUS DE QUATRE -->
+
+<div class="bloc">
+
+    <h2>4️⃣ 11. Et si on en aligne plus de quatre ?</h2>
+
+    <p>
+
+        Si un joueur forme une ligne
+        contenant cinq, six ou davantage
+        de ses pions consécutifs,
+        il possède également au moins
+        quatre pions alignés.
+
+    </p>
+
+    <p>
+
+        La condition de victoire
+        est donc remplie.
+
+    </p>
+
+</div>
+
+
+
+<!-- DOUBLE ALIGNEMENT -->
+
+<div class="bloc">
+
+    <h2>⚡ 12. Plusieurs alignements</h2>
+
+    <p>
+
+        Un seul pion peut parfois créer
+        plusieurs alignements gagnants
+        en même temps.
+
+    </p>
+
+    <p>
+
+        Cela ne change pas le résultat :
+        le joueur gagne dès qu'il possède
+        au moins quatre pions alignés.
+
+    </p>
+
+</div>
+
+
+
+<!-- BLOQUER -->
+
+<div class="bloc important">
+
+    <h2>🛡️ 13. Bloquer l'adversaire</h2>
+
+    <p>
+
+        Il est important de surveiller
+        les possibilités de l'adversaire.
+
+    </p>
+
+    <p>
+
+        Si l'adversaire possède déjà
+        trois pions alignés et qu'il peut
+        placer un quatrième pion au prochain
+        tour, on peut essayer de placer
+        son propre pion dans cet emplacement.
+
+    </p>
+
+    <div class="exemple">
+
+        <p>
+
+            🟡 🟡 🟡 ⬜
+
+        </p>
+
+        <p>
+
+            Si le jaune peut jouer dans
+            la case vide pour obtenir quatre
+            jaunes, le rouge peut essayer
+            d'occuper cette position.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- COLONNE PLEINE -->
+
+<div class="bloc">
+
+    <h2>🚫 14. Colonne pleine</h2>
+
+    <p>
+
+        Une colonne peut contenir
+        au maximum six pions.
+
+    </p>
+
+    <p>
+
+        Lorsqu'elle est entièrement remplie,
+        aucun nouveau pion ne peut y être placé.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            Le joueur doit alors choisir
+            une autre colonne.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- FIN -->
+
+<div class="bloc important">
+
+    <h2>🏁 15. Fin de la partie</h2>
+
+    <p>
+
+        La partie se termine immédiatement
+        lorsqu'un joueur réussit à aligner
+        quatre pions de sa couleur.
+
+    </p>
+
+    <p>
+
+        Il n'est pas nécessaire de remplir
+        toute la grille.
+
+    </p>
+
+</div>
+
+
+
+<!-- MATCH NUL -->
+
+<div class="bloc important">
+
+    <h2>🤝 16. Match nul</h2>
+
+    <p>
+
+        Si les 42 emplacements de la grille
+        sont remplis et qu'aucun joueur
+        n'a obtenu quatre pions alignés,
+        la partie est nulle.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            Aucun joueur ne remporte
+            cette partie.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- EXEMPLE -->
+
+<div class="bloc important">
+
+    <h2>🎮 17. Exemple d'une partie</h2>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">Tour 1 :</span>
+
+            le joueur rouge choisit une colonne
+            et place son pion.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">Tour 2 :</span>
+
+            le joueur jaune choisit une colonne
+            et place son pion.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">Tours suivants :</span>
+
+            les joueurs continuent
+            à placer leurs pions
+            chacun leur tour.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            Dès qu'un joueur forme
+            quatre pions alignés,
+            la partie s'arrête.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- CAS PARTICULIERS -->
+
+<div class="bloc">
+
+    <h2>⚠️ 18. Cas particuliers</h2>
+
+    <ul>
+
+        <li>
+            Un pion doit toujours tomber
+            dans la colonne choisie.
+        </li>
+
+        <li>
+            Il est impossible de placer
+            un pion au milieu d'une colonne.
+        </li>
+
+        <li>
+            Une colonne pleine ne peut plus
+            recevoir de pion.
+        </li>
+
+        <li>
+            Une ligne gagnante peut être
+            horizontale, verticale ou diagonale.
+        </li>
+
+        <li>
+            La partie s'arrête dès qu'un
+            joueur possède quatre pions alignés.
+        </li>
+
+        <li>
+            Si la grille est pleine sans
+            alignement gagnant, la partie est nulle.
+        </li>
+
+    </ul>
+
+</div>
+
+
+
+<!-- RESUME -->
+
+<div class="bloc important">
+
+    <h2>📌 19. Résumé des règles</h2>
+
+    <ol>
+
+        <li>
+            Puissance 4 se joue à deux joueurs.
+        </li>
+
+        <li>
+            Chaque joueur possède une couleur.
+        </li>
+
+        <li>
+            La grille possède 7 colonnes
+            et 6 lignes.
+        </li>
+
+        <li>
+            Les joueurs jouent chacun leur tour.
+        </li>
+
+        <li>
+            À son tour, un joueur choisit
+            une colonne.
+        </li>
+
+        <li>
+            Son pion tombe jusqu'à
+            l'emplacement disponible le plus bas.
+        </li>
+
+        <li>
+            Une colonne pleine ne peut plus
+            être utilisée.
+        </li>
+
+        <li>
+            Le but est d'obtenir quatre pions
+            de sa couleur alignés.
+        </li>
+
+        <li>
+            L'alignement peut être horizontal,
+            vertical ou diagonal.
+        </li>
+
+        <li>
+            Le premier joueur à obtenir
+            quatre pions alignés gagne.
+        </li>
+
+        <li>
+            Si la grille est entièrement remplie
+            sans gagnant, la partie est nulle.
+        </li>
+
+    </ol>
+
+</div>
+
+
+
+<a
+    class="retour"
+    href="index.html">
+
+    ← Retour à tous les jeux
+
+</a>
+
+
+</main>
+
+
+
+<footer>
+
+    © 2026 - Règles de jeux
+
+</footer>
+
+
+
+<script>
+
+function ouvrirMenu() {
+
+    let menu = document.getElementById("menu");
+
+    if (menu.style.display === "block") {
+
+        menu.style.display = "none";
+
+    }
+
+    else {
+
+        menu.style.display = "block";
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>

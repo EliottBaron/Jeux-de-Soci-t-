@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Uno - Règles de jeux</title>
+
+    <style>
+
+        :root {
+            --fond: #f3ead8;
+            --marron: #3b271c;
+            --marron-clair: #654936;
+            --creme: #fffaf0;
+            --dore: #c89b3c;
+            --dore-clair: #e4c77d;
+            --texte: #2b211b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--fond);
+            color: var(--texte);
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background-color: var(--marron);
+            color: white;
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .menu-bouton {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .menu-bouton span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background-color: white;
+            margin: 5px 0;
+            border-radius: 5px;
+        }
+
+        .menu {
+            display: none;
+            position: absolute;
+            right: 25px;
+            top: 70px;
+            background-color: var(--creme);
+            width: 190px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .menu a {
+            display: block;
+            padding: 14px 18px;
+            color: var(--texte);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .menu a:hover {
+            background-color: var(--dore-clair);
+        }
+
+        .contenu {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--marron);
+            font-size: 40px;
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            color: var(--marron);
+            font-size: 27px;
+            margin-top: 0;
+        }
+
+        h3 {
+            color: var(--marron-clair);
+            font-size: 21px;
+        }
+
+        p,
+        li {
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .bloc {
+            background-color: var(--creme);
+            padding: 28px;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .important {
+            border-left: 6px solid var(--dore);
+        }
+
+        .etape {
+            background-color: #f8efdf;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+
+        .numero {
+            color: var(--dore);
+            font-weight: bold;
+        }
+
+        .exemple {
+            background-color: white;
+            border: 2px solid var(--dore-clair);
+            padding: 18px;
+            margin-top: 15px;
+            border-radius: 10px;
+        }
+
+        .carte {
+            display: inline-block;
+            background-color: white;
+            border: 2px solid var(--marron);
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin: 4px;
+            font-weight: bold;
+        }
+
+        .retour {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 13px 22px;
+            background-color: var(--marron);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .retour:hover {
+            background-color: var(--marron-clair);
+        }
+
+        footer {
+            margin-top: 50px;
+            background-color: var(--marron);
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media (max-width: 800px) {
+
+            h1 {
+                font-size: 32px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            p,
+            li {
+                font-size: 16px;
+            }
+
+            .contenu {
+                margin-top: 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <div class="logo">
+        🎲 Règles de jeux
+    </div>
+
+    <button
+        class="menu-bouton"
+        onclick="ouvrirMenu()">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </button>
+
+</header>
+
+
+
+<div class="menu" id="menu">
+
+    <a href="index.html">
+        Accueil
+    </a>
+
+    <a href="index.html#jeux">
+        Tous les jeux
+    </a>
+
+    <a href="a-propos.html">
+        À propos
+    </a>
+
+</div>
+
+
+
+<main class="contenu">
+
+
+<h1>🌈 Uno</h1>
+
+
+
+<!-- BUT -->
+
+<div class="bloc">
+
+    <h2>🎯 1. But du jeu</h2>
+
+    <p>
+
+        Le but de l'Uno est d'être le premier
+        joueur à ne plus avoir de cartes
+        dans sa main.
+
+    </p>
+
+    <p>
+
+        Pendant la partie, les joueurs posent
+        des cartes en respectant la couleur,
+        le numéro ou le symbole de la carte
+        située au sommet de la défausse.
+
+    </p>
+
+    <p>
+
+        Les cartes spéciales permettent
+        de modifier le déroulement de la partie.
+
+    </p>
+
+</div>
+
+
+
+<!-- JOUEURS -->
+
+<div class="bloc">
+
+    <h2>👥 2. Nombre de joueurs</h2>
+
+    <p>
+
+        Uno se joue généralement à
+        <strong>2 à 10 joueurs</strong>.
+
+    </p>
+
+    <p>
+
+        Chaque joueur joue individuellement :
+        il n'y a pas d'équipes dans les règles
+        classiques.
+
+    </p>
+
+</div>
+
+
+
+<!-- MATERIEL -->
+
+<div class="bloc">
+
+    <h2>🃏 3. Le matériel</h2>
+
+    <p>
+
+        Une boîte classique d'Uno contient
+        un paquet de cartes spécialement
+        conçues pour le jeu.
+
+    </p>
+
+    <p>
+
+        Les cartes sont principalement
+        réparties en quatre couleurs :
+
+    </p>
+
+    <ul>
+
+        <li>🔴 Rouge</li>
+
+        <li>🟡 Jaune</li>
+
+        <li>🟢 Vert</li>
+
+        <li>🔵 Bleu</li>
+
+    </ul>
+
+    <p>
+
+        Il existe également des cartes
+        d'action et des cartes multicolores.
+
+    </p>
+
+</div>
+
+
+
+<!-- PREPARATION -->
+
+<div class="bloc">
+
+    <h2>⚙️ 4. Préparer la partie</h2>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">1️⃣</span>
+
+            Mélangez toutes les cartes.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">2️⃣</span>
+
+            Distribuez
+            <strong>7 cartes</strong>
+            à chaque joueur.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">3️⃣</span>
+
+            Placez les cartes restantes
+            face cachée au centre de la table.
+
+            Elles forment la
+            <strong>pioche</strong>.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">4️⃣</span>
+
+            Retournez la première carte
+            de la pioche pour commencer
+            la <strong>défausse</strong>.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">5️⃣</span>
+
+            Le joueur situé à gauche
+            du donneur commence.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- CARTES NORMALES -->
+
+<div class="bloc">
+
+    <h2>🔢 5. Les cartes normales</h2>
+
+    <p>
+
+        Les cartes normales portent des
+        nombres et possèdent une couleur.
+
+    </p>
+
+    <div class="exemple">
+
+        <span class="carte">🔴 7</span>
+
+        <span class="carte">🔵 4</span>
+
+        <span class="carte">🟢 9</span>
+
+        <span class="carte">🟡 2</span>
+
+    </div>
+
+    <p>
+
+        Pour poser une carte normale,
+        elle doit correspondre à la carte
+        du dessus de la défausse par
+        <strong>sa couleur</strong> ou
+        <strong>son numéro</strong>.
+
+    </p>
+
+</div>
+
+
+
+<!-- CARTES ACTION -->
+
+<div class="bloc important">
+
+    <h2>⚡ 6. Les cartes spéciales</h2>
+
+
+    <h3>🚫 Passe ton tour</h3>
+
+    <p>
+
+        Le joueur suivant ne joue pas
+        son tour.
+
+    </p>
+
+
+    <h3>🔄 Changement de sens</h3>
+
+    <p>
+
+        Le sens de jeu est inversé.
+
+    </p>
+
+    <p>
+
+        Si les joueurs jouaient dans le sens
+        des aiguilles d'une montre,
+        ils jouent ensuite dans l'autre sens.
+
+    </p>
+
+
+    <h3>➕2</h3>
+
+    <p>
+
+        Le joueur suivant doit normalement
+        piocher <strong>2 cartes</strong>
+        et passer son tour.
+
+    </p>
+
+
+    <h3>🌈 Joker</h3>
+
+    <p>
+
+        Le joueur qui pose cette carte
+        choisit la nouvelle couleur.
+
+    </p>
+
+
+    <h3>🌈➕4 Joker +4</h3>
+
+    <p>
+
+        Le joueur suivant doit piocher
+        <strong>4 cartes</strong>
+        et passer son tour.
+
+    </p>
+
+    <p>
+
+        Le joueur qui joue cette carte
+        choisit également la nouvelle couleur.
+
+    </p>
+
+    <p>
+
+        Dans les règles classiques,
+        le +4 ne doit être joué que lorsque
+        le joueur ne possède pas de carte
+        correspondant à la couleur demandée.
+
+    </p>
+
+</div>
+
+
+
+<!-- TOUR -->
+
+<div class="bloc important">
+
+    <h2>▶️ 7. Comment se déroule un tour ?</h2>
+
+    <p>
+
+        À son tour, un joueur regarde
+        la carte située au sommet
+        de la défausse.
+
+    </p>
+
+    <p>
+
+        Il doit normalement jouer une carte
+        qui correspond à la carte précédente.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            Une carte peut être jouée si elle
+            possède :
+
+        </p>
+
+        <ul>
+
+            <li>
+                la même couleur ;
+            </li>
+
+            <li>
+                le même numéro ;
+            </li>
+
+            <li>
+                le même symbole d'action ;
+            </li>
+
+            <li>
+                ou si c'est un joker autorisé.
+            </li>
+
+        </ul>
+
+    </div>
+
+</div>
+
+
+
+<!-- EXEMPLE -->
+
+<div class="bloc">
+
+    <h2>🎮 8. Exemple de tour</h2>
+
+    <div class="exemple">
+
+        <p>
+
+            La carte au sommet de la défausse est :
+
+        </p>
+
+        <span class="carte">🔴 5</span>
+
+        <p>
+
+            Le joueur peut jouer par exemple :
+
+        </p>
+
+        <span class="carte">🔴 8</span>
+
+        <span class="carte">🔴 2</span>
+
+        <span class="carte">🔵 5</span>
+
+        <span class="carte">🌈 Joker</span>
+
+        <p>
+
+            Il peut également jouer une carte
+            d'action rouge si les règles de la
+            carte le permettent.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- PIOCHE -->
+
+<div class="bloc important">
+
+    <h2>📥 9. Si on ne peut pas jouer</h2>
+
+    <p>
+
+        Si un joueur ne peut pas jouer
+        de carte correspondant à la carte
+        de la défausse, il doit piocher
+        une carte.
+
+    </p>
+
+    <p>
+
+        Si la carte piochée peut être jouée,
+        le joueur peut normalement la jouer
+        immédiatement.
+
+    </p>
+
+    <p>
+
+        Si elle ne peut pas être jouée,
+        le tour continue au joueur suivant.
+
+    </p>
+
+</div>
+
+
+
+<!-- +2 -->
+
+<div class="bloc">
+
+    <h2>➕ 10. La carte +2</h2>
+
+    <p>
+
+        Lorsqu'un joueur pose une carte
+        <strong>+2</strong>, le joueur suivant
+        doit normalement prendre deux cartes
+        et perdre son tour.
+
+    </p>
+
+    <div class="exemple">
+
+        <p>
+
+            Exemple :
+
+        </p>
+
+        <p>
+
+            Eliott joue un +2.
+
+            Le joueur suivant pioche
+            2 cartes et son tour est terminé.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- +4 -->
+
+<div class="bloc important">
+
+    <h2>🌈 11. La carte +4</h2>
+
+    <p>
+
+        Le Joker +4 est une carte très
+        puissante.
+
+    </p>
+
+    <p>
+
+        Le joueur qui la pose choisit
+        une nouvelle couleur.
+
+    </p>
+
+    <p>
+
+        Le joueur suivant doit normalement
+        prendre quatre cartes et passer
+        son tour.
+
+    </p>
+
+    <h3>⚠️ Condition importante</h3>
+
+    <p>
+
+        Dans les règles classiques,
+        un joueur ne doit pas utiliser
+        le +4 s'il possède une carte
+        de la couleur actuellement demandée.
+
+    </p>
+
+</div>
+
+
+
+<!-- CHANGEMENT DE SENS -->
+
+<div class="bloc">
+
+    <h2>🔄 12. Changer le sens</h2>
+
+    <p>
+
+        La carte
+        <strong>Changement de sens</strong>
+        inverse la direction de jeu.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            <strong>Avant :</strong>
+
+            Joueur A → Joueur B → Joueur C
+            → Joueur D
+
+        </p>
+
+        <p>
+
+            <strong>Après :</strong>
+
+            Joueur A → Joueur D → Joueur C
+            → Joueur B
+
+        </p>
+
+    </div>
+
+    <p>
+
+        À deux joueurs, cette carte fonctionne
+        généralement comme une carte
+        <strong>Passe ton tour</strong>.
+
+    </p>
+
+</div>
+
+
+
+<!-- PASSE -->
+
+<div class="bloc">
+
+    <h2>🚫 13. Passe ton tour</h2>
+
+    <p>
+
+        Cette carte fait perdre son tour
+        au joueur suivant.
+
+    </p>
+
+    <p>
+
+        Le joueur suivant ne pose donc
+        aucune carte et le jeu continue
+        avec la personne suivante.
+
+    </p>
+
+</div>
+
+
+
+<!-- UNO -->
+
+<div class="bloc important">
+
+    <h2>📢 14. Dire « UNO ! »</h2>
+
+    <p>
+
+        Lorsqu'un joueur pose son
+        avant-dernière carte et qu'il
+        ne lui reste plus qu'
+        <strong>une carte</strong>,
+        il doit dire :
+
+    </p>
+
+    <div class="exemple">
+
+        <p>
+
+            <strong>« UNO ! »</strong>
+
+        </p>
+
+    </div>
+
+    <p>
+
+        Il doit le faire avant qu'un autre
+        joueur ne le signale selon les règles
+        utilisées à la table.
+
+    </p>
+
+    <p>
+
+        S'il oublie et qu'un autre joueur
+        le remarque à temps, une pénalité
+        peut lui être appliquée.
+
+    </p>
+
+</div>
+
+
+
+<!-- FIN MANCHE -->
+
+<div class="bloc important">
+
+    <h2>🏁 15. Fin d'une manche</h2>
+
+    <p>
+
+        Dès qu'un joueur pose sa dernière
+        carte, la manche s'arrête.
+
+    </p>
+
+    <p>
+
+        Le joueur qui n'a plus de cartes
+        remporte la manche.
+
+    </p>
+
+    <p>
+
+        Les autres joueurs peuvent ensuite
+        compter les points correspondant
+        aux cartes qu'ils ont encore en main
+        si vous utilisez le système de score
+        classique.
+
+    </p>
+
+</div>
+
+
+
+<!-- SCORE -->
+
+<div class="bloc">
+
+    <h2>🔢 16. Compter les points</h2>
+
+    <p>
+
+        Dans le système de score classique,
+        le gagnant d'une manche marque
+        les points correspondant aux cartes
+        restantes dans les mains adverses.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            <strong>Cartes numériques :</strong>
+            leur valeur indiquée.
+
+        </p>
+
+        <p>
+
+            <strong>Passe ton tour :</strong>
+            20 points.
+
+        </p>
+
+        <p>
+
+            <strong>Changement de sens :</strong>
+            20 points.
+
+        </p>
+
+        <p>
+
+            <strong>+2 :</strong>
+            20 points.
+
+        </p>
+
+        <p>
+
+            <strong>Joker :</strong>
+            50 points.
+
+        </p>
+
+        <p>
+
+            <strong>Joker +4 :</strong>
+            50 points.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- PARTIE -->
+
+<div class="bloc">
+
+    <h2>🏆 17. Gagner la partie</h2>
+
+    <p>
+
+        Dans la méthode classique,
+        les joueurs jouent plusieurs manches.
+
+    </p>
+
+    <p>
+
+        Les points sont additionnés
+        après chaque manche.
+
+    </p>
+
+    <p>
+
+        La partie peut être arrêtée lorsqu'un
+        joueur atteint le nombre de points
+        fixé avant de commencer.
+
+    </p>
+
+    <p>
+
+        Une autre façon très simple de jouer
+        consiste simplement à déclarer gagnant
+        le premier joueur qui réussit à vider
+        sa main.
+
+    </p>
+
+</div>
+
+
+
+<!-- REGLES IMPORTANTES -->
+
+<div class="bloc important">
+
+    <h2>⚠️ 18. Règles importantes à retenir</h2>
+
+    <ul>
+
+        <li>
+            Chaque joueur commence avec
+            7 cartes.
+        </li>
+
+        <li>
+            Une carte doit généralement
+            correspondre à la couleur,
+            au numéro ou au symbole de
+            la carte précédente.
+        </li>
+
+        <li>
+            Les jokers permettent de choisir
+            la couleur.
+        </li>
+
+        <li>
+            Le +2 fait piocher 2 cartes
+            au joueur suivant.
+        </li>
+
+        <li>
+            Le +4 fait piocher 4 cartes
+            au joueur suivant et permet
+            de choisir une couleur.
+        </li>
+
+        <li>
+            Lorsqu'il ne reste qu'une carte,
+            il faut annoncer « UNO ! ».
+        </li>
+
+        <li>
+            Le premier joueur qui n'a plus
+            de cartes termine la manche.
+        </li>
+
+    </ul>
+
+</div>
+
+
+
+<!-- RESUME -->
+
+<div class="bloc important">
+
+    <h2>📌 19. Résumé rapide</h2>
+
+    <ol>
+
+        <li>
+            Distribuer 7 cartes à chaque joueur.
+        </li>
+
+        <li>
+            Retourner une carte pour commencer
+            la défausse.
+        </li>
+
+        <li>
+            Jouer une carte de même couleur,
+            même numéro ou même symbole.
+        </li>
+
+        <li>
+            Utiliser les cartes spéciales
+            pour modifier le jeu.
+        </li>
+
+        <li>
+            Piocher si aucune carte
+            ne peut être jouée.
+        </li>
+
+        <li>
+            Dire « UNO ! » lorsqu'il ne reste
+            qu'une seule carte.
+        </li>
+
+        <li>
+            Poser sa dernière carte pour
+            terminer la manche.
+        </li>
+
+    </ol>
+
+</div>
+
+
+
+<a
+    class="retour"
+    href="index.html">
+
+    ← Retour à tous les jeux
+
+</a>
+
+
+</main>
+
+
+
+<footer>
+
+    © 2026 - Règles de jeux
+
+</footer>
+
+
+
+<script>
+
+function ouvrirMenu() {
+
+    let menu = document.getElementById("menu");
+
+    if (menu.style.display === "block") {
+
+        menu.style.display = "none";
+
+    }
+
+    else {
+
+        menu.style.display = "block";
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rami - Règles de jeux</title>
+
+    <style>
+
+        :root {
+            --fond: #f3ead8;
+            --marron: #3b271c;
+            --marron-clair: #654936;
+            --creme: #fffaf0;
+            --dore: #c89b3c;
+            --dore-clair: #e4c77d;
+            --texte: #2b211b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--fond);
+            color: var(--texte);
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background-color: var(--marron);
+            color: white;
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .menu-bouton {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .menu-bouton span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background-color: white;
+            margin: 5px 0;
+            border-radius: 5px;
+        }
+
+        .menu {
+            display: none;
+            position: absolute;
+            right: 25px;
+            top: 70px;
+            background-color: var(--creme);
+            width: 190px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .menu a {
+            display: block;
+            padding: 14px 18px;
+            color: var(--texte);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .menu a:hover {
+            background-color: var(--dore-clair);
+        }
+
+        .contenu {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--marron);
+            font-size: 40px;
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            color: var(--marron);
+            font-size: 27px;
+            margin-top: 0;
+        }
+
+        h3 {
+            color: var(--marron-clair);
+            font-size: 21px;
+        }
+
+        p,
+        li {
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .bloc {
+            background-color: var(--creme);
+            padding: 28px;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .important {
+            border-left: 6px solid var(--dore);
+        }
+
+        .etape {
+            background-color: #f8efdf;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+
+        .numero {
+            color: var(--dore);
+            font-weight: bold;
+        }
+
+        .exemple {
+            background-color: white;
+            border: 2px solid var(--dore-clair);
+            padding: 18px;
+            margin-top: 15px;
+            border-radius: 10px;
+        }
+
+        .carte {
+            display: inline-block;
+            background-color: white;
+            border: 2px solid var(--marron);
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin: 4px;
+            font-weight: bold;
+        }
+
+        .retour {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 13px 22px;
+            background-color: var(--marron);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .retour:hover {
+            background-color: var(--marron-clair);
+        }
+
+        footer {
+            margin-top: 50px;
+            background-color: var(--marron);
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media (max-width: 800px) {
+
+            h1 {
+                font-size: 32px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            p,
+            li {
+                font-size: 16px;
+            }
+
+            .contenu {
+                margin-top: 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <div class="logo">
+        🎲 Règles de jeux
+    </div>
+
+    <button
+        class="menu-bouton"
+        onclick="ouvrirMenu()">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </button>
+
+</header>
+
+
+
+<div class="menu" id="menu">
+
+    <a href="index.html">
+        Accueil
+    </a>
+
+    <a href="index.html#jeux">
+        Tous les jeux
+    </a>
+
+    <a href="a-propos.html">
+        À propos
+    </a>
+
+</div>
+
+
+
+<main class="contenu">
+
+
+<h1>🃏 Le Rami</h1>
+
+
+
+<!-- BUT -->
+
+<div class="bloc">
+
+    <h2>🎯 1. But du jeu</h2>
+
+    <p>
+
+        Le Rami est un jeu de cartes
+        dans lequel les joueurs cherchent
+        à former des combinaisons valides
+        avec les cartes de leur main.
+
+    </p>
+
+    <p>
+
+        Le but d'une manche est généralement
+        de réussir à poser toutes ses cartes
+        ou de terminer avec le moins de points
+        possible selon la variante utilisée.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            ⚠️ Il existe de nombreuses variantes
+            du Rami. Les règles ci-dessous
+            décrivent une forme classique
+            du jeu avec un jeu de 52 cartes.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- JOUEURS -->
+
+<div class="bloc">
+
+    <h2>👥 2. Nombre de joueurs</h2>
+
+    <p>
+
+        Cette version du Rami peut se jouer
+        à plusieurs joueurs.
+
+    </p>
+
+    <p>
+
+        Le nombre exact de cartes distribuées
+        peut varier selon le nombre de joueurs
+        et la variante.
+
+    </p>
+
+</div>
+
+
+
+<!-- MATERIEL -->
+
+<div class="bloc">
+
+    <h2>🧩 3. Matériel</h2>
+
+    <p>
+
+        Il faut généralement :
+
+    </p>
+
+    <ul>
+
+        <li>
+            un jeu de cartes ;
+        </li>
+
+        <li>
+            une pioche ;
+        </li>
+
+        <li>
+            une défausse ;
+        </li>
+
+        <li>
+            éventuellement des jokers,
+            selon la variante.
+        </li>
+
+    </ul>
+
+</div>
+
+
+
+<!-- CARTES -->
+
+<div class="bloc">
+
+    <h2>🃏 4. Les cartes</h2>
+
+    <p>
+
+        Un jeu classique possède quatre couleurs :
+
+    </p>
+
+    <ul>
+
+        <li>♠ Pique</li>
+        <li>♥ Cœur</li>
+        <li>♦ Carreau</li>
+        <li>♣ Trèfle</li>
+
+    </ul>
+
+    <p>
+
+        Les valeurs vont généralement
+        du 2 à l'As, avec les figures :
+
+        <strong>Valet, Dame et Roi</strong>.
+
+    </p>
+
+</div>
+
+
+
+<!-- COMBINAISONS -->
+
+<div class="bloc important">
+
+    <h2>🧩 5. Les combinaisons</h2>
+
+    <p>
+
+        Pour poser des cartes, il faut former
+        des combinaisons valides.
+
+    </p>
+
+    <h3>📏 La suite</h3>
+
+    <p>
+
+        Une suite est composée d'au moins
+        trois cartes consécutives
+        de la même couleur.
+
+    </p>
+
+    <div class="exemple">
+
+        <p>
+
+            <span class="carte">7♥</span>
+            <span class="carte">8♥</span>
+            <span class="carte">9♥</span>
+
+        </p>
+
+        <p>
+
+            Ces trois cartes forment
+            une suite valide.
+
+        </p>
+
+    </div>
+
+
+    <h3>👥 Le brelan ou carré</h3>
+
+    <p>
+
+        Il s'agit de plusieurs cartes
+        de même valeur mais de couleurs
+        différentes.
+
+    </p>
+
+    <div class="exemple">
+
+        <p>
+
+            <span class="carte">8♠</span>
+            <span class="carte">8♥</span>
+            <span class="carte">8♦</span>
+
+        </p>
+
+        <p>
+
+            Les cartes ont toutes
+            la même valeur : 8.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- MISE EN PLACE -->
+
+<div class="bloc">
+
+    <h2>🏁 6. Mise en place</h2>
+
+    <p>
+
+        Les cartes sont mélangées.
+
+    </p>
+
+    <p>
+
+        Chaque joueur reçoit le nombre
+        de cartes prévu par la variante jouée.
+
+    </p>
+
+    <p>
+
+        Les cartes restantes forment
+        la pioche.
+
+    </p>
+
+    <p>
+
+        Une carte est placée face visible
+        pour commencer la défausse.
+
+    </p>
+
+</div>
+
+
+
+<!-- ORDRE -->
+
+<div class="bloc">
+
+    <h2>🔄 7. Ordre de jeu</h2>
+
+    <p>
+
+        Les joueurs jouent chacun leur tour,
+        généralement dans le sens des aiguilles
+        d'une montre.
+
+    </p>
+
+    <p>
+
+        À chaque tour, le joueur doit effectuer
+        les actions prévues dans l'ordre.
+
+    </p>
+
+</div>
+
+
+
+<!-- TOUR -->
+
+<div class="bloc important">
+
+    <h2>🔄 8. Déroulement d'un tour</h2>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">1️⃣</span>
+
+            Le joueur prend une carte.
+
+        </p>
+
+        <p>
+
+            Il peut généralement la prendre
+            sur la pioche ou prendre la carte
+            visible de la défausse selon
+            les règles utilisées.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">2️⃣</span>
+
+            Le joueur regarde sa main
+            et cherche à former des combinaisons.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">3️⃣</span>
+
+            Il peut poser les combinaisons
+            autorisées par la variante.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">4️⃣</span>
+
+            Il termine son tour en défaussant
+            une carte.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- PIOCHE -->
+
+<div class="bloc">
+
+    <h2>📚 9. La pioche</h2>
+
+    <p>
+
+        La pioche contient les cartes
+        qui n'ont pas encore été utilisées.
+
+    </p>
+
+    <p>
+
+        Lorsqu'un joueur choisit de piocher,
+        il prend généralement la carte du dessus.
+
+    </p>
+
+    <p>
+
+        La carte est ajoutée à sa main
+        et peut ensuite être utilisée
+        pour former une combinaison.
+
+    </p>
+
+</div>
+
+
+
+<!-- DEFAUSSE -->
+
+<div class="bloc important">
+
+    <h2>🗑️ 10. La défausse</h2>
+
+    <p>
+
+        La défausse est une pile de cartes
+        placées face visible.
+
+    </p>
+
+    <p>
+
+        À la fin de son tour, le joueur
+        dépose généralement une carte
+        de sa main sur cette pile.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            La carte défaussée devient visible
+            pour les autres joueurs.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- POSER -->
+
+<div class="bloc important">
+
+    <h2>🃏 11. Poser une combinaison</h2>
+
+    <p>
+
+        Lorsqu'un joueur possède une combinaison
+        valide, il peut la poser devant lui
+        selon les règles de la variante.
+
+    </p>
+
+    <p>
+
+        Une fois posées, les cartes ne font
+        plus partie de sa main.
+
+    </p>
+
+    <div class="exemple">
+
+        <p>
+
+            Exemple de suite :
+
+        </p>
+
+        <p>
+
+            <span class="carte">4♣</span>
+            <span class="carte">5♣</span>
+            <span class="carte">6♣</span>
+            <span class="carte">7♣</span>
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- AJOUT -->
+
+<div class="bloc">
+
+    <h2>➕ 12. Ajouter des cartes</h2>
+
+    <p>
+
+        Dans de nombreuses variantes,
+        un joueur peut ajouter des cartes
+        à des combinaisons déjà posées.
+
+    </p>
+
+    <div class="exemple">
+
+        <p>
+
+            Une suite posée :
+
+        </p>
+
+        <p>
+
+            5♦ 6♦ 7♦
+
+        </p>
+
+        <p>
+
+            Une carte 8♦ peut permettre
+            de prolonger cette suite.
+
+        </p>
+
+    </div>
+
+    <p>
+
+        Les règles exactes concernant
+        ces ajouts peuvent varier.
+
+    </p>
+
+</div>
+
+
+
+<!-- JOKER -->
+
+<div class="bloc important">
+
+    <h2>🃏 13. Les jokers</h2>
+
+    <p>
+
+        Certaines versions du Rami utilisent
+        des jokers.
+
+    </p>
+
+    <p>
+
+        Un joker peut remplacer une carte
+        manquante dans certaines combinaisons.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            Exemple :
+
+        </p>
+
+        <p>
+
+            7♠ — Joker — 9♠
+
+        </p>
+
+        <p>
+
+            Le joker peut représenter
+            le 8♠ dans une variante
+            qui autorise cette utilisation.
+
+        </p>
+
+    </div>
+
+    <p>
+
+        La manière de récupérer ou remplacer
+        un joker dépend de la variante.
+
+    </p>
+
+</div>
+
+
+
+<!-- AS -->
+
+<div class="bloc">
+
+    <h2>🅰️ 14. Le rôle de l'As</h2>
+
+    <p>
+
+        L'utilisation de l'As dépend
+        des règles choisies.
+
+    </p>
+
+    <p>
+
+        Dans de nombreuses variantes,
+        l'As peut être utilisé avant le 2
+        dans une suite :
+
+    </p>
+
+    <div class="exemple">
+
+        <p>
+
+            A♠ 2♠ 3♠
+
+        </p>
+
+    </div>
+
+    <p>
+
+        Il peut aussi être utilisé après le Roi
+        dans certaines variantes :
+
+    </p>
+
+    <div class="exemple">
+
+        <p>
+
+            Q♥ K♥ A♥
+
+        </p>
+
+    </div>
+
+    <p>
+
+        Il faut donc utiliser la règle
+        de la variante choisie.
+
+    </p>
+
+</div>
+
+
+
+<!-- FIN DE MANCHE -->
+
+<div class="bloc important">
+
+    <h2>🏁 15. Fin d'une manche</h2>
+
+    <p>
+
+        Une manche se termine généralement
+        lorsqu'un joueur réussit à se débarrasser
+        de toutes ses cartes selon les règles
+        de la variante.
+
+    </p>
+
+    <p>
+
+        Les autres joueurs comptent alors
+        les cartes qui leur restent en main.
+
+    </p>
+
+</div>
+
+
+
+<!-- COMPTAGE -->
+
+<div class="bloc important">
+
+    <h2>🔢 16. Comptage des points</h2>
+
+    <p>
+
+        Dans les variantes utilisant
+        un système de score, les cartes
+        restantes dans la main donnent
+        généralement des points de pénalité.
+
+    </p>
+
+    <p>
+
+        La valeur exacte des cartes dépend
+        de la variante.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            Plus un joueur garde de cartes
+            importantes en main à la fin
+            d'une manche, plus son score
+            peut augmenter.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- EXEMPLE TOUR -->
+
+<div class="bloc important">
+
+    <h2>🎮 17. Exemple d'un tour complet</h2>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">1️⃣</span>
+
+            Le joueur possède plusieurs cartes
+            dans sa main.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">2️⃣</span>
+
+            Il pioche une carte.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">3️⃣</span>
+
+            Il remarque qu'il peut former
+            une suite avec trois cartes.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">4️⃣</span>
+
+            Il pose cette combinaison
+            si les règles de la partie
+            l'autorisent.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">5️⃣</span>
+
+            Il choisit une carte de sa main
+            et la place dans la défausse.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            Son tour est terminé.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- STRATEGIE -->
+
+<div class="bloc">
+
+    <h2>🧠 18. Observer les cartes</h2>
+
+    <p>
+
+        Les joueurs doivent essayer de
+        comprendre quelles cartes peuvent
+        être utiles pour leurs propres
+        combinaisons.
+
+    </p>
+
+    <p>
+
+        Il est également possible d'observer
+        les cartes prises ou défaussées
+        par les adversaires.
+
+    </p>
+
+    <p>
+
+        Cela peut donner des informations
+        sur les combinaisons qu'ils cherchent
+        peut-être à construire.
+
+    </p>
+
+</div>
+
+
+
+<!-- PIoche VIDE -->
+
+<div class="bloc important">
+
+    <h2>📚 19. Si la pioche est vide</h2>
+
+    <p>
+
+        Lorsque la pioche est épuisée,
+        la manière de continuer dépend
+        de la variante.
+
+    </p>
+
+    <p>
+
+        Certaines règles permettent
+        de reformer une nouvelle pioche
+        avec une partie de la défausse.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            ⚠️ Il faut conserver la carte
+            supérieure de la défausse visible
+            si la variante prévoit de reconstruire
+            la pioche.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- CAS PARTICULIERS -->
+
+<div class="bloc">
+
+    <h2>⚠️ 20. Cas particuliers</h2>
+
+    <ul>
+
+        <li>
+            Une combinaison doit respecter
+            les règles de la variante jouée.
+        </li>
+
+        <li>
+            Une suite utilise des cartes
+            consécutives de la même couleur.
+        </li>
+
+        <li>
+            Un groupe utilise des cartes
+            de même valeur.
+        </li>
+
+        <li>
+            Une carte déjà posée ne retourne
+            normalement pas dans la main,
+            sauf règle particulière.
+        </li>
+
+        <li>
+            Les règles concernant les jokers
+            peuvent varier.
+        </li>
+
+        <li>
+            La valeur de l'As peut varier
+            selon la variante.
+        </li>
+
+        <li>
+            Le nombre de cartes distribuées
+            peut également varier.
+        </li>
+
+    </ul>
+
+</div>
+
+
+
+<!-- VARIANTES -->
+
+<div class="bloc">
+
+    <h2>🔀 21. Les variantes du Rami</h2>
+
+    <p>
+
+        Le mot « Rami » désigne une famille
+        de jeux de cartes possédant plusieurs
+        variantes.
+
+    </p>
+
+    <p>
+
+        Les différences peuvent concerner :
+
+    </p>
+
+    <ul>
+
+        <li>
+            le nombre de cartes distribuées ;
+        </li>
+
+        <li>
+            le nombre de jeux utilisés ;
+        </li>
+
+        <li>
+            la présence de jokers ;
+        </li>
+
+        <li>
+            les règles de la défausse ;
+        </li>
+
+        <li>
+            les conditions pour poser ;
+        </li>
+
+        <li>
+            le système de points ;
+        </li>
+
+        <li>
+            la valeur de l'As.
+        </li>
+
+    </ul>
+
+    <p>
+
+        Avant de commencer, les joueurs
+        doivent donc se mettre d'accord
+        sur la variante utilisée.
+
+    </p>
+
+</div>
+
+
+
+<!-- RESUME -->
+
+<div class="bloc important">
+
+    <h2>📌 22. Résumé des règles</h2>
+
+    <ol>
+
+        <li>
+            Les cartes sont mélangées.
+        </li>
+
+        <li>
+            Chaque joueur reçoit des cartes.
+        </li>
+
+        <li>
+            Le reste forme la pioche.
+        </li>
+
+        <li>
+            Une défausse est commencée.
+        </li>
+
+        <li>
+            Les joueurs jouent chacun leur tour.
+        </li>
+
+        <li>
+            Un joueur pioche généralement
+            une carte au début de son tour.
+        </li>
+
+        <li>
+            Il cherche à former des combinaisons.
+        </li>
+
+        <li>
+            Les suites utilisent des cartes
+            consécutives de même couleur.
+        </li>
+
+        <li>
+            Les groupes utilisent des cartes
+            de même valeur.
+        </li>
+
+        <li>
+            Le joueur peut poser les combinaisons
+            autorisées.
+        </li>
+
+        <li>
+            Il termine généralement son tour
+            en défaussant une carte.
+        </li>
+
+        <li>
+            La manche se termine lorsqu'un joueur
+            n'a plus de cartes selon la variante.
+        </li>
+
+        <li>
+            Le score est ensuite calculé
+            selon les règles choisies.
+        </li>
+
+    </ol>
+
+</div>
+
+
+
+<a
+    class="retour"
+    href="index.html">
+
+    ← Retour à tous les jeux
+
+</a>
+
+
+</main>
+
+
+
+<footer>
+
+    © 2026 - Règles de jeux
+
+</footer>
+
+
+
+<script>
+
+function ouvrirMenu() {
+
+    let menu = document.getElementById("menu");
+
+    if (menu.style.display === "block") {
+
+        menu.style.display = "none";
+
+    }
+
+    else {
+
+        menu.style.display = "block";
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>

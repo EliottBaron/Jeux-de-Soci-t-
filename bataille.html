@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bataille - Règles de jeux</title>
+
+
+    <style>
+
+        :root {
+            --fond: #f3ead8;
+            --marron: #3b271c;
+            --marron-clair: #654936;
+            --creme: #fffaf0;
+            --dore: #c89b3c;
+            --dore-clair: #e4c77d;
+            --texte: #2b211b;
+        }
+
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+            margin: 0;
+            background-color: var(--fond);
+            color: var(--texte);
+            font-family: Arial, sans-serif;
+        }
+
+
+        /* =========================
+           EN-TÊTE
+        ========================= */
+
+        header {
+
+            background-color: var(--marron);
+
+            color: white;
+
+            padding: 18px 30px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+        }
+
+
+        .logo {
+
+            font-size: 24px;
+
+            font-weight: bold;
+
+        }
+
+
+        /* =========================
+           BOUTON MENU
+        ========================= */
+
+        .menu-bouton {
+
+            background: transparent;
+
+            border: none;
+
+            cursor: pointer;
+
+            padding: 5px;
+
+        }
+
+
+        .menu-bouton span {
+
+            display: block;
+
+            width: 28px;
+
+            height: 3px;
+
+            background-color: white;
+
+            margin: 5px 0;
+
+            border-radius: 5px;
+
+        }
+
+
+        .menu {
+
+            display: none;
+
+            position: absolute;
+
+            right: 25px;
+
+            top: 70px;
+
+            background-color: var(--creme);
+
+            width: 190px;
+
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+
+            border-radius: 10px;
+
+            overflow: hidden;
+
+            z-index: 10;
+
+        }
+
+
+        .menu a {
+
+            display: block;
+
+            padding: 14px 18px;
+
+            color: var(--texte);
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+        }
+
+
+        .menu a:hover {
+
+            background-color: var(--dore-clair);
+
+        }
+
+
+        /* =========================
+           CONTENU
+        ========================= */
+
+        .contenu {
+
+            max-width: 950px;
+
+            margin: 40px auto;
+
+            padding: 0 20px;
+
+        }
+
+
+        h1 {
+
+            text-align: center;
+
+            color: var(--marron);
+
+            font-size: 40px;
+
+            margin-bottom: 40px;
+
+        }
+
+
+        h2 {
+
+            color: var(--marron);
+
+            font-size: 27px;
+
+            margin-top: 0;
+
+        }
+
+
+        h3 {
+
+            color: var(--marron-clair);
+
+            font-size: 21px;
+
+        }
+
+
+        p,
+        li {
+
+            font-size: 18px;
+
+            line-height: 1.7;
+
+        }
+
+
+        /* =========================
+           BLOCS
+        ========================= */
+
+        .bloc {
+
+            background-color: var(--creme);
+
+            padding: 28px;
+
+            margin-bottom: 25px;
+
+            border-radius: 15px;
+
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+        }
+
+
+        .important {
+
+            border-left: 6px solid var(--dore);
+
+        }
+
+
+        .etape {
+
+            background-color: #f8efdf;
+
+            padding: 18px;
+
+            margin: 15px 0;
+
+            border-radius: 10px;
+
+        }
+
+
+        .numero {
+
+            color: var(--dore);
+
+            font-weight: bold;
+
+        }
+
+
+        /* =========================
+           CARTES D'EXEMPLE
+        ========================= */
+
+        .carte-exemple {
+
+            display: inline-block;
+
+            background-color: white;
+
+            border: 2px solid var(--marron);
+
+            border-radius: 8px;
+
+            padding: 12px 18px;
+
+            margin: 5px;
+
+            font-size: 20px;
+
+            font-weight: bold;
+
+        }
+
+
+        /* =========================
+           BOUTON RETOUR
+        ========================= */
+
+        .retour {
+
+            display: inline-block;
+
+            margin-top: 10px;
+
+            padding: 13px 22px;
+
+            background-color: var(--marron);
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 8px;
+
+            font-weight: bold;
+
+        }
+
+
+        .retour:hover {
+
+            background-color: var(--marron-clair);
+
+        }
+
+
+        /* =========================
+           PIED DE PAGE
+        ========================= */
+
+        footer {
+
+            margin-top: 50px;
+
+            background-color: var(--marron);
+
+            color: white;
+
+            text-align: center;
+
+            padding: 20px;
+
+        }
+
+
+        /* =========================
+           TÉLÉPHONE
+        ========================= */
+
+        @media (max-width: 800px) {
+
+            h1 {
+
+                font-size: 32px;
+
+            }
+
+            h2 {
+
+                font-size: 24px;
+
+            }
+
+            p,
+            li {
+
+                font-size: 16px;
+
+            }
+
+            .contenu {
+
+                margin-top: 25px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     EN-TÊTE
+========================= -->
+
+<header>
+
+    <div class="logo">
+
+        🎲 Règles de jeux
+
+    </div>
+
+
+    <button
+        class="menu-bouton"
+        onclick="ouvrirMenu()">
+
+        <span></span>
+
+        <span></span>
+
+        <span></span>
+
+    </button>
+
+</header>
+
+
+
+<!-- =========================
+     MENU
+========================= -->
+
+<div
+    class="menu"
+    id="menu">
+
+    <a href="index.html">
+        Accueil
+    </a>
+
+    <a href="index.html#jeux">
+        Tous les jeux
+    </a>
+
+    <a href="a-propos.html">
+        À propos
+    </a>
+
+</div>
+
+
+
+<!-- =========================
+     CONTENU
+========================= -->
+
+<main class="contenu">
+
+
+<h1>🃏 La Bataille</h1>
+
+
+
+<!-- =========================
+     BUT
+========================= -->
+
+<div class="bloc">
+
+    <h2>
+        🎯 1. But du jeu
+    </h2>
+
+
+    <p>
+
+        Le but de la Bataille est de récupérer
+        toutes les cartes des autres joueurs.
+
+    </p>
+
+
+    <p>
+
+        Pour cela, les joueurs comparent
+        leurs cartes une par une.
+
+    </p>
+
+
+    <p>
+
+        À chaque tour, le joueur qui possède
+        la carte de plus grande valeur remporte
+        les cartes jouées.
+
+    </p>
+
+
+    <p>
+
+        Le jeu continue jusqu'à ce qu'un joueur
+        possède toutes les cartes.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     JOUEURS
+========================= -->
+
+<div class="bloc">
+
+    <h2>
+        👥 2. Nombre de joueurs
+    </h2>
+
+
+    <p>
+
+        La Bataille classique se joue
+        généralement à <strong>2 joueurs</strong>.
+
+    </p>
+
+
+    <p>
+
+        Il est également possible de jouer
+        avec davantage de joueurs en adaptant
+        la distribution des cartes.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     MATÉRIEL
+========================= -->
+
+<div class="bloc">
+
+    <h2>
+        🃏 3. Matériel
+    </h2>
+
+
+    <p>
+
+        Pour jouer à la Bataille classique,
+        il faut un paquet de
+        <strong>52 cartes</strong>.
+
+    </p>
+
+
+    <p>
+
+        Les cartes vont de la plus faible
+        à la plus forte.
+
+    </p>
+
+
+    <h3>
+        Ordre des cartes
+    </h3>
+
+
+    <p>
+
+        Dans la version classique,
+        l'ordre est :
+
+    </p>
+
+
+    <div class="carte-exemple">
+        2
+    </div>
+
+    <div class="carte-exemple">
+        3
+    </div>
+
+    <div class="carte-exemple">
+        4
+    </div>
+
+    <div class="carte-exemple">
+        ...
+    </div>
+
+    <div class="carte-exemple">
+        10
+    </div>
+
+    <div class="carte-exemple">
+        Valet
+    </div>
+
+    <div class="carte-exemple">
+        Dame
+    </div>
+
+    <div class="carte-exemple">
+        Roi
+    </div>
+
+    <div class="carte-exemple">
+        As
+    </div>
+
+
+    <p>
+
+        L'<strong>As</strong> est donc généralement
+        la carte la plus forte.
+
+    </p>
+
+
+    <p>
+
+        Les quatre couleurs
+        (cœur, carreau, trèfle et pique)
+        n'ont aucune importance pour déterminer
+        quelle carte est la plus forte.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     MISE EN PLACE
+========================= -->
+
+<div class="bloc">
+
+    <h2>
+        🏁 4. Mise en place
+    </h2>
+
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">
+                Étape 1 :
+            </span>
+
+            Mélangez toutes les cartes.
+
+        </p>
+
+    </div>
+
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">
+                Étape 2 :
+            </span>
+
+            Distribuez toutes les cartes
+            entre les joueurs.
+
+        </p>
+
+    </div>
+
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">
+                Étape 3 :
+            </span>
+
+            Chaque joueur forme un paquet
+            avec ses cartes.
+
+        </p>
+
+    </div>
+
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">
+                Étape 4 :
+            </span>
+
+            Les cartes restent généralement
+            face cachée.
+
+        </p>
+
+    </div>
+
+
+    <p>
+
+        Les joueurs ne doivent normalement
+        pas regarder les cartes de leur paquet.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     DÉBUT DU TOUR
+========================= -->
+
+<div class="bloc important">
+
+    <h2>
+        🔄 5. Début d'un tour
+    </h2>
+
+
+    <p>
+
+        Tous les joueurs prennent
+        la carte située au-dessus de leur paquet.
+
+    </p>
+
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">
+                1️⃣
+            </span>
+
+            Chaque joueur prend
+            la première carte de son paquet.
+
+        </p>
+
+    </div>
+
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">
+                2️⃣
+            </span>
+
+            Les joueurs retournent
+            leur carte.
+
+        </p>
+
+    </div>
+
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">
+                3️⃣
+            </span>
+
+            Les joueurs comparent
+            les valeurs des cartes.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     COMPARAISON
+========================= -->
+
+<div class="bloc">
+
+    <h2>
+        ⚖️ 6. Comparer les cartes
+    </h2>
+
+
+    <p>
+
+        Le joueur qui possède
+        la carte la plus forte remporte
+        toutes les cartes jouées pendant
+        ce tour.
+
+    </p>
+
+
+    <h3>
+        Exemple
+    </h3>
+
+
+    <p>
+
+        Le joueur 1 retourne :
+
+    </p>
+
+
+    <div class="carte-exemple">
+        8 ♥
+    </div>
+
+
+    <p>
+
+        Le joueur 2 retourne :
+
+    </p>
+
+
+    <div class="carte-exemple">
+        Dame ♠
+    </div>
+
+
+    <p>
+
+        La Dame est plus forte que le 8.
+
+    </p>
+
+
+    <p>
+
+        Le joueur 2 gagne donc le tour
+        et récupère les deux cartes.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     QUE FAIRE DES CARTES
+========================= -->
+
+<div class="bloc">
+
+    <h2>
+        📚 7. Que fait le gagnant des cartes ?
+    </h2>
+
+
+    <p>
+
+        Le gagnant récupère les cartes
+        qui ont été jouées pendant le tour.
+
+    </p>
+
+
+    <p>
+
+        Il les place généralement
+        sous son propre paquet.
+
+    </p>
+
+
+    <p>
+
+        Les cartes ne sont donc pas simplement
+        retirées du jeu.
+
+    </p>
+
+
+    <p>
+
+        Elles peuvent être rejouées plus tard.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     TOUR SUIVANT
+========================= -->
+
+<div class="bloc">
+
+    <h2>
+        🔄 8. Le tour suivant
+    </h2>
+
+
+    <p>
+
+        Une fois que le gagnant a récupéré
+        les cartes, un nouveau tour commence.
+
+    </p>
+
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">
+                Tour suivant :
+            </span>
+
+            Chaque joueur prend à nouveau
+            la carte du dessus de son paquet.
+
+        </p>
+
+    </div>
+
+
+    <p>
+
+        Le fonctionnement recommence
+        exactement de la même manière.
+
+    </p>
+
+
+    <p>
+
+        Il n'y a normalement aucune action
+        supplémentaire lorsqu'un joueur
+        remporte simplement un tour.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     ÉGALITÉ
+========================= -->
+
+<div class="bloc important">
+
+    <h2>
+        ⚔️ 9. Que se passe-t-il en cas d'égalité ?
+    </h2>
+
+
+    <p>
+
+        Une égalité arrive lorsque les joueurs
+        retournent des cartes de même valeur.
+
+    </p>
+
+
+    <h3>
+        Exemple
+    </h3>
+
+
+    <p>
+
+        Le joueur 1 joue :
+
+    </p>
+
+
+    <div class="carte-exemple">
+        7 ♥
+    </div>
+
+
+    <p>
+
+        Le joueur 2 joue :
+
+    </p>
+
+
+    <div class="carte-exemple">
+        7 ♣
+    </div>
+
+
+    <p>
+
+        Les deux cartes ont la même valeur.
+
+    </p>
+
+
+    <p>
+
+        Une <strong>bataille</strong> commence.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     BATAILLE
+========================= -->
+
+<div class="bloc important">
+
+    <h2>
+        ⚔️ 10. Comment se déroule une bataille ?
+    </h2>
+
+
+    <p>
+
+        Lorsqu'il y a égalité,
+        les joueurs concernés doivent
+        continuer la comparaison.
+
+    </p>
+
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">
+                Étape 1 :
+            </span>
+
+            Les cartes à égalité restent
+            dans le tas remporté par la bataille.
+
+        </p>
+
+    </div>
+
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">
+                Étape 2 :
+            </span>
+
+            Chaque joueur pose une nouvelle
+            carte face cachée.
+
+        </p>
+
+    </div>
+
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">
+                Étape 3 :
+            </span>
+
+            Chaque joueur pose ensuite
+            une nouvelle carte face visible.
+
+        </p>
+
+    </div>
+
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">
+                Étape 4 :
+            </span>
+
+            Les nouvelles cartes visibles
+            sont comparées.
+
+        </p>
+
+    </div>
+
+
+    <p>
+
+        Le joueur qui possède la carte visible
+        la plus forte remporte alors toutes
+        les cartes engagées dans la bataille.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     NOUVELLE ÉGALITÉ
+========================= -->
+
+<div class="bloc">
+
+    <h2>
+        🔥 11. Si une nouvelle égalité arrive
+    </h2>
+
+
+    <p>
+
+        Une nouvelle égalité peut arriver
+        pendant une bataille.
+
+    </p>
+
+
+    <p>
+
+        Dans ce cas, la bataille continue.
+
+    </p>
+
+
+    <p>
+
+        Les joueurs posent à nouveau
+        des cartes cachées puis des cartes
+        visibles selon les règles utilisées.
+
+    </p>
+
+
+    <p>
+
+        La bataille continue jusqu'à ce qu'un
+        joueur obtienne une carte supérieure
+        à celle de l'autre joueur.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     MANQUE DE CARTES
+========================= -->
+
+<div class="bloc important">
+
+    <h2>
+        ⚠️ 12. Que faire si un joueur n'a pas assez de cartes ?
+    </h2>
+
+
+    <p>
+
+        Cette situation peut arriver
+        pendant une bataille.
+
+    </p>
+
+
+    <p>
+
+        Par exemple, un joueur peut avoir
+        seulement une ou deux cartes restantes
+        alors qu'une bataille demande
+        plusieurs cartes.
+
+    </p>
+
+
+    <p>
+
+        Dans les règles classiques,
+        les joueurs doivent appliquer
+        la variante prévue avant la partie
+        pour gérer cette situation.
+
+    </p>
+
+
+    <p>
+
+        Une règle courante consiste à jouer
+        avec les cartes disponibles et à considérer
+        qu'un joueur qui ne peut plus continuer
+        la bataille perd.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     JOUEUR QUI PERD
+========================= -->
+
+<div class="bloc">
+
+    <h2>
+        📉 13. Quand un joueur n'a plus de cartes
+    </h2>
+
+
+    <p>
+
+        Un joueur peut progressivement perdre
+        toutes ses cartes.
+
+    </p>
+
+
+    <p>
+
+        Tant qu'il possède encore des cartes,
+        il peut continuer à jouer.
+
+    </p>
+
+
+    <p>
+
+        Lorsqu'il ne possède plus aucune carte,
+        il ne peut plus participer aux tours.
+
+    </p>
+
+
+    <p>
+
+        Dans une partie à deux joueurs,
+        cela signifie que l'autre joueur
+        possède toutes les cartes.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     TOUR PAR TOUR
+========================= -->
+
+<div class="bloc">
+
+    <h2>
+        🔢 14. Résumé d'un tour complet
+    </h2>
+
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">
+                1.
+            </span>
+
+            Chaque joueur prend
+            la carte du dessus.
+
+        </p>
+
+    </div>
+
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">
+                2.
+            </span>
+
+            Les cartes sont retournées.
+
+        </p>
+
+    </div>
+
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">
+                3.
+            </span>
+
+            Les valeurs sont comparées.
+
+        </p>
+
+    </div>
+
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">
+                4.
+            </span>
+
+            Le joueur ayant la carte
+            la plus forte gagne.
+
+        </p>
+
+    </div>
+
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">
+                5.
+            </span>
+
+            Il récupère les cartes.
+
+        </p>
+
+    </div>
+
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">
+                6.
+            </span>
+
+            Les cartes sont ajoutées
+            à son paquet.
+
+        </p>
+
+    </div>
+
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">
+                7.
+            </span>
+
+            Un nouveau tour commence.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     FIN
+========================= -->
+
+<div class="bloc important">
+
+    <h2>
+        🏆 15. Fin de la partie
+    </h2>
+
+
+    <p>
+
+        Dans la Bataille classique à deux joueurs,
+        la partie se termine lorsqu'un joueur
+        possède toutes les cartes.
+
+    </p>
+
+
+    <p>
+
+        Le joueur qui possède toutes les cartes
+        est déclaré vainqueur.
+
+    </p>
+
+
+    <p>
+
+        L'autre joueur a alors perdu
+        parce qu'il n'a plus aucune carte
+        à jouer.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     EXEMPLE COMPLET
+========================= -->
+
+<div class="bloc">
+
+    <h2>
+        🎮 16. Exemple d'une partie
+    </h2>
+
+
+    <h3>
+        Premier tour
+    </h3>
+
+
+    <p>
+
+        Joueur 1 :
+        <strong>9 ♥</strong>
+
+    </p>
+
+
+    <p>
+
+        Joueur 2 :
+        <strong>Roi ♣</strong>
+
+    </p>
+
+
+    <p>
+
+        Le Roi est plus fort.
+
+        Le joueur 2 récupère les deux cartes.
+
+    </p>
+
+
+    <h3>
+        Deuxième tour
+    </h3>
+
+
+    <p>
+
+        Joueur 1 :
+        <strong>7 ♦</strong>
+
+    </p>
+
+
+    <p>
+
+        Joueur 2 :
+        <strong>7 ♠</strong>
+
+    </p>
+
+
+    <p>
+
+        Égalité !
+
+        Une bataille commence.
+
+    </p>
+
+
+    <p>
+
+        Les joueurs posent leurs cartes
+        supplémentaires selon les règles
+        de bataille.
+
+    </p>
+
+
+    <p>
+
+        Une nouvelle carte est ensuite révélée.
+
+        Le joueur qui obtient la plus forte
+        récupère toutes les cartes engagées
+        dans la bataille.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     CONSEILS
+========================= -->
+
+<div class="bloc">
+
+    <h2>
+        🧠 17. À retenir
+    </h2>
+
+
+    <ul>
+
+        <li>
+            Les couleurs des cartes
+            ne comptent pas.
+        </li>
+
+        <li>
+            L'As est généralement
+            la carte la plus forte.
+        </li>
+
+        <li>
+            Une carte plus forte remporte
+            le tour.
+        </li>
+
+        <li>
+            En cas d'égalité,
+            une bataille commence.
+        </li>
+
+        <li>
+            Le gagnant récupère
+            les cartes jouées.
+        </li>
+
+        <li>
+            La partie continue jusqu'à ce
+            qu'un joueur possède toutes
+            les cartes.
+        </li>
+
+    </ul>
+
+</div>
+
+
+
+<a
+    class="retour"
+    href="index.html">
+
+    ← Retour à tous les jeux
+
+</a>
+
+
+</main>
+
+
+
+<!-- =========================
+     PIED DE PAGE
+========================= -->
+
+<footer>
+
+    © 2026 - Règles de jeux
+
+</footer>
+
+
+
+<script>
+
+function ouvrirMenu() {
+
+    let menu = document.getElementById("menu");
+
+
+    if (menu.style.display === "block") {
+
+        menu.style.display = "none";
+
+    }
+
+    else {
+
+        menu.style.display = "block";
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>

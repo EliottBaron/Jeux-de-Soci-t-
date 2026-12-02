@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tarot - Règles de jeux</title>
+
+    <style>
+
+        :root {
+            --fond: #f3ead8;
+            --marron: #3b271c;
+            --marron-clair: #654936;
+            --creme: #fffaf0;
+            --dore: #c89b3c;
+            --dore-clair: #e4c77d;
+            --texte: #2b211b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--fond);
+            color: var(--texte);
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background-color: var(--marron);
+            color: white;
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .menu-bouton {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .menu-bouton span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background-color: white;
+            margin: 5px 0;
+            border-radius: 5px;
+        }
+
+        .menu {
+            display: none;
+            position: absolute;
+            right: 25px;
+            top: 70px;
+            background-color: var(--creme);
+            width: 190px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .menu a {
+            display: block;
+            padding: 14px 18px;
+            color: var(--texte);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .menu a:hover {
+            background-color: var(--dore-clair);
+        }
+
+        .contenu {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--marron);
+            font-size: 40px;
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            color: var(--marron);
+            font-size: 27px;
+            margin-top: 0;
+        }
+
+        h3 {
+            color: var(--marron-clair);
+            font-size: 21px;
+        }
+
+        p,
+        li {
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .bloc {
+            background-color: var(--creme);
+            padding: 28px;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .important {
+            border-left: 6px solid var(--dore);
+        }
+
+        .etape {
+            background-color: #f8efdf;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+
+        .numero {
+            color: var(--dore);
+            font-weight: bold;
+        }
+
+        .exemple {
+            background-color: white;
+            border: 2px solid var(--dore-clair);
+            padding: 18px;
+            margin-top: 15px;
+            border-radius: 10px;
+        }
+
+        .carte {
+            display: inline-block;
+            background-color: white;
+            border: 2px solid var(--marron);
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin: 4px;
+            font-weight: bold;
+        }
+
+        .retour {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 13px 22px;
+            background-color: var(--marron);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .retour:hover {
+            background-color: var(--marron-clair);
+        }
+
+        footer {
+            margin-top: 50px;
+            background-color: var(--marron);
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media (max-width: 800px) {
+
+            h1 {
+                font-size: 32px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            p,
+            li {
+                font-size: 16px;
+            }
+
+            .contenu {
+                margin-top: 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <div class="logo">
+        🎲 Règles de jeux
+    </div>
+
+    <button
+        class="menu-bouton"
+        onclick="ouvrirMenu()">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </button>
+
+</header>
+
+
+
+<div class="menu" id="menu">
+
+    <a href="index.html">
+        Accueil
+    </a>
+
+    <a href="index.html#jeux">
+        Tous les jeux
+    </a>
+
+    <a href="a-propos.html">
+        À propos
+    </a>
+
+</div>
+
+
+
+<main class="contenu">
+
+
+<h1>🃏 Le Tarot</h1>
+
+
+
+<!-- BUT -->
+
+<div class="bloc">
+
+    <h2>🎯 1. But du jeu</h2>
+
+    <p>
+
+        Le Tarot est un jeu de cartes
+        dans lequel un joueur, appelé
+        <strong>le preneur</strong>, joue
+        contre les autres joueurs,
+        appelés <strong>les défenseurs</strong>.
+
+    </p>
+
+    <p>
+
+        Le but du preneur est de réaliser
+        suffisamment de points grâce aux plis
+        qu'il remporte pour atteindre
+        le contrat annoncé au début de la partie.
+
+    </p>
+
+    <p>
+
+        Les défenseurs doivent au contraire
+        essayer de l'empêcher de réussir
+        son contrat.
+
+    </p>
+
+</div>
+
+
+
+<!-- JOUEURS -->
+
+<div class="bloc">
+
+    <h2>👥 2. Nombre de joueurs</h2>
+
+    <p>
+
+        Le Tarot français peut se jouer
+        à plusieurs nombres de joueurs.
+
+    </p>
+
+    <p>
+
+        Cette page présente principalement
+        la version à <strong>4 joueurs</strong>,
+        qui est une des formes les plus
+        courantes du Tarot français.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            À 4 joueurs :
+
+        </p>
+
+        <ul>
+
+            <li>1 preneur</li>
+
+            <li>3 défenseurs</li>
+
+        </ul>
+
+    </div>
+
+</div>
+
+
+
+<!-- MATERIEL -->
+
+<div class="bloc">
+
+    <h2>🧩 3. Le jeu de cartes</h2>
+
+    <p>
+
+        Le Tarot utilise un jeu de
+        <strong>78 cartes</strong>.
+
+    </p>
+
+    <p>
+
+        Il contient :
+
+    </p>
+
+    <ul>
+
+        <li>
+            4 couleurs classiques :
+            cœur, carreau, trèfle et pique ;
+        </li>
+
+        <li>
+            21 cartes appelées
+            <strong>atouts</strong> ;
+        </li>
+
+        <li>
+            1 carte spéciale appelée
+            <strong>l'Excuse</strong>.
+        </li>
+
+    </ul>
+
+</div>
+
+
+
+<!-- CARTES -->
+
+<div class="bloc important">
+
+    <h2>🃏 4. Les cartes importantes</h2>
+
+    <h3>⭐ Les atouts</h3>
+
+    <p>
+
+        Les atouts sont numérotés de
+        <strong>1 à 21</strong>.
+
+    </p>
+
+    <p>
+
+        Plus le numéro de l'atout est élevé,
+        plus l'atout est puissant.
+
+    </p>
+
+    <div class="exemple">
+
+        <p>
+
+            <span class="carte">Atout 5</span>
+
+            <span class="carte">Atout 12</span>
+
+            <span class="carte">Atout 21</span>
+
+        </p>
+
+        <p>
+
+            Le 21 est plus fort que le 12,
+            et le 12 est plus fort que le 5.
+
+        </p>
+
+    </div>
+
+
+    <h3>🥇 Le Petit</h3>
+
+    <p>
+
+        L'atout numéro <strong>1</strong>
+        est appelé le <strong>Petit</strong>.
+
+    </p>
+
+    <p>
+
+        C'est le plus petit des atouts,
+        mais il possède une grande importance
+        dans le jeu.
+
+    </p>
+
+
+    <h3>👑 Le 21</h3>
+
+    <p>
+
+        L'atout numéro <strong>21</strong>
+        est le plus fort des atouts.
+
+    </p>
+
+
+    <h3>🃏 L'Excuse</h3>
+
+    <p>
+
+        L'Excuse est une carte spéciale.
+        Elle ne fonctionne pas exactement
+        comme les autres cartes.
+
+    </p>
+
+    <p>
+
+        Elle permet généralement au joueur
+        de ne pas fournir la couleur demandée
+        et revient normalement à son propriétaire
+        après le pli.
+
+    </p>
+
+</div>
+
+
+
+<!-- BOUTS -->
+
+<div class="bloc">
+
+    <h2>🏆 5. Les trois cartes majeures</h2>
+
+    <p>
+
+        Le <strong>Petit</strong>, le
+        <strong>21</strong> et l'
+        <strong>Excuse</strong> sont appelés
+        les <strong>bouts</strong>.
+
+    </p>
+
+    <p>
+
+        Leur présence dans les plis du preneur
+        influence le nombre de points qu'il doit
+        réaliser pour réussir son contrat.
+
+    </p>
+
+</div>
+
+
+
+<!-- VALEURS -->
+
+<div class="bloc">
+
+    <h2>🔢 6. Valeur des cartes</h2>
+
+    <p>
+
+        Pour compter les points, les cartes
+        sont regroupées par paires.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            <strong>Bouts et Rois :</strong>
+            4,5 points chacun.
+
+        </p>
+
+        <p>
+
+            <strong>Dames :</strong>
+            3,5 points chacune.
+
+        </p>
+
+        <p>
+
+            <strong>Cavaliers :</strong>
+            2,5 points chacun.
+
+        </p>
+
+        <p>
+
+            <strong>Valets :</strong>
+            1,5 point chacun.
+
+        </p>
+
+        <p>
+
+            <strong>Autres cartes :</strong>
+            0,5 point chacune.
+
+        </p>
+
+    </div>
+
+    <p>
+
+        Cette méthode permet d'obtenir
+        un total de <strong>91 points</strong>
+        pour l'ensemble des cartes.
+
+    </p>
+
+</div>
+
+
+
+<!-- DISTRIBUTION -->
+
+<div class="bloc">
+
+    <h2>🃏 7. Distribution</h2>
+
+    <p>
+
+        Les cartes sont mélangées puis
+        distribuées aux joueurs.
+
+    </p>
+
+    <p>
+
+        À 4 joueurs, chaque joueur reçoit
+        <strong>18 cartes</strong>.
+
+    </p>
+
+    <p>
+
+        Il reste alors <strong>6 cartes</strong>
+        qui forment le <strong>chien</strong>.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            Le chien est placé face cachée
+            au centre de la table.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- ENCHERES -->
+
+<div class="bloc important">
+
+    <h2>📢 8. Les enchères</h2>
+
+    <p>
+
+        Après la distribution, les joueurs
+        annoncent chacun leur tour s'ils souhaitent
+        prendre le jeu.
+
+    </p>
+
+    <p>
+
+        Le joueur qui annonce le contrat
+        le plus élevé devient le preneur.
+
+    </p>
+
+    <p>
+
+        Les contrats sont généralement :
+
+    </p>
+
+    <ul>
+
+        <li>
+            <strong>Prise</strong>
+        </li>
+
+        <li>
+            <strong>Petite</strong>
+        </li>
+
+        <li>
+            <strong>Garde</strong>
+        </li>
+
+        <li>
+            <strong>Garde sans le chien</strong>
+        </li>
+
+        <li>
+            <strong>Garde contre le chien</strong>
+        </li>
+
+    </ul>
+
+</div>
+
+
+
+<!-- CONTRATS -->
+
+<div class="bloc">
+
+    <h2>📜 9. Les contrats</h2>
+
+    <h3>🟢 Prise</h3>
+
+    <p>
+
+        Le preneur prend le chien,
+        l'ajoute à sa main puis écarte
+        six cartes.
+
+    </p>
+
+
+    <h3>🟡 Petite</h3>
+
+    <p>
+
+        La Petite fonctionne comme une prise
+        avec une valeur de contrat supérieure
+        dans les variantes qui l'utilisent.
+
+    </p>
+
+
+    <h3>🟠 Garde</h3>
+
+    <p>
+
+        La Garde fonctionne avec le chien
+        mais possède un coefficient de score
+        plus important.
+
+    </p>
+
+
+    <h3>🔵 Garde sans le chien</h3>
+
+    <p>
+
+        Le preneur ne regarde pas les cartes
+        du chien.
+
+    </p>
+
+    <p>
+
+        Les cartes du chien restent mises
+        de côté et leurs points sont comptés
+        avec ceux du preneur à la fin.
+
+    </p>
+
+
+    <h3>🔴 Garde contre le chien</h3>
+
+    <p>
+
+        Le chien appartient à la défense
+        pour le calcul de la manche.
+
+    </p>
+
+</div>
+
+
+
+<!-- CHIEN -->
+
+<div class="bloc important">
+
+    <h2>🐕 10. Le chien</h2>
+
+    <p>
+
+        Le chien contient six cartes
+        dans une partie à quatre joueurs.
+
+    </p>
+
+    <p>
+
+        Lorsque le contrat permet au preneur
+        de prendre le chien, il le révèle
+        aux joueurs.
+
+    </p>
+
+    <p>
+
+        Le preneur ajoute ensuite ces cartes
+        à sa main.
+
+    </p>
+
+    <p>
+
+        Il doit ensuite choisir six cartes
+        à écarter.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            Les cartes écartées ne sont pas
+            rejouées pendant les plis.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- ECART -->
+
+<div class="bloc">
+
+    <h2>📦 11. L'écart</h2>
+
+    <p>
+
+        Lorsque le preneur prend le chien,
+        il doit généralement former un écart
+        du même nombre de cartes.
+
+    </p>
+
+    <p>
+
+        L'écart reste caché pendant le jeu.
+
+    </p>
+
+    <p>
+
+        Le preneur ne peut normalement pas
+        écarter certaines cartes particulières
+        selon les règles du Tarot.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            Par exemple, les bouts ne doivent
+            généralement pas être placés dans
+            l'écart.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- DEBUT PLIS -->
+
+<div class="bloc important">
+
+    <h2>▶️ 12. Début des plis</h2>
+
+    <p>
+
+        Une fois le contrat et le chien réglés,
+        le jeu commence.
+
+    </p>
+
+    <p>
+
+        Le joueur qui commence pose une carte.
+
+    </p>
+
+    <p>
+
+        Les autres joueurs jouent ensuite
+        chacun leur tour.
+
+    </p>
+
+</div>
+
+
+
+<!-- FOURNIR -->
+
+<div class="bloc important">
+
+    <h2>📌 13. La règle de la couleur</h2>
+
+    <p>
+
+        Lorsqu'une couleur est demandée,
+        un joueur doit normalement fournir
+        cette couleur s'il la possède.
+
+    </p>
+
+    <div class="exemple">
+
+        <p>
+
+            Si le premier joueur joue
+            un <strong>7 de cœur</strong> :
+
+        </p>
+
+        <p>
+
+            les autres joueurs doivent jouer
+            un cœur s'ils en possèdent.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- ATOUT -->
+
+<div class="bloc important">
+
+    <h2>⭐ 14. Jouer un atout</h2>
+
+    <p>
+
+        Si un joueur ne possède pas la couleur
+        demandée, il doit généralement jouer
+        un atout s'il en possède.
+
+    </p>
+
+    <p>
+
+        Lorsqu'un atout a déjà été joué,
+        il faut généralement monter à l'atout
+        si cela est possible.
+
+    </p>
+
+    <div class="exemple">
+
+        <p>
+
+            Un joueur joue l'atout 12.
+
+        </p>
+
+        <p>
+
+            Si le joueur suivant n'a pas
+            la couleur demandée et possède
+            l'atout 15, il doit généralement
+            jouer l'atout 15.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- QUI GAGNE -->
+
+<div class="bloc important">
+
+    <h2>🏆 15. Qui remporte le pli ?</h2>
+
+    <p>
+
+        Le joueur qui possède la carte
+        la plus forte selon les règles
+        du pli remporte les cartes.
+
+    </p>
+
+    <p>
+
+        Si aucun atout n'a été joué,
+        la carte la plus forte de la couleur
+        demandée remporte le pli.
+
+    </p>
+
+    <p>
+
+        Si un ou plusieurs atouts ont été joués,
+        c'est le plus fort atout qui remporte
+        le pli.
+
+    </p>
+
+</div>
+
+
+
+<!-- NOUVEAU PLI -->
+
+<div class="bloc">
+
+    <h2>🔄 16. Après chaque pli</h2>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">1️⃣</span>
+
+            Le gagnant récupère les cartes
+            du pli.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">2️⃣</span>
+
+            Il devient généralement le joueur
+            qui commence le pli suivant.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">3️⃣</span>
+
+            Les joueurs continuent jusqu'à
+            ce que toutes les cartes aient été jouées.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- EXCUSE -->
+
+<div class="bloc important">
+
+    <h2>🃏 17. L'Excuse</h2>
+
+    <p>
+
+        L'Excuse est une carte spéciale.
+
+    </p>
+
+    <p>
+
+        Elle peut généralement être jouée
+        à la place d'une carte normale,
+        sans respecter la couleur demandée.
+
+    </p>
+
+    <p>
+
+        Elle ne remporte normalement pas
+        le pli.
+
+    </p>
+
+    <p>
+
+        Elle revient ensuite à son propriétaire
+        et une carte de faible valeur est
+        généralement donnée au joueur
+        qui a remporté le pli.
+
+    </p>
+
+</div>
+
+
+
+<!-- PETIT -->
+
+<div class="bloc important">
+
+    <h2>🐣 18. Le Petit</h2>
+
+    <p>
+
+        Le Petit est l'atout numéro 1.
+
+    </p>
+
+    <p>
+
+        Il est très faible face aux autres
+        atouts, mais il constitue l'un des
+        trois bouts.
+
+    </p>
+
+    <p>
+
+        Si le Petit se trouve dans les plis
+        du preneur à la fin de la partie,
+        il compte comme un bout pour déterminer
+        le contrat à réaliser.
+
+    </p>
+
+</div>
+
+
+
+<!-- COMPTER -->
+
+<div class="bloc">
+
+    <h2>🔢 19. Compter les points</h2>
+
+    <p>
+
+        Lorsque les 18 plis ont été joués,
+        le preneur compte les points présents
+        dans ses plis.
+
+    </p>
+
+    <p>
+
+        Il compte également les bouts
+        qu'il possède.
+
+    </p>
+
+    <p>
+
+        Le nombre de bouts détermine
+        le nombre de points que le preneur
+        devait atteindre.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            <strong>0 bout :</strong>
+            il faut généralement 56 points.
+
+        </p>
+
+        <p>
+
+            <strong>1 bout :</strong>
+            il faut généralement 51 points.
+
+        </p>
+
+        <p>
+
+            <strong>2 bouts :</strong>
+            il faut généralement 41 points.
+
+        </p>
+
+        <p>
+
+            <strong>3 bouts :</strong>
+            il faut généralement 36 points.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- REUSSITE -->
+
+<div class="bloc important">
+
+    <h2>✅ 20. Si le preneur réussit</h2>
+
+    <p>
+
+        Si le preneur obtient au moins
+        le nombre de points demandé
+        par son contrat, son contrat est réussi.
+
+    </p>
+
+    <p>
+
+        Le score dépend alors du contrat,
+        de l'écart entre le score obtenu
+        et le score demandé, ainsi que
+        des éventuelles primes.
+
+    </p>
+
+</div>
+
+
+
+<!-- ECHEC -->
+
+<div class="bloc important">
+
+    <h2>❌ 21. Si le preneur échoue</h2>
+
+    <p>
+
+        Si le preneur n'atteint pas
+        le nombre de points nécessaire,
+        son contrat est perdu.
+
+    </p>
+
+    <p>
+
+        Le preneur reçoit alors une pénalité
+        calculée selon le contrat et l'écart
+        entre les points nécessaires
+        et les points réellement obtenus.
+
+    </p>
+
+    <p>
+
+        Les défenseurs reçoivent les points
+        correspondants selon le système
+        de score utilisé.
+
+    </p>
+
+</div>
+
+
+
+<!-- PRIMES -->
+
+<div class="bloc">
+
+    <h2>⭐ 22. Les primes</h2>
+
+    <p>
+
+        Le Tarot possède également plusieurs
+        primes possibles.
+
+    </p>
+
+    <h3>🐣 Petit au bout</h3>
+
+    <p>
+
+        Lorsque le Petit est remporté
+        dans le dernier pli, une prime
+        particulière peut être appliquée.
+
+    </p>
+
+    <h3>🎯 Poignée</h3>
+
+    <p>
+
+        Une poignée correspond au fait
+        de posséder suffisamment d'atouts
+        dans sa main.
+
+    </p>
+
+    <h3>🏆 Petit sec</h3>
+
+    <p>
+
+        Certaines règles prévoient également
+        des règles particulières lorsqu'un
+        joueur possède le Petit sans autre atout.
+
+    </p>
+
+    <p>
+
+        Les primes peuvent dépendre
+        de la variante jouée.
+
+    </p>
+
+</div>
+
+
+
+<!-- EXEMPLE -->
+
+<div class="bloc important">
+
+    <h2>🎮 23. Exemple d'un pli</h2>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">1️⃣</span>
+
+            Le premier joueur joue
+            le <strong>10 de cœur</strong>.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">2️⃣</span>
+
+            Un deuxième joueur possède
+            des cœurs : il doit donc
+            jouer un cœur.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">3️⃣</span>
+
+            Un troisième joueur n'a aucun cœur
+            mais possède des atouts :
+            il doit jouer un atout.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">4️⃣</span>
+
+            Un quatrième joueur doit respecter
+            les règles de fourniture et d'atout.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            Le joueur ayant joué le plus fort
+            atout remporte le pli.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- FIN -->
+
+<div class="bloc important">
+
+    <h2>🏁 24. Fin de la partie</h2>
+
+    <p>
+
+        Une manche se termine lorsque toutes
+        les cartes ont été jouées.
+
+    </p>
+
+    <p>
+
+        Les points sont alors calculés
+        et répartis entre le preneur
+        et les défenseurs.
+
+    </p>
+
+    <p>
+
+        Pour une partie composée de plusieurs
+        manches, les joueurs continuent
+        jusqu'au nombre de manches prévu
+        ou jusqu'à la condition de fin
+        choisie avant de commencer.
+
+    </p>
+
+</div>
+
+
+
+<!-- RESUME -->
+
+<div class="bloc important">
+
+    <h2>📌 25. Résumé des règles</h2>
+
+    <ol>
+
+        <li>
+            On distribue les cartes.
+        </li>
+
+        <li>
+            À 4 joueurs, chaque joueur reçoit
+            18 cartes et 6 cartes forment
+            le chien.
+        </li>
+
+        <li>
+            Les joueurs font leurs enchères.
+        </li>
+
+        <li>
+            Le plus gros contrat détermine
+            le preneur.
+        </li>
+
+        <li>
+            Le preneur prend le chien lorsque
+            son contrat le permet.
+        </li>
+
+        <li>
+            Il peut ensuite former son écart.
+        </li>
+
+        <li>
+            Les joueurs jouent les cartes
+            chacun leur tour.
+        </li>
+
+        <li>
+            Il faut fournir la couleur demandée
+            lorsqu'on le peut.
+        </li>
+
+        <li>
+            Si on ne peut pas fournir,
+            on doit généralement jouer un atout.
+        </li>
+
+        <li>
+            Le plus fort atout remporte le pli.
+        </li>
+
+        <li>
+            Sans atout, la plus forte carte
+            de la couleur demandée gagne.
+        </li>
+
+        <li>
+            Les plis sont comptés à la fin.
+        </li>
+
+        <li>
+            Le score du preneur dépend
+            de son contrat et de ses points.
+        </li>
+
+    </ol>
+
+</div>
+
+
+
+<a
+    class="retour"
+    href="index.html">
+
+    ← Retour à tous les jeux
+
+</a>
+
+
+</main>
+
+
+
+<footer>
+
+    © 2026 - Règles de jeux
+
+</footer>
+
+
+
+<script>
+
+function ouvrirMenu() {
+
+    let menu = document.getElementById("menu");
+
+    if (menu.style.display === "block") {
+
+        menu.style.display = "none";
+
+    }
+
+    else {
+
+        menu.style.display = "block";
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>

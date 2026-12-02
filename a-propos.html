@@ -1,0 +1,358 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>À propos - Règles de jeux</title>
+
+    <style>
+
+        :root {
+            --fond: #f3ead8;
+            --marron: #3b271c;
+            --marron-clair: #654936;
+            --creme: #fffaf0;
+            --dore: #c89b3c;
+            --dore-clair: #e4c77d;
+            --texte: #2b211b;
+        }
+
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: var(--fond);
+            color: var(--texte);
+        }
+
+
+        /* BARRE DU HAUT */
+
+        header {
+            height: 75px;
+            background-color: var(--marron);
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 35px;
+        }
+
+
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+
+        /* MENU */
+
+        .menu-button {
+            width: 50px;
+            height: 50px;
+
+            border: none;
+            background: transparent;
+            cursor: pointer;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            gap: 6px;
+        }
+
+
+        .menu-button span {
+            width: 30px;
+            height: 4px;
+
+            background-color: white;
+
+            border-radius: 5px;
+        }
+
+
+        .menu {
+            display: none;
+
+            position: absolute;
+
+            right: 25px;
+            top: 75px;
+
+            width: 240px;
+
+            background-color: var(--creme);
+
+            border-radius: 12px;
+
+            padding: 10px;
+
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+
+            z-index: 100;
+        }
+
+
+        .menu a {
+            display: block;
+
+            padding: 15px;
+
+            color: var(--texte);
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+            border-radius: 8px;
+        }
+
+
+        .menu a:hover {
+            background-color: var(--dore-clair);
+        }
+
+
+        /* PAGE À PROPOS */
+
+        .contenu {
+
+            max-width: 850px;
+
+            margin: 70px auto;
+
+            padding: 45px;
+
+            background-color: var(--creme);
+
+            border-radius: 18px;
+
+            box-shadow: 0 8px 25px rgba(59,39,28,0.15);
+
+            text-align: center;
+        }
+
+
+        .contenu h1 {
+
+            font-size: 42px;
+
+            margin-bottom: 25px;
+        }
+
+
+        .contenu h2 {
+
+            color: var(--marron-clair);
+
+            font-size: 28px;
+
+            margin-top: 35px;
+        }
+
+
+        .contenu p {
+
+            font-size: 18px;
+
+            line-height: 1.7;
+
+            text-align: left;
+        }
+
+
+        .nom {
+
+            color: var(--dore);
+
+            font-weight: bold;
+        }
+
+
+        /* BOUTON RETOUR */
+
+        .retour {
+
+            display: inline-block;
+
+            margin-top: 30px;
+
+            padding: 13px 25px;
+
+            background-color: var(--marron);
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 9px;
+
+            font-weight: bold;
+        }
+
+
+        .retour:hover {
+
+            background-color: var(--marron-clair);
+        }
+
+
+        /* PIED DE PAGE */
+
+        footer {
+
+            margin-top: 50px;
+
+            background-color: var(--marron);
+
+            color: white;
+
+            text-align: center;
+
+            padding: 30px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- BARRE DU HAUT -->
+
+    <header>
+
+        <div class="logo">
+            🎲 Règles de jeux
+        </div>
+
+
+        <button class="menu-button" onclick="ouvrirMenu()">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+    </header>
+
+
+    <!-- MENU -->
+
+    <div class="menu" id="menu">
+
+        <a href="index.html">
+            🏠 Accueil
+        </a>
+
+        <a href="index.html#jeux">
+            🎲 Tous les jeux
+        </a>
+
+        <a href="a-propos.html">
+            ℹ️ À propos
+        </a>
+
+    </div>
+
+
+    <!-- CONTENU -->
+
+    <main class="contenu">
+
+        <h1>ℹ️ À propos</h1>
+
+
+        <h2>Bienvenue !</h2>
+
+
+        <p>
+            Bonjour et bienvenue sur mon site !
+            Je m'appelle <span class="nom">Eliott</span>.
+        </p>
+
+
+        <p>
+            J'ai créé ce site pour rassembler les règles
+            de plusieurs jeux de société et permettre de
+            les retrouver facilement.
+        </p>
+
+
+        <p>
+            Le site contient actuellement les règles de
+            15 jeux de société différents.
+        </p>
+
+
+        <h2>🎲 Le but du site</h2>
+
+
+        <p>
+            L'objectif est de proposer des règles simples,
+            claires et faciles à comprendre, afin que chacun
+            puisse rapidement apprendre à jouer.
+        </p>
+
+
+        <a class="retour" href="index.html">
+            ← Retour à l'accueil
+        </a>
+
+    </main>
+
+
+    <!-- PIED DE PAGE -->
+
+    <footer>
+
+        <p>
+            © 2026 - Règles de jeux de société
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT DU MENU -->
+
+    <script>
+
+        function ouvrirMenu() {
+
+            let menu = document.getElementById("menu");
+
+
+            if (menu.style.display === "block") {
+
+                menu.style.display = "none";
+
+            }
+
+            else {
+
+                menu.style.display = "block";
+
+            }
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>
+```

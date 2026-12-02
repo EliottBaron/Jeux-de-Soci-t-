@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Yams - Règles de jeux</title>
+
+    <style>
+
+        :root {
+            --fond: #f3ead8;
+            --marron: #3b271c;
+            --marron-clair: #654936;
+            --creme: #fffaf0;
+            --dore: #c89b3c;
+            --dore-clair: #e4c77d;
+            --texte: #2b211b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--fond);
+            color: var(--texte);
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background-color: var(--marron);
+            color: white;
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .menu-bouton {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .menu-bouton span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background-color: white;
+            margin: 5px 0;
+            border-radius: 5px;
+        }
+
+        .menu {
+            display: none;
+            position: absolute;
+            right: 25px;
+            top: 70px;
+            background-color: var(--creme);
+            width: 190px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .menu a {
+            display: block;
+            padding: 14px 18px;
+            color: var(--texte);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .menu a:hover {
+            background-color: var(--dore-clair);
+        }
+
+        .contenu {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--marron);
+            font-size: 40px;
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            color: var(--marron);
+            font-size: 27px;
+            margin-top: 0;
+        }
+
+        h3 {
+            color: var(--marron-clair);
+            font-size: 21px;
+        }
+
+        p,
+        li {
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .bloc {
+            background-color: var(--creme);
+            padding: 28px;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .important {
+            border-left: 6px solid var(--dore);
+        }
+
+        .etape {
+            background-color: #f8efdf;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+
+        .numero {
+            color: var(--dore);
+            font-weight: bold;
+        }
+
+        .exemple {
+            background-color: white;
+            border: 2px solid var(--dore-clair);
+            padding: 18px;
+            margin-top: 15px;
+            border-radius: 10px;
+        }
+
+        .des {
+            display: inline-block;
+            font-size: 38px;
+            margin: 5px;
+        }
+
+        .retour {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 13px 22px;
+            background-color: var(--marron);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .retour:hover {
+            background-color: var(--marron-clair);
+        }
+
+        footer {
+            margin-top: 50px;
+            background-color: var(--marron);
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media (max-width: 800px) {
+
+            h1 {
+                font-size: 32px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            p,
+            li {
+                font-size: 16px;
+            }
+
+            .contenu {
+                margin-top: 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <div class="logo">
+        🎲 Règles de jeux
+    </div>
+
+    <button
+        class="menu-bouton"
+        onclick="ouvrirMenu()">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </button>
+
+</header>
+
+
+
+<div class="menu" id="menu">
+
+    <a href="index.html">
+        Accueil
+    </a>
+
+    <a href="index.html#jeux">
+        Tous les jeux
+    </a>
+
+    <a href="a-propos.html">
+        À propos
+    </a>
+
+</div>
+
+
+
+<main class="contenu">
+
+
+<h1>🎲 Le Yams</h1>
+
+
+
+<!-- BUT -->
+
+<div class="bloc">
+
+    <h2>🎯 1. But du jeu</h2>
+
+    <p>
+
+        Le Yams est un jeu de dés dans lequel
+        les joueurs doivent réaliser différentes
+        combinaisons avec cinq dés.
+
+    </p>
+
+    <p>
+
+        À chaque tour, le joueur lance les dés
+        et essaie d'obtenir la combinaison
+        qui lui permettra de marquer le plus
+        de points dans une catégorie.
+
+    </p>
+
+    <p>
+
+        À la fin de la partie, le joueur
+        ayant le plus de points gagne.
+
+    </p>
+
+</div>
+
+
+
+<!-- JOUEURS -->
+
+<div class="bloc">
+
+    <h2>👥 2. Nombre de joueurs</h2>
+
+    <p>
+
+        Le Yams peut se jouer à partir de
+        <strong>2 joueurs</strong>.
+
+    </p>
+
+    <p>
+
+        Il n'y a pas de limite stricte au nombre
+        de joueurs : chacun joue à son tour
+        avec les mêmes règles.
+
+    </p>
+
+</div>
+
+
+
+<!-- MATERIEL -->
+
+<div class="bloc">
+
+    <h2>🧩 3. Le matériel</h2>
+
+    <ul>
+
+        <li>
+            <strong>5 dés</strong> à six faces ;
+        </li>
+
+        <li>
+            une feuille de score
+            pour chaque joueur ;
+        </li>
+
+        <li>
+            un crayon ou un stylo.
+        </li>
+
+    </ul>
+
+    <div class="exemple">
+
+        <p>
+
+            Les faces possibles sont :
+
+        </p>
+
+        <span class="des">⚀</span>
+        <span class="des">⚁</span>
+        <span class="des">⚂</span>
+        <span class="des">⚃</span>
+        <span class="des">⚄</span>
+        <span class="des">⚅</span>
+
+    </div>
+
+</div>
+
+
+
+<!-- FEUILLE -->
+
+<div class="bloc">
+
+    <h2>📋 4. La feuille de score</h2>
+
+    <p>
+
+        Chaque joueur possède une feuille
+        contenant différentes catégories.
+
+    </p>
+
+    <p>
+
+        Les catégories classiques sont :
+
+    </p>
+
+    <ul>
+
+        <li>As</li>
+
+        <li>Deux</li>
+
+        <li>Trois</li>
+
+        <li>Quatre</li>
+
+        <li>Cinq</li>
+
+        <li>Six</li>
+
+        <li>Brelan</li>
+
+        <li>Carré</li>
+
+        <li>Full</li>
+
+        <li>Petite suite</li>
+
+        <li>Grande suite</li>
+
+        <li>Yams</li>
+
+        <li>Chance</li>
+
+    </ul>
+
+</div>
+
+
+
+<!-- TOUR -->
+
+<div class="bloc important">
+
+    <h2>▶️ 5. Déroulement d'un tour</h2>
+
+    <p>
+
+        Chaque joueur dispose d'un tour
+        pour essayer de réaliser une combinaison.
+
+    </p>
+
+    <p>
+
+        Pendant son tour, il peut lancer
+        les cinq dés jusqu'à <strong>trois fois</strong>.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">1️⃣ Premier lancer</span>
+
+        </p>
+
+        <p>
+
+            Le joueur lance les cinq dés.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">2️⃣ Deuxième lancer</span>
+
+        </p>
+
+        <p>
+
+            Le joueur choisit les dés qu'il
+            souhaite conserver et peut relancer
+            les autres.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">3️⃣ Troisième lancer</span>
+
+        </p>
+
+        <p>
+
+            Le joueur peut encore conserver
+            certains dés et relancer les autres.
+
+        </p>
+
+    </div>
+
+    <p>
+
+        Après son troisième lancer,
+        il doit obligatoirement inscrire
+        un résultat dans une catégorie.
+
+    </p>
+
+</div>
+
+
+
+<!-- GARDER -->
+
+<div class="bloc">
+
+    <h2>✋ 6. Garder des dés</h2>
+
+    <p>
+
+        Après chaque lancer, le joueur choisit
+        quels dés il souhaite conserver.
+
+    </p>
+
+    <p>
+
+        Les dés conservés restent sur la table
+        et ne sont pas obligés d'être relancés.
+
+    </p>
+
+    <div class="exemple">
+
+        <p>
+
+            Exemple :
+
+        </p>
+
+        <p>
+
+            Le joueur obtient :
+
+        </p>
+
+        <span class="des">⚀</span>
+        <span class="des">⚀</span>
+        <span class="des">⚄</span>
+        <span class="des">⚂</span>
+        <span class="des">⚅</span>
+
+        <p>
+
+            Il peut garder les deux 1
+            et relancer les trois autres
+            pour essayer d'obtenir davantage
+            de 1 ou une combinaison.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- AS A SIX -->
+
+<div class="bloc">
+
+    <h2>🔢 7. Catégories de chiffres</h2>
+
+    <p>
+
+        Les six premières catégories
+        correspondent aux nombres de 1 à 6.
+
+    </p>
+
+    <h3>⚀ As</h3>
+
+    <p>
+
+        On additionne uniquement les dés
+        montrant 1.
+
+    </p>
+
+    <h3>⚁ Deux</h3>
+
+    <p>
+
+        On additionne uniquement les dés
+        montrant 2.
+
+    </p>
+
+    <h3>⚂ Trois</h3>
+
+    <p>
+
+        On additionne uniquement les dés
+        montrant 3.
+
+    </p>
+
+    <h3>⚃ Quatre</h3>
+
+    <p>
+
+        On additionne uniquement les dés
+        montrant 4.
+
+    </p>
+
+    <h3>⚄ Cinq</h3>
+
+    <p>
+
+        On additionne uniquement les dés
+        montrant 5.
+
+    </p>
+
+    <h3>⚅ Six</h3>
+
+    <p>
+
+        On additionne uniquement les dés
+        montrant 6.
+
+    </p>
+
+    <div class="exemple">
+
+        <p>
+
+            Exemple :
+
+        </p>
+
+        <p>
+
+            Avec :
+
+            6 - 6 - 3 - 2 - 6
+
+        </p>
+
+        <p>
+
+            Dans la catégorie « Six »,
+            le joueur marque :
+
+            <strong>18 points</strong>.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- BRELAN -->
+
+<div class="bloc important">
+
+    <h2>🎯 8. Le Brelan</h2>
+
+    <p>
+
+        Un brelan est obtenu lorsqu'au moins
+        <strong>trois dés identiques</strong>
+        apparaissent.
+
+    </p>
+
+    <p>
+
+        Le score correspond généralement
+        à la somme des cinq dés.
+
+    </p>
+
+    <div class="exemple">
+
+        <p>
+
+            Exemple :
+
+        </p>
+
+        <p>
+
+            4 - 4 - 4 - 2 - 6
+
+        </p>
+
+        <p>
+
+            Il y a trois 4 :
+            c'est un brelan.
+
+        </p>
+
+        <p>
+
+            Score :
+
+            4 + 4 + 4 + 2 + 6 =
+
+            <strong>20 points</strong>.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- CARRE -->
+
+<div class="bloc important">
+
+    <h2>🟫 9. Le Carré</h2>
+
+    <p>
+
+        Un carré est obtenu lorsqu'au moins
+        <strong>quatre dés sont identiques</strong>.
+
+    </p>
+
+    <p>
+
+        Dans les règles classiques,
+        le score correspond généralement
+        à la somme des cinq dés.
+
+    </p>
+
+    <div class="exemple">
+
+        <p>
+
+            5 - 5 - 5 - 5 - 2
+
+        </p>
+
+        <p>
+
+            Il y a quatre 5 :
+            c'est un carré.
+
+        </p>
+
+        <p>
+
+            Score :
+
+            5 + 5 + 5 + 5 + 2 =
+
+            <strong>22 points</strong>.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- FULL -->
+
+<div class="bloc important">
+
+    <h2>🏠 10. Le Full</h2>
+
+    <p>
+
+        Un Full est composé de :
+
+    </p>
+
+    <ul>
+
+        <li>
+            trois dés identiques ;
+        </li>
+
+        <li>
+            deux autres dés identiques.
+        </li>
+
+    </ul>
+
+    <div class="exemple">
+
+        <p>
+
+            Exemple :
+
+        </p>
+
+        <p>
+
+            3 - 3 - 3 - 6 - 6
+
+        </p>
+
+        <p>
+
+            Il y a trois 3 et deux 6 :
+            c'est un Full.
+
+        </p>
+
+    </div>
+
+    <p>
+
+        Le Full rapporte généralement
+        <strong>25 points</strong>.
+
+    </p>
+
+</div>
+
+
+
+<!-- PETITE SUITE -->
+
+<div class="bloc important">
+
+    <h2>📈 11. La petite suite</h2>
+
+    <p>
+
+        Une petite suite contient
+        <strong>quatre nombres consécutifs</strong>.
+
+    </p>
+
+    <p>
+
+        Les suites possibles sont par exemple :
+
+    </p>
+
+    <div class="exemple">
+
+        <p>
+
+            1 - 2 - 3 - 4
+
+        </p>
+
+        <p>
+
+            ou
+
+        </p>
+
+        <p>
+
+            2 - 3 - 4 - 5
+
+        </p>
+
+        <p>
+
+            ou
+
+        </p>
+
+        <p>
+
+            3 - 4 - 5 - 6
+
+        </p>
+
+    </div>
+
+    <p>
+
+        Le cinquième dé peut être n'importe
+        quelle valeur.
+
+    </p>
+
+    <p>
+
+        La petite suite rapporte généralement
+        <strong>30 points</strong>.
+
+    </p>
+
+</div>
+
+
+
+<!-- GRANDE SUITE -->
+
+<div class="bloc important">
+
+    <h2>📈 12. La grande suite</h2>
+
+    <p>
+
+        Une grande suite contient les
+        <strong>cinq nombres consécutifs</strong>
+        possibles avec cinq dés.
+
+    </p>
+
+    <div class="exemple">
+
+        <p>
+
+            <strong>1 - 2 - 3 - 4 - 5</strong>
+
+        </p>
+
+        <p>
+
+            ou
+
+        </p>
+
+        <p>
+
+            <strong>2 - 3 - 4 - 5 - 6</strong>
+
+        </p>
+
+    </div>
+
+    <p>
+
+        Une grande suite rapporte généralement
+        <strong>40 points</strong>.
+
+    </p>
+
+</div>
+
+
+
+<!-- YAMS -->
+
+<div class="bloc important">
+
+    <h2>🎲 13. Le Yams</h2>
+
+    <p>
+
+        Un Yams est obtenu lorsque les
+        <strong>cinq dés montrent exactement
+        la même valeur</strong>.
+
+    </p>
+
+    <div class="exemple">
+
+        <p>
+
+            Exemple :
+
+        </p>
+
+        <span class="des">⚄</span>
+        <span class="des">⚄</span>
+        <span class="des">⚄</span>
+        <span class="des">⚄</span>
+        <span class="des">⚄</span>
+
+        <p>
+
+            Les cinq dés sont identiques :
+            c'est un Yams.
+
+        </p>
+
+    </div>
+
+    <p>
+
+        Dans les règles classiques,
+        un Yams rapporte généralement
+        <strong>50 points</strong>.
+
+    </p>
+
+</div>
+
+
+
+<!-- CHANCE -->
+
+<div class="bloc">
+
+    <h2>🍀 14. La Chance</h2>
+
+    <p>
+
+        La catégorie « Chance » permet
+        d'inscrire la somme des cinq dés
+        sans avoir besoin d'une combinaison
+        particulière.
+
+    </p>
+
+    <div class="exemple">
+
+        <p>
+
+            Exemple :
+
+        </p>
+
+        <p>
+
+            6 - 5 - 4 - 2 - 1
+
+        </p>
+
+        <p>
+
+            Total :
+
+            6 + 5 + 4 + 2 + 1 =
+
+            <strong>18 points</strong>.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- CHOIX CATEGORIE -->
+
+<div class="bloc important">
+
+    <h2>📝 15. Choisir une catégorie</h2>
+
+    <p>
+
+        Après son dernier lancer,
+        le joueur doit choisir une catégorie
+        encore disponible sur sa feuille.
+
+    </p>
+
+    <p>
+
+        Une catégorie ne peut normalement
+        être utilisée qu'une seule fois
+        pendant la partie.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            <strong>Exemple :</strong>
+
+        </p>
+
+        <p>
+
+            Si le joueur a déjà rempli
+            la catégorie « Carré », il ne pourra
+            plus utiliser cette catégorie
+            lors d'un tour suivant.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- ZERO -->
+
+<div class="bloc">
+
+    <h2>❌ 16. Si la combinaison n'est pas réalisée</h2>
+
+    <p>
+
+        Si le joueur ne réalise pas
+        la combinaison demandée,
+        il peut être obligé d'inscrire
+        <strong>0 point</strong> dans cette catégorie.
+
+    </p>
+
+    <div class="exemple">
+
+        <p>
+
+            Le joueur choisit « Yams »
+            mais obtient :
+
+        </p>
+
+        <p>
+
+            2 - 3 - 4 - 5 - 6
+
+        </p>
+
+        <p>
+
+            Il n'a pas obtenu cinq dés identiques.
+
+            La catégorie Yams vaut donc
+            <strong>0 point</strong>.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- TOUR SUIVANT -->
+
+<div class="bloc">
+
+    <h2>🔄 17. Après un tour</h2>
+
+    <p>
+
+        Une fois que le joueur a inscrit
+        son score, son tour est terminé.
+
+    </p>
+
+    <p>
+
+        Les dés passent ensuite au joueur
+        suivant.
+
+    </p>
+
+    <p>
+
+        Ce joueur recommence avec
+        un nouveau lancer de cinq dés.
+
+    </p>
+
+</div>
+
+
+
+<!-- FIN -->
+
+<div class="bloc important">
+
+    <h2>🏁 18. Fin de la partie</h2>
+
+    <p>
+
+        La partie se termine lorsque chaque
+        joueur a rempli toutes les catégories
+        de sa feuille.
+
+    </p>
+
+    <p>
+
+        Avec les 13 catégories classiques,
+        chaque joueur joue donc
+        <strong>13 tours</strong>.
+
+    </p>
+
+    <p>
+
+        Les joueurs additionnent ensuite
+        tous leurs points.
+
+    </p>
+
+</div>
+
+
+
+<!-- CALCUL -->
+
+<div class="bloc">
+
+    <h2>🧮 19. Calcul du score</h2>
+
+    <p>
+
+        Pour connaître le score final,
+        il suffit d'additionner tous les
+        points inscrits sur la feuille.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            Exemple :
+
+        </p>
+
+        <p>
+
+            Partie haute : 63 points
+
+        </p>
+
+        <p>
+
+            Brelan : 22 points
+
+        </p>
+
+        <p>
+
+            Carré : 18 points
+
+        </p>
+
+        <p>
+
+            Full : 25 points
+
+        </p>
+
+        <p>
+
+            Petite suite : 30 points
+
+        </p>
+
+        <p>
+
+            Grande suite : 40 points
+
+        </p>
+
+        <p>
+
+            Yams : 50 points
+
+        </p>
+
+        <p>
+
+            Chance : 20 points
+
+        </p>
+
+        <p>
+
+            Le joueur additionne toutes
+            ces valeurs pour obtenir son
+            score final.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- EXEMPLE COMPLET -->
+
+<div class="bloc important">
+
+    <h2>🎮 20. Exemple d'un tour complet</h2>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">1️⃣</span>
+
+            Le joueur lance ses cinq dés.
+
+        </p>
+
+        <p>
+
+            Il obtient :
+
+        </p>
+
+        <span class="des">⚂</span>
+        <span class="des">⚂</span>
+        <span class="des">⚂</span>
+        <span class="des">⚄</span>
+        <span class="des">⚅</span>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">2️⃣</span>
+
+            Il garde les trois 3.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">3️⃣</span>
+
+            Il relance les deux autres dés.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            Il obtient finalement :
+
+        </p>
+
+        <span class="des">⚂</span>
+        <span class="des">⚂</span>
+        <span class="des">⚂</span>
+        <span class="des">⚂</span>
+        <span class="des">⚄</span>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            Il possède maintenant quatre 3 :
+            il peut inscrire ce résultat
+            dans la catégorie « Carré ».
+
+        </p>
+
+        <p>
+
+            Score :
+
+            3 + 3 + 3 + 3 + 4 =
+
+            <strong>16 points</strong>.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- REGLES IMPORTANTES -->
+
+<div class="bloc important">
+
+    <h2>⚠️ 21. Règles importantes à retenir</h2>
+
+    <ul>
+
+        <li>
+            Il faut jouer avec cinq dés.
+        </li>
+
+        <li>
+            Un tour permet jusqu'à trois lancers.
+        </li>
+
+        <li>
+            Le joueur peut conserver des dés
+            entre les lancers.
+        </li>
+
+        <li>
+            Après son dernier lancer,
+            il doit remplir une catégorie.
+        </li>
+
+        <li>
+            Chaque catégorie ne peut être
+            remplie qu'une seule fois.
+        </li>
+
+        <li>
+            Une catégorie peut parfois donner
+            0 point si la combinaison n'est
+            pas réalisée.
+        </li>
+
+        <li>
+            La partie se termine lorsque toutes
+            les catégories sont remplies.
+        </li>
+
+        <li>
+            Le joueur avec le plus grand total
+            de points remporte la partie.
+        </li>
+
+    </ul>
+
+</div>
+
+
+
+<!-- RESUME -->
+
+<div class="bloc important">
+
+    <h2>📌 22. Résumé rapide</h2>
+
+    <ol>
+
+        <li>
+            Chaque joueur prépare sa feuille
+            de score.
+        </li>
+
+        <li>
+            Le premier joueur lance les
+            cinq dés.
+        </li>
+
+        <li>
+            Il peut garder certains dés
+            et relancer les autres.
+        </li>
+
+        <li>
+            Il peut effectuer jusqu'à
+            trois lancers.
+        </li>
+
+        <li>
+            Il choisit une catégorie
+            correspondant à son résultat.
+        </li>
+
+        <li>
+            Il inscrit son score.
+        </li>
+
+        <li>
+            Le joueur suivant joue.
+        </li>
+
+        <li>
+            Lorsque toutes les catégories
+            sont remplies, on additionne
+            les scores.
+        </li>
+
+        <li>
+            Le plus grand total remporte
+            la partie.
+        </li>
+
+    </ol>
+
+</div>
+
+
+
+<a
+    class="retour"
+    href="index.html">
+
+    ← Retour à tous les jeux
+
+</a>
+
+
+</main>
+
+
+
+<footer>
+
+    © 2026 - Règles de jeux
+
+</footer>
+
+
+
+<script>
+
+function ouvrirMenu() {
+
+    let menu = document.getElementById("menu");
+
+    if (menu.style.display === "block") {
+
+        menu.style.display = "none";
+
+    }
+
+    else {
+
+        menu.style.display = "block";
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>

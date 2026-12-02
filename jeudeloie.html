@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Jeu de l'Oie - Règles de jeux</title>
+
+    <style>
+
+        :root {
+            --fond: #f3ead8;
+            --marron: #3b271c;
+            --marron-clair: #654936;
+            --creme: #fffaf0;
+            --dore: #c89b3c;
+            --dore-clair: #e4c77d;
+            --texte: #2b211b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--fond);
+            color: var(--texte);
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background-color: var(--marron);
+            color: white;
+            padding: 18px 30px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .menu-bouton {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .menu-bouton span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background-color: white;
+            margin: 5px 0;
+            border-radius: 5px;
+        }
+
+        .menu {
+            display: none;
+
+            position: absolute;
+            right: 25px;
+            top: 70px;
+
+            background-color: var(--creme);
+
+            width: 190px;
+
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+
+            border-radius: 10px;
+
+            overflow: hidden;
+
+            z-index: 10;
+        }
+
+        .menu a {
+            display: block;
+
+            padding: 14px 18px;
+
+            color: var(--texte);
+
+            text-decoration: none;
+
+            font-weight: bold;
+        }
+
+        .menu a:hover {
+            background-color: var(--dore-clair);
+        }
+
+        .contenu {
+            max-width: 950px;
+
+            margin: 40px auto;
+
+            padding: 0 20px;
+        }
+
+        h1 {
+            text-align: center;
+
+            color: var(--marron);
+
+            font-size: 40px;
+
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            color: var(--marron);
+
+            font-size: 27px;
+
+            margin-top: 0;
+        }
+
+        h3 {
+            color: var(--marron-clair);
+
+            font-size: 21px;
+        }
+
+        p,
+        li {
+            font-size: 18px;
+
+            line-height: 1.7;
+        }
+
+        .bloc {
+            background-color: var(--creme);
+
+            padding: 28px;
+
+            margin-bottom: 25px;
+
+            border-radius: 15px;
+
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .important {
+            border-left: 6px solid var(--dore);
+        }
+
+        .etape {
+            background-color: #f8efdf;
+
+            padding: 18px;
+
+            margin: 15px 0;
+
+            border-radius: 10px;
+        }
+
+        .numero {
+            color: var(--dore);
+
+            font-weight: bold;
+        }
+
+        .case {
+            display: inline-block;
+
+            background-color: white;
+
+            border: 2px solid var(--marron);
+
+            border-radius: 9px;
+
+            padding: 12px 17px;
+
+            margin: 5px;
+
+            font-size: 18px;
+
+            font-weight: bold;
+        }
+
+        .case-oie {
+            border: 3px solid var(--dore);
+        }
+
+        .retour {
+            display: inline-block;
+
+            margin-top: 10px;
+
+            padding: 13px 22px;
+
+            background-color: var(--marron);
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 8px;
+
+            font-weight: bold;
+        }
+
+        .retour:hover {
+            background-color: var(--marron-clair);
+        }
+
+        footer {
+            margin-top: 50px;
+
+            background-color: var(--marron);
+
+            color: white;
+
+            text-align: center;
+
+            padding: 20px;
+        }
+
+        @media (max-width: 800px) {
+
+            h1 {
+                font-size: 32px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            p,
+            li {
+                font-size: 16px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <div class="logo">
+        🎲 Règles de jeux
+    </div>
+
+
+    <button
+        class="menu-bouton"
+        onclick="ouvrirMenu()">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </button>
+
+</header>
+
+
+
+<div class="menu" id="menu">
+
+    <a href="index.html">
+        Accueil
+    </a>
+
+    <a href="index.html#jeux">
+        Tous les jeux
+    </a>
+
+    <a href="a-propos.html">
+        À propos
+    </a>
+
+</div>
+
+
+
+<main class="contenu">
+
+
+<h1>🪿 Le Jeu de l'Oie</h1>
+
+
+
+<!-- =========================
+     BUT DU JEU
+========================= -->
+
+<div class="bloc">
+
+    <h2>🎯 1. But du jeu</h2>
+
+    <p>
+
+        Le Jeu de l'Oie est un jeu de parcours
+        dans lequel les joueurs déplacent leur pion
+        sur un plateau.
+
+    </p>
+
+    <p>
+
+        Le but est d'arriver le premier
+        sur la dernière case du parcours,
+        généralement la <strong>case 63</strong>.
+
+    </p>
+
+    <p>
+
+        Les déplacements dépendent
+        principalement du résultat obtenu
+        avec les dés.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     JOUEURS
+========================= -->
+
+<div class="bloc">
+
+    <h2>👥 2. Nombre de joueurs</h2>
+
+    <p>
+
+        Le Jeu de l'Oie peut être joué
+        par plusieurs joueurs.
+
+    </p>
+
+    <p>
+
+        Chaque joueur possède un pion
+        permettant de représenter sa position
+        sur le plateau.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     MATERIEL
+========================= -->
+
+<div class="bloc">
+
+    <h2>🎲 3. Matériel</h2>
+
+    <p>
+
+        Pour jouer, il faut généralement :
+
+    </p>
+
+    <ul>
+
+        <li>
+            un plateau de Jeu de l'Oie ;
+        </li>
+
+        <li>
+            un pion par joueur ;
+        </li>
+
+        <li>
+            deux dés.
+        </li>
+
+    </ul>
+
+</div>
+
+
+
+<!-- =========================
+     PLATEAU
+========================= -->
+
+<div class="bloc">
+
+    <h2>🗺️ 4. Le plateau</h2>
+
+    <p>
+
+        Le plateau classique comporte
+        <strong>63 cases</strong> numérotées.
+
+    </p>
+
+    <p>
+
+        Les joueurs commencent avant
+        la première case puis avancent
+        progressivement vers la case 63.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            <strong>Départ → 1 → 2 → 3 → ... → 63</strong>
+
+        </p>
+
+    </div>
+
+    <p>
+
+        Certaines cases possèdent
+        des règles particulières.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     MISE EN PLACE
+========================= -->
+
+<div class="bloc">
+
+    <h2>🏁 5. Mise en place</h2>
+
+    <p>
+
+        Chaque joueur choisit un pion.
+
+    </p>
+
+    <p>
+
+        Tous les pions sont placés
+        au départ du parcours.
+
+    </p>
+
+    <p>
+
+        Les dés sont placés à proximité
+        des joueurs.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            Le premier joueur est déterminé
+            selon la règle choisie avant la partie.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     TOUR
+========================= -->
+
+<div class="bloc important">
+
+    <h2>🔄 6. Déroulement d'un tour</h2>
+
+    <p>
+
+        Chaque joueur joue à son tour.
+
+    </p>
+
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">1️⃣</span>
+
+            Le joueur lance les deux dés.
+
+        </p>
+
+    </div>
+
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">2️⃣</span>
+
+            Il additionne les deux résultats.
+
+        </p>
+
+    </div>
+
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">3️⃣</span>
+
+            Il avance son pion du nombre
+            de cases obtenu.
+
+        </p>
+
+    </div>
+
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">4️⃣</span>
+
+            Il applique la règle de la case
+            sur laquelle il arrive.
+
+        </p>
+
+    </div>
+
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">5️⃣</span>
+
+            Le tour passe au joueur suivant,
+            sauf si une case spéciale
+            impose une règle différente.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     DEPLACEMENT
+========================= -->
+
+<div class="bloc">
+
+    <h2>🎲 7. Comment se déplace un pion ?</h2>
+
+    <p>
+
+        Le résultat des deux dés détermine
+        le nombre de cases à parcourir.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            Exemple :
+
+        </p>
+
+        <p>
+
+            Le joueur obtient :
+
+            <strong>4 + 3 = 7</strong>
+
+        </p>
+
+        <p>
+
+            Son pion avance donc de
+            <strong>7 cases</strong>.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     CASE OIE
+========================= -->
+
+<div class="bloc important">
+
+    <h2>🪿 8. Les cases Oie</h2>
+
+    <p>
+
+        Certaines cases représentent
+        une oie.
+
+    </p>
+
+    <p>
+
+        Dans la règle classique,
+        lorsqu'un joueur arrive sur
+        une case Oie, il avance à nouveau
+        du même nombre de cases que
+        celui obtenu avec les dés.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            Exemple :
+
+        </p>
+
+        <p>
+
+            Le joueur obtient <strong>5</strong>.
+
+        </p>
+
+        <p>
+
+            Il avance de 5 cases et arrive
+            sur une case Oie.
+
+        </p>
+
+        <p>
+
+            Il avance encore de
+            <strong>5 cases</strong>.
+
+        </p>
+
+    </div>
+
+    <p>
+
+        Si le joueur arrive à nouveau
+        sur une case Oie, la règle
+        peut continuer selon le même principe.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     PONT
+========================= -->
+
+<div class="bloc important">
+
+    <h2>🌉 9. La case Pont</h2>
+
+    <p>
+
+        La case 6 représente généralement
+        le <strong>Pont</strong>.
+
+    </p>
+
+    <p>
+
+        Lorsqu'un joueur arrive sur cette case,
+        il est envoyé directement sur
+        une autre case, généralement la case 12.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            <strong>
+
+                6 → 12
+
+            </strong>
+
+        </p>
+
+    </div>
+
+    <p>
+
+        Le joueur continue ensuite
+        la partie depuis cette nouvelle position.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     AUBERGE
+========================= -->
+
+<div class="bloc important">
+
+    <h2>🏨 10. La case Auberge</h2>
+
+    <p>
+
+        La case 19 représente généralement
+        l'<strong>Auberge</strong>.
+
+    </p>
+
+    <p>
+
+        Lorsqu'un joueur arrive sur cette case,
+        il doit rester bloqué pendant
+        un certain nombre de tours.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            Dans la règle classique,
+            le joueur passe généralement
+            <strong>un tour</strong>.
+
+        </p>
+
+    </div>
+
+    <p>
+
+        Il ne lance donc pas les dés
+        pendant son tour de blocage.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     PUITS
+========================= -->
+
+<div class="bloc important">
+
+    <h2>🕳️ 11. La case Puits</h2>
+
+    <p>
+
+        La case 31 représente généralement
+        le <strong>Puits</strong>.
+
+    </p>
+
+    <p>
+
+        Selon les règles classiques,
+        le joueur qui tombe dans le puits
+        doit y rester jusqu'à ce qu'un autre
+        joueur vienne le remplacer ou
+        jusqu'à ce que la règle prévue
+        permette sa sortie.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            ⚠️ Cette case peut fonctionner
+            différemment selon les éditions.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     LABYRINTHE
+========================= -->
+
+<div class="bloc important">
+
+    <h2>🌀 12. La case Labyrinthe</h2>
+
+    <p>
+
+        La case 42 représente généralement
+        le <strong>Labyrinthe</strong>.
+
+    </p>
+
+    <p>
+
+        Lorsqu'un joueur arrive dessus,
+        il doit revenir à une case précédente.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            Dans la règle classique :
+
+            <strong>
+
+                42 → 30
+
+            </strong>
+
+        </p>
+
+    </div>
+
+    <p>
+
+        Le joueur reprend ensuite
+        son parcours depuis cette case.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     PRISON
+========================= -->
+
+<div class="bloc important">
+
+    <h2>🔒 13. La case Prison</h2>
+
+    <p>
+
+        La case 52 représente généralement
+        la <strong>Prison</strong>.
+
+    </p>
+
+    <p>
+
+        Le joueur qui arrive dessus
+        est immobilisé.
+
+    </p>
+
+    <p>
+
+        Il doit attendre la condition
+        prévue par les règles pour pouvoir
+        reprendre son déplacement.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     MORT
+========================= -->
+
+<div class="bloc important">
+
+    <h2>💀 14. La case Mort</h2>
+
+    <p>
+
+        La case 58 représente généralement
+        la <strong>Mort</strong>.
+
+    </p>
+
+    <p>
+
+        Lorsqu'un joueur arrive sur cette case,
+        il doit généralement retourner
+        au départ.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            <strong>
+
+                58 → Départ
+
+            </strong>
+
+        </p>
+
+    </div>
+
+    <p>
+
+        Le joueur doit alors recommencer
+        son parcours.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     CASE 63
+========================= -->
+
+<div class="bloc important">
+
+    <h2>🏆 15. La case 63</h2>
+
+    <p>
+
+        La case 63 est la dernière case
+        du parcours.
+
+    </p>
+
+    <p>
+
+        Le but est d'atteindre cette case
+        exactement selon la règle classique.
+
+    </p>
+
+    <p>
+
+        Il ne suffit donc pas toujours
+        d'obtenir un nombre permettant
+        de dépasser la case 63.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     DEPASSEMENT
+========================= -->
+
+<div class="bloc important">
+
+    <h2>↩️ 16. Que se passe-t-il si on dépasse 63 ?</h2>
+
+    <p>
+
+        Dans la règle classique,
+        il faut atteindre la case 63
+        avec le nombre exact de déplacements.
+
+    </p>
+
+    <p>
+
+        Si le résultat des dés ferait
+        dépasser la case 63,
+        le pion avance jusqu'à 63
+        puis revient en arrière
+        du nombre de cases restantes.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            Exemple :
+
+        </p>
+
+        <p>
+
+            Le pion est sur la case 60.
+
+        </p>
+
+        <p>
+
+            Le joueur obtient <strong>5</strong>.
+
+        </p>
+
+        <p>
+
+            Il avance jusqu'à 63,
+            puis les 2 cases restantes
+            le font repartir en arrière.
+
+        </p>
+
+        <p>
+
+            Il termine donc sur la case
+            <strong>61</strong>.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     JOUEUR SUR MEME CASE
+========================= -->
+
+<div class="bloc">
+
+    <h2>👥 17. Deux joueurs sur la même case</h2>
+
+    <p>
+
+        Selon certaines éditions,
+        deux pions peuvent occuper
+        la même case.
+
+    </p>
+
+    <p>
+
+        D'autres variantes prévoient
+        qu'un joueur qui arrive sur
+        une case déjà occupée renvoie
+        le pion précédent à la case
+        qu'il occupait auparavant.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            ⚠️ Cette règle dépend
+            de la version du Jeu de l'Oie.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     CASES SPECIALES
+========================= -->
+
+<div class="bloc">
+
+    <h2>📋 18. Les principales cases spéciales</h2>
+
+    <div class="etape">
+
+        <p>
+            🌉 <strong>6 — Pont :</strong>
+            avance jusqu'à 12.
+        </p>
+
+        <p>
+            🪿 <strong>Cases Oie :</strong>
+            rejoue le même déplacement.
+        </p>
+
+        <p>
+            🏨 <strong>19 — Auberge :</strong>
+            reste bloqué.
+        </p>
+
+        <p>
+            🕳️ <strong>31 — Puits :</strong>
+            reste bloqué selon la règle utilisée.
+        </p>
+
+        <p>
+            🌀 <strong>42 — Labyrinthe :</strong>
+            retourne à 30.
+        </p>
+
+        <p>
+            🔒 <strong>52 — Prison :</strong>
+            reste bloqué.
+        </p>
+
+        <p>
+            💀 <strong>58 — Mort :</strong>
+            retourne au départ.
+        </p>
+
+        <p>
+            🏆 <strong>63 — Arrivée :</strong>
+            objectif final.
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     TOUR COMPLET
+========================= -->
+
+<div class="bloc important">
+
+    <h2>🎮 19. Exemple d'un tour complet</h2>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">1️⃣</span>
+
+            Le joueur est sur la case 10.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">2️⃣</span>
+
+            Il lance les dés.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            Il obtient :
+
+            <strong>3 + 2 = 5</strong>.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">3️⃣</span>
+
+            Il avance de 5 cases :
+
+            <strong>10 → 15</strong>.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">4️⃣</span>
+
+            Il regarde la case 15.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            Si cette case n'a pas de règle spéciale,
+            son tour se termine.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     CE QUI CHANGE
+========================= -->
+
+<div class="bloc">
+
+    <h2>🔄 20. Ce qui change à chaque tour</h2>
+
+    <p>
+
+        À chaque tour, la position du pion
+        peut changer en fonction du résultat
+        des dés.
+
+    </p>
+
+    <p>
+
+        Une case spéciale peut également
+        modifier immédiatement sa position
+        ou son prochain tour.
+
+    </p>
+
+    <p>
+
+        Par exemple, une oie permet de continuer
+        le déplacement, tandis que certaines cases
+        peuvent immobiliser le joueur ou le faire
+        reculer.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     STRATEGIE
+========================= -->
+
+<div class="bloc">
+
+    <h2>🎲 21. Une grande part de hasard</h2>
+
+    <p>
+
+        Le résultat des dés détermine
+        une grande partie des déplacements.
+
+    </p>
+
+    <p>
+
+        Les joueurs doivent donc principalement
+        appliquer correctement les effets
+        des cases spéciales.
+
+    </p>
+
+    <p>
+
+        Le hasard joue un rôle important
+        dans le déroulement de la partie.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     FIN
+========================= -->
+
+<div class="bloc important">
+
+    <h2>🏁 22. Fin de la partie</h2>
+
+    <p>
+
+        La partie se termine lorsqu'un joueur
+        atteint la dernière case du parcours
+        conformément à la règle d'arrivée
+        utilisée.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            🏆 Ce joueur remporte la partie.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     RESUME
+========================= -->
+
+<div class="bloc">
+
+    <h2>📌 23. Résumé des règles</h2>
+
+    <ol>
+
+        <li>
+            Chaque joueur choisit un pion.
+        </li>
+
+        <li>
+            Les pions commencent au départ.
+        </li>
+
+        <li>
+            À son tour, le joueur lance deux dés.
+        </li>
+
+        <li>
+            Il additionne les résultats.
+        </li>
+
+        <li>
+            Il avance son pion du nombre obtenu.
+        </li>
+
+        <li>
+            Il applique l'effet de la case.
+        </li>
+
+        <li>
+            Certaines cases permettent d'avancer,
+            reculer ou de rester bloqué.
+        </li>
+
+        <li>
+            Le joueur doit atteindre la dernière
+            case selon la règle d'arrivée.
+        </li>
+
+        <li>
+            Le premier joueur à réussir
+            remporte la partie.
+        </li>
+
+    </ol>
+
+</div>
+
+
+
+<a
+    class="retour"
+    href="index.html">
+
+    ← Retour à tous les jeux
+
+</a>
+
+
+</main>
+
+
+
+<footer>
+
+    © 2026 - Règles de jeux
+
+</footer>
+
+
+
+<script>
+
+function ouvrirMenu() {
+
+    let menu = document.getElementById("menu");
+
+    if (menu.style.display === "block") {
+
+        menu.style.display = "none";
+
+    }
+
+    else {
+
+        menu.style.display = "block";
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>

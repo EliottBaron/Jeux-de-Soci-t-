@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>6 qui prend ! - Règles de jeux</title>
+
+    <style>
+
+        :root {
+            --fond: #f3ead8;
+            --marron: #3b271c;
+            --marron-clair: #654936;
+            --creme: #fffaf0;
+            --dore: #c89b3c;
+            --dore-clair: #e4c77d;
+            --texte: #2b211b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--fond);
+            color: var(--texte);
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background-color: var(--marron);
+            color: white;
+            padding: 18px 30px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .menu-bouton {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .menu-bouton span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background-color: white;
+            margin: 5px 0;
+            border-radius: 5px;
+        }
+
+        .menu {
+            display: none;
+
+            position: absolute;
+            right: 25px;
+            top: 70px;
+
+            background-color: var(--creme);
+            width: 190px;
+
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+
+            border-radius: 10px;
+            overflow: hidden;
+
+            z-index: 10;
+        }
+
+        .menu a {
+            display: block;
+            padding: 14px 18px;
+
+            color: var(--texte);
+            text-decoration: none;
+
+            font-weight: bold;
+        }
+
+        .menu a:hover {
+            background-color: var(--dore-clair);
+        }
+
+        .contenu {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--marron);
+            font-size: 40px;
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            color: var(--marron);
+            font-size: 27px;
+            margin-top: 0;
+        }
+
+        h3 {
+            color: var(--marron-clair);
+            font-size: 21px;
+        }
+
+        p,
+        li {
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .bloc {
+            background-color: var(--creme);
+
+            padding: 28px;
+
+            margin-bottom: 25px;
+
+            border-radius: 15px;
+
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .important {
+            border-left: 6px solid var(--dore);
+        }
+
+        .etape {
+            background-color: #f8efdF;
+
+            padding: 18px;
+
+            margin: 15px 0;
+
+            border-radius: 10px;
+        }
+
+        .numero {
+            color: var(--dore);
+            font-weight: bold;
+        }
+
+        .carte-exemple {
+            display: inline-block;
+
+            background-color: white;
+
+            border: 2px solid var(--marron);
+
+            border-radius: 8px;
+
+            padding: 12px 18px;
+
+            margin: 5px;
+
+            font-size: 20px;
+
+            font-weight: bold;
+        }
+
+        .retour {
+            display: inline-block;
+
+            margin-top: 10px;
+
+            padding: 13px 22px;
+
+            background-color: var(--marron);
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 8px;
+
+            font-weight: bold;
+        }
+
+        .retour:hover {
+            background-color: var(--marron-clair);
+        }
+
+        footer {
+            margin-top: 50px;
+
+            background-color: var(--marron);
+
+            color: white;
+
+            text-align: center;
+
+            padding: 20px;
+        }
+
+        @media (max-width: 800px) {
+
+            h1 {
+                font-size: 32px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            p,
+            li {
+                font-size: 16px;
+            }
+
+            .contenu {
+                margin-top: 25px;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+<header>
+
+    <div class="logo">
+        🎲 Règles de jeux
+    </div>
+
+    <button class="menu-bouton" onclick="ouvrirMenu()">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </button>
+
+</header>
+
+
+<div class="menu" id="menu">
+
+    <a href="index.html">Accueil</a>
+
+    <a href="index.html#jeux">
+        Tous les jeux
+    </a>
+
+    <a href="a-propos.html">
+        À propos
+    </a>
+
+</div>
+
+
+
+<main class="contenu">
+
+
+<h1>🐮 6 qui prend !</h1>
+
+
+
+<div class="bloc">
+
+    <h2>🎯 1. But du jeu</h2>
+
+    <p>
+        Le but de <strong>6 qui prend !</strong> est d'avoir
+        <strong>le moins de points négatifs possible</strong>
+        à la fin de la partie.
+    </p>
+
+    <p>
+        Les points négatifs sont représentés par les
+        <strong>têtes de bœuf</strong> présentes sur certaines
+        cartes.
+    </p>
+
+    <p>
+        Il faut donc essayer de placer ses cartes dans les
+        rangées sans être obligé de récupérer trop de cartes.
+    </p>
+
+</div>
+
+
+
+<div class="bloc">
+
+    <h2>👥 2. Nombre de joueurs</h2>
+
+    <p>
+        Le jeu peut se jouer de
+        <strong>2 à 10 joueurs</strong>.
+    </p>
+
+    <p>
+        Chaque joueur joue pour lui-même.
+        Il n'y a pas d'équipes.
+    </p>
+
+</div>
+
+
+
+<div class="bloc">
+
+    <h2>🃏 3. Le matériel</h2>
+
+    <p>
+        Le jeu contient <strong>104 cartes numérotées de 1 à 104</strong>.
+    </p>
+
+    <p>
+        Chaque carte possède un nombre de
+        <strong>têtes de bœuf</strong>.
+        Ces têtes de bœuf représentent les points négatifs.
+    </p>
+
+    <h3>Exemples :</h3>
+
+    <div class="carte-exemple">
+        12
+    </div>
+
+    <div class="carte-exemple">
+        35
+    </div>
+
+    <div class="carte-exemple">
+        55
+    </div>
+
+    <div class="carte-exemple">
+        104
+    </div>
+
+    <p>
+        Les cartes n'ont donc pas toutes la même valeur
+        en points négatifs.
+    </p>
+
+</div>
+
+
+
+<div class="bloc">
+
+    <h2>🐂 4. Les têtes de bœuf</h2>
+
+    <p>
+        Chaque carte possède un certain nombre de
+        <strong>têtes de bœuf</strong>.
+    </p>
+
+    <p>
+        Plus une carte possède de têtes de bœuf,
+        plus elle fait perdre de points au joueur qui
+        doit la récupérer.
+    </p>
+
+    <p>
+        Certaines cartes ont des caractéristiques particulières
+        selon leur numéro.
+    </p>
+
+    <ul>
+
+        <li>
+            Les cartes dont le numéro est un multiple de
+            <strong>5</strong> valent généralement plus de points.
+        </li>
+
+        <li>
+            Les cartes dont le numéro est un multiple de
+            <strong>10</strong> valent encore davantage.
+        </li>
+
+        <li>
+            Les cartes dont le numéro est un multiple de
+            <strong>11</strong> sont également particulières.
+        </li>
+
+        <li>
+            La carte <strong>55</strong> est particulièrement
+            importante car elle cumule plusieurs caractéristiques.
+        </li>
+
+    </ul>
+
+</div>
+
+
+
+<div class="bloc">
+
+    <h2>🏁 5. Mise en place</h2>
+
+    <p>
+        Avant de commencer, mélangez toutes les cartes.
+    </p>
+
+    <div class="etape">
+
+        <p>
+            <span class="numero">Étape 1 :</span>
+            Chaque joueur reçoit <strong>10 cartes</strong>.
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+            <span class="numero">Étape 2 :</span>
+            Les joueurs regardent leurs 10 cartes.
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+            <span class="numero">Étape 3 :</span>
+            Quatre cartes sont placées face visible
+            au centre de la table.
+        </p>
+
+        <p>
+            Ces quatre cartes commencent les
+            <strong>quatre rangées</strong>.
+        </p>
+
+    </div>
+
+    <p>
+        Les autres cartes sont mises de côté.
+    </p>
+
+</div>
+
+
+
+<div class="bloc important">
+
+    <h2>🔄 6. Déroulement d'un tour</h2>
+
+    <p>
+        C'est la partie la plus importante du jeu.
+    </p>
+
+    <p>
+        À chaque tour, <strong>tous les joueurs choisissent
+        secrètement une carte</strong> parmi celles qu'ils
+        ont encore en main.
+    </p>
+
+    <div class="etape">
+
+        <p>
+            <span class="numero">1️⃣ Choisir une carte</span>
+        </p>
+
+        <p>
+            Chaque joueur choisit une carte de sa main
+            et la pose face cachée devant lui.
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+            <span class="numero">2️⃣ Révéler les cartes</span>
+        </p>
+
+        <p>
+            Lorsque tout le monde a choisi,
+            tous les joueurs retournent leur carte.
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+            <span class="numero">3️⃣ Classer les cartes</span>
+        </p>
+
+        <p>
+            Les cartes révélées sont traitées
+            <strong>de la plus petite à la plus grande</strong>.
+        </p>
+
+        <p>
+            C'est très important :
+            on ne place pas les cartes dans l'ordre
+            dans lequel les joueurs les ont choisies.
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<div class="bloc">
+
+    <h2>➡️ 7. Où placer une carte ?</h2>
+
+    <p>
+        Une carte doit toujours être placée dans une
+        rangée où elle peut être ajoutée après la dernière
+        carte de cette rangée.
+    </p>
+
+    <p>
+        Pour déterminer la rangée correcte,
+        on regarde les quatre dernières cartes
+        présentes dans les rangées.
+    </p>
+
+    <p>
+        La carte doit être placée derrière la rangée
+        dont la dernière carte possède le
+        <strong>plus grand numéro inférieur</strong>
+        à la carte jouée.
+    </p>
+
+    <h3>Exemple :</h3>
+
+    <p>
+        Imaginons que les quatre rangées se terminent par :
+    </p>
+
+    <div class="carte-exemple">18</div>
+    <div class="carte-exemple">27</div>
+    <div class="carte-exemple">43</div>
+    <div class="carte-exemple">71</div>
+
+    <p>
+        Un joueur joue la carte :
+        <strong>50</strong>.
+    </p>
+
+    <p>
+        Les cartes inférieures à 50 sont :
+        18, 27 et 43.
+    </p>
+
+    <p>
+        La plus grande est <strong>43</strong>.
+    </p>
+
+    <p>
+        La carte 50 est donc placée derrière la carte 43.
+    </p>
+
+</div>
+
+
+
+<div class="bloc important">
+
+    <h2>🚨 8. Que se passe-t-il si une carte est plus petite que toutes les rangées ?</h2>
+
+    <p>
+        C'est un cas très important.
+    </p>
+
+    <p>
+        Si une carte jouée est
+        <strong>plus petite que les quatre dernières cartes
+        des quatre rangées</strong>,
+        elle ne peut être placée derrière aucune rangée.
+    </p>
+
+    <p>
+        Le joueur doit alors choisir une rangée
+        et récupérer <strong>toutes les cartes de cette rangée</strong>.
+    </p>
+
+    <p>
+        Ensuite, sa carte devient la
+        <strong>première carte de cette nouvelle rangée</strong>.
+    </p>
+
+    <h3>Exemple :</h3>
+
+    <p>
+        Les dernières cartes sont :
+    </p>
+
+    <div class="carte-exemple">25</div>
+    <div class="carte-exemple">38</div>
+    <div class="carte-exemple">52</div>
+    <div class="carte-exemple">79</div>
+
+    <p>
+        Le joueur joue <strong>12</strong>.
+    </p>
+
+    <p>
+        12 est plus petit que 25, 38, 52 et 79.
+    </p>
+
+    <p>
+        Il doit donc choisir une des quatre rangées,
+        récupérer toutes ses cartes et placer
+        le 12 à sa place.
+    </p>
+
+</div>
+
+
+
+<div class="bloc important">
+
+    <h2>6️⃣ 9. Que se passe-t-il lorsqu'une rangée atteint 6 cartes ?</h2>
+
+    <p>
+        C'est le principe principal qui donne son nom au jeu.
+    </p>
+
+    <p>
+        Une rangée peut contenir au maximum
+        <strong>5 cartes</strong>.
+    </p>
+
+    <p>
+        Si un joueur doit placer la
+        <strong>6ᵉ carte</strong> d'une rangée,
+        il doit récupérer les cinq cartes déjà présentes.
+    </p>
+
+    <p>
+        Ces cinq cartes deviennent des
+        <strong>points négatifs</strong>.
+    </p>
+
+    <p>
+        Ensuite, la carte que le joueur vient de jouer
+        devient la première carte de la nouvelle rangée.
+    </p>
+
+    <h3>Exemple :</h3>
+
+    <p>
+        Une rangée contient :
+    </p>
+
+    <div class="carte-exemple">12</div>
+    <div class="carte-exemple">18</div>
+    <div class="carte-exemple">31</div>
+    <div class="carte-exemple">42</div>
+    <div class="carte-exemple">48</div>
+
+    <p>
+        Le joueur joue <strong>52</strong>.
+    </p>
+
+    <p>
+        52 doit aller après 48.
+    </p>
+
+    <p>
+        Mais cela ferait la sixième carte.
+    </p>
+
+    <p>
+        Le joueur récupère donc les cinq cartes :
+        12, 18, 31, 42 et 48.
+    </p>
+
+    <p>
+        La carte 52 devient ensuite la première carte
+        de cette rangée.
+    </p>
+
+</div>
+
+
+
+<div class="bloc">
+
+    <h2>🔢 10. L'ordre des cartes est très important</h2>
+
+    <p>
+        Toutes les cartes choisies par les joueurs
+        pendant un tour sont révélées ensemble.
+    </p>
+
+    <p>
+        Mais elles sont ensuite placées
+        <strong>de la plus petite à la plus grande</strong>.
+    </p>
+
+    <p>
+        Cela signifie qu'une petite carte peut modifier
+        les rangées avant qu'une grande carte soit jouée.
+    </p>
+
+    <p>
+        Il faut donc réfléchir non seulement à sa propre carte,
+        mais également aux cartes que les autres joueurs
+        pourraient avoir choisies.
+    </p>
+
+</div>
+
+
+
+<div class="bloc">
+
+    <h2>🔄 11. Combien de tours y a-t-il ?</h2>
+
+    <p>
+        Chaque joueur possède <strong>10 cartes</strong>
+        au début d'une manche.
+    </p>
+
+    <p>
+        Comme une carte est jouée à chaque tour,
+        une manche comporte donc
+        <strong>10 tours</strong>.
+    </p>
+
+    <p>
+        Après chaque tour, chaque joueur a une carte
+        de moins dans sa main.
+    </p>
+
+    <div class="etape">
+
+        <p>
+            Tour 1 → 9 cartes restantes
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+            Tour 2 → 8 cartes restantes
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+            Tour 3 → 7 cartes restantes
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+            ...
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+            Tour 10 → 0 carte restante
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<div class="bloc">
+
+    <h2>🧮 12. Comment compter les points ?</h2>
+
+    <p>
+        À la fin de la manche, chaque joueur regarde
+        toutes les cartes qu'il a récupérées.
+    </p>
+
+    <p>
+        Il additionne toutes les
+        <strong>têtes de bœuf</strong> présentes sur ces cartes.
+    </p>
+
+    <p>
+        Plus le total est élevé,
+        plus le joueur a de points négatifs.
+    </p>
+
+    <h3>Exemple :</h3>
+
+    <p>
+        Un joueur a récupéré trois cartes :
+    </p>
+
+    <div class="carte-exemple">11 → 5 🐂</div>
+
+    <div class="carte-exemple">25 → 2 🐂</div>
+
+    <div class="carte-exemple">34 → 1 🐂</div>
+
+    <p>
+        Son total est donc :
+    </p>
+
+    <p>
+        <strong>5 + 2 + 1 = 8 points négatifs</strong>.
+    </p>
+
+</div>
+
+
+
+<div class="bloc">
+
+    <h2>🏁 13. Fin d'une manche</h2>
+
+    <p>
+        Une manche se termine lorsque tous les joueurs
+        ont joué leurs 10 cartes.
+    </p>
+
+    <p>
+        Chaque joueur compte alors les têtes de bœuf
+        présentes sur les cartes qu'il a récupérées.
+    </p>
+
+    <p>
+        Ces points sont ajoutés à son score total.
+    </p>
+
+</div>
+
+
+
+<div class="bloc">
+
+    <h2>🔁 14. Plusieurs manches</h2>
+
+    <p>
+        La partie peut continuer sur plusieurs manches.
+    </p>
+
+    <p>
+        Pour commencer une nouvelle manche,
+        les cartes sont à nouveau mélangées
+        et chaque joueur reçoit 10 cartes.
+    </p>
+
+    <p>
+        Le but reste toujours le même :
+        accumuler le moins de points négatifs possible.
+    </p>
+
+</div>
+
+
+
+<div class="bloc important">
+
+    <h2>🏆 15. Fin de la partie</h2>
+
+    <p>
+        La partie se termine lorsque la condition prévue
+        pour la partie est atteinte.
+    </p>
+
+    <p>
+        On compare alors les scores des joueurs.
+    </p>
+
+    <p>
+        <strong>Le joueur qui possède le moins de points
+        négatifs gagne la partie.</strong>
+    </p>
+
+</div>
+
+
+
+<div class="bloc">
+
+    <h2>🧠 16. Conseils pour comprendre le jeu</h2>
+
+    <ul>
+
+        <li>
+            Évitez si possible de récupérer une rangée
+            contenant beaucoup de têtes de bœuf.
+        </li>
+
+        <li>
+            Surveillez les dernières cartes de chaque rangée.
+        </li>
+
+        <li>
+            Faites attention aux cartes très petites :
+            elles peuvent vous obliger à choisir une rangée.
+        </li>
+
+        <li>
+            Regardez les cartes que les autres joueurs
+            pourraient avoir.
+        </li>
+
+        <li>
+            Une carte qui semble mauvaise peut parfois
+            être utile pour éviter une rangée encore plus coûteuse.
+        </li>
+
+    </ul>
+
+</div>
+
+
+
+<a class="retour" href="index.html">
+    ← Retour à tous les jeux
+</a>
+
+
+</main>
+
+
+
+<footer>
+
+    © 2026 - Règles de jeux
+
+</footer>
+
+
+
+<script>
+
+function ouvrirMenu() {
+
+    let menu = document.getElementById("menu");
+
+    if (menu.style.display === "block") {
+
+        menu.style.display = "none";
+
+    } else {
+
+        menu.style.display = "block";
+
+    }
+
+}
+
+</script>
+
+
+</body>
+</html>

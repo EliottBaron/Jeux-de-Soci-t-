@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Belote - Règles de jeux</title>
+
+    <style>
+
+        :root {
+            --fond: #f3ead8;
+            --marron: #3b271c;
+            --marron-clair: #654936;
+            --creme: #fffaf0;
+            --dore: #c89b3c;
+            --dore-clair: #e4c77d;
+            --texte: #2b211b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--fond);
+            color: var(--texte);
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background-color: var(--marron);
+            color: white;
+            padding: 18px 30px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .menu-bouton {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .menu-bouton span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background-color: white;
+            margin: 5px 0;
+            border-radius: 5px;
+        }
+
+        .menu {
+            display: none;
+
+            position: absolute;
+            right: 25px;
+            top: 70px;
+
+            background-color: var(--creme);
+
+            width: 190px;
+
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+
+            border-radius: 10px;
+
+            overflow: hidden;
+
+            z-index: 10;
+        }
+
+        .menu a {
+            display: block;
+
+            padding: 14px 18px;
+
+            color: var(--texte);
+
+            text-decoration: none;
+
+            font-weight: bold;
+        }
+
+        .menu a:hover {
+            background-color: var(--dore-clair);
+        }
+
+        .contenu {
+            max-width: 950px;
+
+            margin: 40px auto;
+
+            padding: 0 20px;
+        }
+
+        h1 {
+            text-align: center;
+
+            color: var(--marron);
+
+            font-size: 40px;
+
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            color: var(--marron);
+
+            font-size: 27px;
+
+            margin-top: 0;
+        }
+
+        h3 {
+            color: var(--marron-clair);
+
+            font-size: 21px;
+        }
+
+        p,
+        li {
+            font-size: 18px;
+
+            line-height: 1.7;
+        }
+
+        .bloc {
+            background-color: var(--creme);
+
+            padding: 28px;
+
+            margin-bottom: 25px;
+
+            border-radius: 15px;
+
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .important {
+            border-left: 6px solid var(--dore);
+        }
+
+        .etape {
+            background-color: #f8efdf;
+
+            padding: 18px;
+
+            margin: 15px 0;
+
+            border-radius: 10px;
+        }
+
+        .numero {
+            color: var(--dore);
+
+            font-weight: bold;
+        }
+
+        .carte {
+            display: inline-block;
+
+            background-color: white;
+
+            border: 2px solid var(--marron);
+
+            border-radius: 9px;
+
+            padding: 12px 17px;
+
+            margin: 5px;
+
+            font-size: 19px;
+
+            font-weight: bold;
+        }
+
+        .atout {
+            border: 3px solid var(--dore);
+        }
+
+        .retour {
+            display: inline-block;
+
+            margin-top: 10px;
+
+            padding: 13px 22px;
+
+            background-color: var(--marron);
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 8px;
+
+            font-weight: bold;
+        }
+
+        .retour:hover {
+            background-color: var(--marron-clair);
+        }
+
+        footer {
+            margin-top: 50px;
+
+            background-color: var(--marron);
+
+            color: white;
+
+            text-align: center;
+
+            padding: 20px;
+        }
+
+        @media (max-width: 800px) {
+
+            h1 {
+                font-size: 32px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            p,
+            li {
+                font-size: 16px;
+            }
+
+            .contenu {
+                margin-top: 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <div class="logo">
+        🎲 Règles de jeux
+    </div>
+
+
+    <button
+        class="menu-bouton"
+        onclick="ouvrirMenu()">
+
+        <span></span>
+
+        <span></span>
+
+        <span></span>
+
+    </button>
+
+</header>
+
+
+
+<div class="menu" id="menu">
+
+    <a href="index.html">
+        Accueil
+    </a>
+
+    <a href="index.html#jeux">
+        Tous les jeux
+    </a>
+
+    <a href="a-propos.html">
+        À propos
+    </a>
+
+</div>
+
+
+
+<main class="contenu">
+
+
+<h1>🃏 La Belote</h1>
+
+
+
+<!-- =========================
+     BUT
+========================= -->
+
+<div class="bloc">
+
+    <h2>🎯 1. But du jeu</h2>
+
+    <p>
+
+        La Belote se joue à quatre joueurs,
+        répartis en <strong>deux équipes de deux</strong>.
+
+    </p>
+
+    <p>
+
+        Les partenaires sont placés face à face.
+
+    </p>
+
+    <p>
+
+        Le but est de gagner des plis contenant
+        des cartes qui rapportent des points.
+
+    </p>
+
+    <p>
+
+        L'équipe qui obtient le plus de points
+        au cours des donnes marque des points
+        pour atteindre le score fixé pour la partie.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     JOUEURS
+========================= -->
+
+<div class="bloc">
+
+    <h2>👥 2. Nombre de joueurs et équipes</h2>
+
+    <p>
+
+        La Belote classique se joue à
+        <strong>4 joueurs</strong>.
+
+    </p>
+
+    <p>
+
+        Les joueurs forment deux équipes :
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+            👤 Joueur 1 + 👤 Joueur 3
+        </p>
+
+        <p>
+            contre
+        </p>
+
+        <p>
+            👤 Joueur 2 + 👤 Joueur 4
+        </p>
+
+    </div>
+
+    <p>
+
+        Les partenaires sont assis
+        l'un en face de l'autre.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     MATÉRIEL
+========================= -->
+
+<div class="bloc">
+
+    <h2>🃏 3. Le paquet de cartes</h2>
+
+    <p>
+
+        La Belote utilise un paquet de
+        <strong>32 cartes</strong>.
+
+    </p>
+
+    <p>
+
+        Les quatre couleurs sont :
+
+    </p>
+
+    <ul>
+
+        <li>♥ Cœur</li>
+
+        <li>♦ Carreau</li>
+
+        <li>♣ Trèfle</li>
+
+        <li>♠ Pique</li>
+
+    </ul>
+
+    <p>
+
+        Chaque couleur possède huit cartes.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     CARTES
+========================= -->
+
+<div class="bloc">
+
+    <h2>🔢 4. Les cartes utilisées</h2>
+
+    <p>
+
+        Pour chaque couleur, on trouve :
+
+    </p>
+
+    <div class="carte">7</div>
+
+    <div class="carte">8</div>
+
+    <div class="carte">9</div>
+
+    <div class="carte">10</div>
+
+    <div class="carte">Valet</div>
+
+    <div class="carte">Dame</div>
+
+    <div class="carte">Roi</div>
+
+    <div class="carte">As</div>
+
+</div>
+
+
+
+<!-- =========================
+     VALEUR NORMALE
+========================= -->
+
+<div class="bloc">
+
+    <h2>📊 5. Valeur des cartes sans l'atout</h2>
+
+    <p>
+
+        Lorsqu'une couleur n'est pas l'atout,
+        l'ordre de force des cartes est :
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            <strong>
+                As → 10 → Roi → Dame → Valet → 9 → 8 → 7
+            </strong>
+
+        </p>
+
+    </div>
+
+    <p>
+
+        L'As est donc la carte la plus forte
+        d'une couleur qui n'est pas l'atout.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     POINTS NORMAUX
+========================= -->
+
+<div class="bloc">
+
+    <h2>🧮 6. Points des cartes sans l'atout</h2>
+
+    <div class="etape">
+
+        <p>
+            As = <strong>11 points</strong>
+        </p>
+
+        <p>
+            10 = <strong>10 points</strong>
+        </p>
+
+        <p>
+            Roi = <strong>4 points</strong>
+        </p>
+
+        <p>
+            Dame = <strong>3 points</strong>
+        </p>
+
+        <p>
+            Valet = <strong>2 points</strong>
+        </p>
+
+        <p>
+            9, 8 et 7 = <strong>0 point</strong>
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     ATOUT
+========================= -->
+
+<div class="bloc important">
+
+    <h2>👑 7. L'atout</h2>
+
+    <p>
+
+        Une couleur est choisie comme
+        <strong>atout</strong>.
+
+    </p>
+
+    <p>
+
+        Les cartes de cette couleur deviennent
+        plus fortes que les cartes des autres couleurs.
+
+    </p>
+
+    <p>
+
+        L'atout possède également un ordre
+        de force différent.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     ORDRE ATOUT
+========================= -->
+
+<div class="bloc">
+
+    <h2>👑 8. Ordre des cartes à l'atout</h2>
+
+    <p>
+
+        Lorsque le cœur, par exemple,
+        est l'atout, les cartes cœur
+        sont classées ainsi :
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            <strong>
+                Valet → 9 → As → 10 → Roi → Dame → 8 → 7
+            </strong>
+
+        </p>
+
+    </div>
+
+    <p>
+
+        Le <strong>Valet d'atout</strong> est donc
+        la carte la plus forte de toute la donne.
+
+    </p>
+
+    <p>
+
+        Le <strong>9 d'atout</strong> est la deuxième
+        carte la plus forte.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     POINTS ATOUT
+========================= -->
+
+<div class="bloc">
+
+    <h2>💰 9. Points des cartes à l'atout</h2>
+
+    <div class="etape">
+
+        <p>
+            Valet d'atout = <strong>20 points</strong>
+        </p>
+
+        <p>
+            9 d'atout = <strong>14 points</strong>
+        </p>
+
+        <p>
+            As d'atout = <strong>11 points</strong>
+        </p>
+
+        <p>
+            10 d'atout = <strong>10 points</strong>
+        </p>
+
+        <p>
+            Roi d'atout = <strong>4 points</strong>
+        </p>
+
+        <p>
+            Dame d'atout = <strong>3 points</strong>
+        </p>
+
+        <p>
+            8 et 7 d'atout = <strong>0 point</strong>
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     DISTRIBUTION
+========================= -->
+
+<div class="bloc">
+
+    <h2>🏁 10. Distribution des cartes</h2>
+
+    <p>
+
+        Le donneur mélange les cartes
+        puis les distribue aux joueurs.
+
+    </p>
+
+    <p>
+
+        Chaque joueur doit finalement
+        recevoir <strong>8 cartes</strong>.
+
+    </p>
+
+    <p>
+
+        La distribution se fait en plusieurs
+        petits groupes de cartes selon
+        la variante utilisée.
+
+    </p>
+
+    <p>
+
+        Une carte est ensuite proposée
+        pour déterminer la couleur d'atout.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     CHOIX DE L'ATOUT
+========================= -->
+
+<div class="bloc important">
+
+    <h2>🎴 11. Choix de l'atout</h2>
+
+    <p>
+
+        Une carte est retournée face visible.
+
+    </p>
+
+    <p>
+
+        Sa couleur peut devenir
+        la couleur d'atout.
+
+    </p>
+
+    <p>
+
+        Les joueurs décident à tour de rôle
+        s'ils acceptent cette couleur comme atout.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">
+                Si un joueur accepte :
+            </span>
+
+        </p>
+
+        <p>
+
+            La couleur proposée devient
+            l'atout de la donne.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">
+                Si personne n'accepte :
+            </span>
+
+        </p>
+
+        <p>
+
+            Dans la règle classique,
+            les joueurs peuvent choisir
+            une autre couleur lors du second tour
+            de décision.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     JEU DES PLIS
+========================= -->
+
+<div class="bloc important">
+
+    <h2>🔄 12. Déroulement d'un pli</h2>
+
+    <p>
+
+        Une partie de Belote est composée
+        de plusieurs <strong>plis</strong>.
+
+    </p>
+
+    <p>
+
+        Un pli correspond aux quatre cartes
+        jouées, une par chaque joueur.
+
+    </p>
+
+
+    <div class="etape">
+
+        <p>
+            <span class="numero">1️⃣</span>
+            Le premier joueur joue une carte.
+        </p>
+
+    </div>
+
+
+    <div class="etape">
+
+        <p>
+            <span class="numero">2️⃣</span>
+            Les autres joueurs jouent
+            chacun une carte à leur tour.
+        </p>
+
+    </div>
+
+
+    <div class="etape">
+
+        <p>
+            <span class="numero">3️⃣</span>
+            Les cartes sont comparées
+            selon les règles de la couleur
+            demandée et de l'atout.
+        </p>
+
+    </div>
+
+
+    <div class="etape">
+
+        <p>
+            <span class="numero">4️⃣</span>
+            Le joueur qui possède
+            la carte gagnante remporte le pli.
+        </p>
+
+    </div>
+
+
+    <div class="etape">
+
+        <p>
+            <span class="numero">5️⃣</span>
+            Le gagnant commence le pli suivant.
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     FOURNIR
+========================= -->
+
+<div class="bloc important">
+
+    <h2>⚠️ 13. Obligation de suivre la couleur</h2>
+
+    <p>
+
+        Lorsqu'un joueur commence un pli
+        avec une couleur, les autres joueurs
+        doivent normalement jouer cette couleur
+        s'ils en possèdent une carte.
+
+    </p>
+
+    <h3>Exemple</h3>
+
+    <p>
+
+        Le premier joueur joue
+        <strong>As de cœur</strong>.
+
+    </p>
+
+    <p>
+
+        Si tu possèdes un cœur,
+        tu dois jouer un cœur.
+
+    </p>
+
+    <p>
+
+        Tu ne peux normalement pas choisir
+        librement une autre couleur
+        si tu possèdes la couleur demandée.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     COUPER À L'ATOUT
+========================= -->
+
+<div class="bloc important">
+
+    <h2>👑 14. Jouer de l'atout</h2>
+
+    <p>
+
+        Si tu ne possèdes pas la couleur
+        demandée, tu peux être amené à jouer
+        une carte d'atout.
+
+    </p>
+
+    <p>
+
+        L'atout peut alors remporter le pli
+        même si une autre couleur avait été
+        demandée au départ.
+
+    </p>
+
+    <p>
+
+        Les règles précises concernant
+        l'obligation de couper peuvent varier
+        selon la variante de Belote utilisée.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     QUI GAGNE LE PLI
+========================= -->
+
+<div class="bloc">
+
+    <h2>🏆 15. Qui remporte le pli ?</h2>
+
+    <p>
+
+        Si aucun atout n'est joué,
+        la carte la plus forte dans
+        la couleur demandée gagne.
+
+    </p>
+
+    <p>
+
+        Si au moins un atout est joué,
+        le plus fort atout joué gagne.
+
+    </p>
+
+    <h3>Exemple</h3>
+
+    <p>
+
+        Supposons que le cœur soit l'atout.
+
+    </p>
+
+    <div class="carte atout">
+        9 ♥
+    </div>
+
+    <div class="carte">
+        As ♠
+    </div>
+
+    <div class="carte">
+        Roi ♣
+    </div>
+
+    <div class="carte">
+        10 ♦
+    </div>
+
+    <p>
+
+        Le 9 de cœur est un atout.
+        Il peut donc remporter le pli
+        malgré la présence de l'As de pique.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     TOUR SUIVANT
+========================= -->
+
+<div class="bloc">
+
+    <h2>🔄 16. Après chaque pli</h2>
+
+    <p>
+
+        Une fois le pli terminé,
+        les quatre cartes sont récupérées
+        par l'équipe qui a remporté le pli.
+
+    </p>
+
+    <p>
+
+        Le joueur qui a gagné le pli
+        commence le pli suivant.
+
+    </p>
+
+    <p>
+
+        Les mêmes règles sont ensuite
+        appliquées à nouveau.
+
+    </p>
+
+    <p>
+
+        Comme il y a 32 cartes,
+        il y a <strong>8 plis</strong>
+        dans une donne complète.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     BELOTE REBELOTE
+========================= -->
+
+<div class="bloc important">
+
+    <h2>👑 17. Belote-Rebelote</h2>
+
+    <p>
+
+        La <strong>belote-rebelote</strong> est une
+        combinaison particulière liée au roi
+        et à la dame d'atout.
+
+    </p>
+
+    <p>
+
+        Un joueur qui possède
+        <strong>le Roi et la Dame d'atout</strong>
+        peut annoncer :
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+            « Belote » lorsqu'il joue
+            la première des deux cartes.
+        </p>
+
+        <p>
+            « Rebelote » lorsqu'il joue
+            la deuxième.
+        </p>
+
+    </div>
+
+    <p>
+
+        Cette combinaison rapporte
+        <strong>20 points supplémentaires</strong>
+        selon les règles classiques.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     DERNIER PLI
+========================= -->
+
+<div class="bloc">
+
+    <h2>⭐ 18. Le dix de der</h2>
+
+    <p>
+
+        Le dernier pli de la donne
+        possède une valeur supplémentaire.
+
+    </p>
+
+    <p>
+
+        L'équipe qui remporte le
+        <strong>dernier pli</strong> reçoit
+        <strong>10 points supplémentaires</strong>.
+
+    </p>
+
+    <p>
+
+        Cette règle est appelée
+        <strong>« dix de der »</strong>.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     TOTAL
+========================= -->
+
+<div class="bloc">
+
+    <h2>🧮 19. Compter les points</h2>
+
+    <p>
+
+        À la fin des huit plis,
+        les équipes additionnent
+        les points des cartes qu'elles
+        ont remportées.
+
+    </p>
+
+    <p>
+
+        On ajoute ensuite les éventuels
+        points de belote-rebelote
+        et les points du dernier pli.
+
+    </p>
+
+    <p>
+
+        Dans une donne classique,
+        toutes les cartes représentent
+        au total <strong>152 points</strong>,
+        auxquels s'ajoutent les
+        <strong>10 points du dernier pli</strong>,
+        soit <strong>162 points</strong>
+        hors annonces spéciales.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     CAPOT
+========================= -->
+
+<div class="bloc">
+
+    <h2>🏆 20. Le capot</h2>
+
+    <p>
+
+        Une équipe réalise un
+        <strong>capot</strong> lorsqu'elle
+        remporte les huit plis de la donne.
+
+    </p>
+
+    <p>
+
+        Cela signifie que l'équipe adverse
+        n'a remporté aucun pli.
+
+    </p>
+
+    <p>
+
+        Le calcul exact des points du capot
+        dépend de la variante utilisée.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     CHUTE
+========================= -->
+
+<div class="bloc important">
+
+    <h2>📉 21. La chute</h2>
+
+    <p>
+
+        Lorsqu'une équipe a accepté
+        de prendre l'atout, elle doit
+        normalement réaliser suffisamment
+        de points pour réussir son contrat.
+
+    </p>
+
+    <p>
+
+        Si elle n'atteint pas le nombre
+        de points nécessaire selon les
+        règles utilisées, elle peut être
+        considérée comme ayant chuté.
+
+    </p>
+
+    <p>
+
+        Dans ce cas, le système de score
+        dépend de la variante de Belote
+        utilisée.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     FIN
+========================= -->
+
+<div class="bloc important">
+
+    <h2>🏁 22. Fin de la partie</h2>
+
+    <p>
+
+        Les joueurs jouent plusieurs donnes.
+
+    </p>
+
+    <p>
+
+        Après chaque donne,
+        les points sont ajoutés au score
+        des deux équipes.
+
+    </p>
+
+    <p>
+
+        La partie se termine lorsque
+        le score fixé avant la partie
+        est atteint selon les règles
+        de la variante choisie.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     EXEMPLE
+========================= -->
+
+<div class="bloc">
+
+    <h2>🎮 23. Exemple d'un pli complet</h2>
+
+    <p>
+
+        Supposons que
+        <strong>pique soit l'atout</strong>.
+
+    </p>
+
+
+    <div class="etape">
+
+        <p>
+
+            Joueur 1 joue :
+
+            <strong>As de cœur</strong>.
+
+        </p>
+
+    </div>
+
+
+    <div class="etape">
+
+        <p>
+
+            Joueur 2 joue :
+
+            <strong>10 de cœur</strong>.
+
+        </p>
+
+    </div>
+
+
+    <div class="etape">
+
+        <p>
+
+            Joueur 3 joue :
+
+            <strong>Roi de cœur</strong>.
+
+        </p>
+
+    </div>
+
+
+    <div class="etape">
+
+        <p>
+
+            Joueur 4 n'a pas de cœur.
+
+            Il joue :
+
+            <strong>7 de pique</strong>.
+
+        </p>
+
+    </div>
+
+
+    <p>
+
+        Pique est l'atout.
+
+        Même si le 7 de pique
+        ne vaut normalement pas beaucoup
+        de points, il est un atout.
+
+    </p>
+
+    <p>
+
+        Il remporte donc le pli
+        si aucun autre atout plus fort
+        n'est joué.
+
+    </p>
+
+
+    <p>
+
+        Le joueur 4 commence alors
+        le pli suivant.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     RÉSUMÉ
+========================= -->
+
+<div class="bloc">
+
+    <h2>📌 24. Résumé d'une donne</h2>
+
+    <ol>
+
+        <li>
+            Les cartes sont mélangées.
+        </li>
+
+        <li>
+            Les cartes sont distribuées.
+        </li>
+
+        <li>
+            Une couleur d'atout est déterminée.
+        </li>
+
+        <li>
+            Les joueurs jouent leurs cartes
+            pli après pli.
+        </li>
+
+        <li>
+            Il faut respecter la couleur demandée
+            lorsque c'est possible.
+        </li>
+
+        <li>
+            L'atout peut remporter un pli
+            lorsqu'il est joué.
+        </li>
+
+        <li>
+            Le gagnant d'un pli commence
+            le pli suivant.
+        </li>
+
+        <li>
+            Les huit plis sont joués.
+        </li>
+
+        <li>
+            Les points sont comptés.
+        </li>
+
+        <li>
+            Une nouvelle donne peut commencer.
+        </li>
+
+    </ol>
+
+</div>
+
+
+
+<a
+    class="retour"
+    href="index.html">
+
+    ← Retour à tous les jeux
+
+</a>
+
+
+</main>
+
+
+
+<footer>
+
+    © 2026 - Règles de jeux
+
+</footer>
+
+
+
+<script>
+
+function ouvrirMenu() {
+
+    let menu = document.getElementById("menu");
+
+
+    if (menu.style.display === "block") {
+
+        menu.style.display = "none";
+
+    }
+
+    else {
+
+        menu.style.display = "block";
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>

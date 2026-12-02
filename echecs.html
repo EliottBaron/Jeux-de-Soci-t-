@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Échecs - Règles de jeux</title>
+
+    <style>
+        :root {
+            --fond: #f3ead8;
+            --marron: #3b271c;
+            --marron-clair: #654936;
+            --creme: #fffaf0;
+            --dore: #c89b3c;
+            --dore-clair: #e4c77d;
+            --texte: #2b211b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--fond);
+            color: var(--texte);
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background-color: var(--marron);
+            color: white;
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .menu-bouton {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .menu-bouton span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background-color: white;
+            margin: 5px 0;
+            border-radius: 5px;
+        }
+
+        .menu {
+            display: none;
+            position: absolute;
+            right: 25px;
+            top: 70px;
+            background-color: var(--creme);
+            width: 190px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .menu a {
+            display: block;
+            padding: 14px 18px;
+            color: var(--texte);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .menu a:hover {
+            background-color: var(--dore-clair);
+        }
+
+        .contenu {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--marron);
+            font-size: 38px;
+            margin-bottom: 35px;
+        }
+
+        h2 {
+            color: var(--marron);
+            margin-top: 35px;
+        }
+
+        p, li {
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .bloc {
+            background-color: var(--creme);
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .retour {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 20px;
+            background-color: var(--marron);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .retour:hover {
+            background-color: var(--marron-clair);
+        }
+
+        footer {
+            margin-top: 50px;
+            background-color: var(--marron);
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media (max-width: 800px) {
+            h1 {
+                font-size: 30px;
+            }
+
+            .contenu {
+                margin-top: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">
+            🎲 Règles de jeux
+        </div>
+
+        <button class="menu-bouton" onclick="ouvrirMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+    </header>
+
+    <div class="menu" id="menu">
+        <a href="index.html">Accueil</a>
+        <a href="index.html#jeux">Tous les jeux</a>
+        <a href="a-propos.html">À propos</a>
+    </div>
+
+
+    <main class="contenu">
+
+        <h1>♟️ Les Échecs</h1>
+
+        <div class="bloc">
+
+            <h2>🎯 But du jeu</h2>
+
+            <p>
+                Le but des échecs est de mettre le roi adverse
+                en échec et mat. Cela signifie que le roi est
+                attaqué et qu'il ne peut plus éviter d'être capturé.
+            </p>
+
+        </div>
+
+
+        <div class="bloc">
+
+            <h2>👥 Nombre de joueurs</h2>
+
+            <p>
+                Les échecs se jouent à <strong>2 joueurs</strong>.
+            </p>
+
+        </div>
+
+
+        <div class="bloc">
+
+            <h2>♟️ Les pièces</h2>
+
+            <p>
+                Chaque joueur possède 16 pièces :
+            </p>
+
+            <ul>
+                <li>1 roi</li>
+                <li>1 dame</li>
+                <li>2 tours</li>
+                <li>2 fous</li>
+                <li>2 cavaliers</li>
+                <li>8 pions</li>
+            </ul>
+
+        </div>
+
+
+        <div class="bloc">
+
+            <h2>🎮 Comment jouer ?</h2>
+
+            <p>
+                Les joueurs jouent chacun leur tour.
+                À chaque tour, un joueur déplace une seule pièce
+                en respectant les règles de déplacement de celle-ci.
+            </p>
+
+            <p>
+                Une pièce peut capturer une pièce adverse en se
+                déplaçant sur la case qu'elle occupe.
+            </p>
+
+        </div>
+
+
+        <div class="bloc">
+
+            <h2>🏆 Fin de la partie</h2>
+
+            <p>
+                La partie est gagnée lorsqu'un joueur réussit
+                à mettre le roi adverse <strong>échec et mat</strong>.
+            </p>
+
+            <p>
+                Une partie peut également se terminer par une
+                égalité, appelée <strong>nulle</strong>.
+            </p>
+
+        </div>
+
+
+        <a class="retour" href="index.html">
+            ← Retour à tous les jeux
+        </a>
+
+    </main>
+
+
+    <footer>
+        © 2026 - Règles de jeux
+    </footer>
+
+
+    <script>
+
+        function ouvrirMenu() {
+
+            let menu = document.getElementById("menu");
+
+            if (menu.style.display === "block") {
+
+                menu.style.display = "none";
+
+            } else {
+
+                menu.style.display = "block";
+
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>

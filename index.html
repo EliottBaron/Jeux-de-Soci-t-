@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Règles de jeux</title>
+
+    <style>
+        :root {
+            --fond: #f3ead8;
+            --marron: #3b271c;
+            --marron-clair: #654936;
+            --creme: #fffaf0;
+            --dore: #c89b3c;
+            --dore-clair: #e4c77d;
+            --texte: #2b211b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--fond);
+            color: var(--texte);
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background-color: var(--marron);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 32px;
+        }
+
+        header p {
+            margin: 8px 0 0;
+        }
+
+        .menu-bouton {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        #menu {
+            display: none;
+            position: absolute;
+            right: 20px;
+            top: 60px;
+            background-color: var(--creme);
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+        }
+
+        #menu a {
+            display: block;
+            color: var(--marron);
+            text-decoration: none;
+            padding: 10px;
+            font-weight: bold;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: auto;
+            padding: 30px 20px;
+        }
+
+        .presentation {
+            text-align: center;
+        }
+
+        .trouve-jeu {
+            background-color: var(--marron);
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin: 30px auto;
+            border-radius: 18px;
+            max-width: 800px;
+        }
+
+        .trouve-jeu h2 {
+            margin-top: 0;
+            font-size: 28px;
+        }
+
+        .trouve-jeu a {
+            display: inline-block;
+            background-color: var(--dore);
+            color: var(--marron);
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .titre-jeux {
+            text-align: center;
+            margin: 40px 0 20px;
+        }
+
+        .grille {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .carte {
+            position: relative;
+            background-color: var(--creme);
+            border-radius: 15px;
+            padding: 22px;
+            text-decoration: none;
+            color: var(--texte);
+            min-height: 120px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+        }
+
+        .etoile {
+            position: absolute;
+            top: 12px;
+            right: 14px;
+            border: none;
+            background: none;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        .favori {
+            color: var(--dore);
+        }
+
+        footer {
+            margin-top: 50px;
+            background-color: var(--marron);
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media (max-width: 800px) {
+            .grille {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <h1>🎲 Règles de jeux</h1>
+
+        <p>Retrouve facilement les règles de tes jeux de société préférés.</p>
+
+        <div class="menu-bouton" onclick="ouvrirMenu()">☰</div>
+
+        <div id="menu">
+
+            <a href="index.html">🏠 Accueil</a>
+
+            <a href="#jeux">🎲 Tous les jeux</a>
+
+            <a href="a-propos.html">ℹ️ À propos</a>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <div class="presentation">
+
+            <h2>Bienvenue sur mon site !</h2>
+
+            <p>Découvre les règles de 15 jeux de société.</p>
+
+        </div>
+
+        <div class="trouve-jeu">
+
+            <h2>🎯 Quel jeu te conviendrait ?</h2>
+
+            <p>Réponds à quelques questions et découvre le jeu qui te correspond !</p>
+
+            <a href="trouve-ton-jeu.html">
+                🎯 Trouver mon jeu
+            </a>
+
+        </div>
+
+        <h2 class="titre-jeux" id="jeux">
+            🎲 Les 15 jeux
+        </h2>
+
+        <div class="grille" id="grille">
+
+            <a class="carte" data-jeu="6 qui prend !" href="6-qui-prend.html">
+                <h3>6 qui prend !</h3>
+                <p>Un jeu de cartes rapide et amusant.</p>
+                <button class="etoile" onclick="favori(event, this, '6 qui prend !')">☆</button>
+            </a>
+
+            <a class="carte" data-jeu="Bataille" href="bataille.html">
+                <h3>Bataille</h3>
+                <p>Un grand classique des jeux de cartes.</p>
+                <button class="etoile" onclick="favori(event, this, 'Bataille')">☆</button>
+            </a>
+
+            <a class="carte" data-jeu="Bataille navale" href="bataille-navale.html">
+                <h3>Bataille navale</h3>
+                <p>Coule les bateaux de ton adversaire.</p>
+                <button class="etoile" onclick="favori(event, this, 'Bataille navale')">☆</button>
+            </a>
+
+            <a class="carte" data-jeu="Belote" href="belote.html">
+                <h3>Belote</h3>
+                <p>Un célèbre jeu de cartes en équipe.</p>
+                <button class="etoile" onclick="favori(event, this, 'Belote')">☆</button>
+            </a>
+
+            <a class="carte" data-jeu="Dames" href="dames.html">
+                <h3>Dames</h3>
+                <p>Déplace tes pions et capture ceux de ton adversaire.</p>
+                <button class="etoile" onclick="favori(event, this, 'Dames')">☆</button>
+            </a>
+
+            <a class="carte" data-jeu="Dixit" href="dixit.html">
+                <h3>Dixit</h3>
+                <p>Un jeu d'imagination.</p>
+                <button class="etoile" onclick="favori(event, this, 'Dixit')">☆</button>
+            </a>
+
+            <a class="carte" data-jeu="Échecs" href="echecs.html">
+                <h3>Échecs</h3>
+                <p>Un jeu de stratégie.</p>
+                <button class="etoile" onclick="favori(event, this, 'Échecs')">☆</button>
+            </a>
+
+            <a class="carte" data-jeu="Jeu de l'Oie" href="jeu-de-loie.html">
+                <h3>Jeu de l'Oie</h3>
+                <p>Avance sur le parcours.</p>
+                <button class="etoile" onclick="favori(event, this, 'Jeu de l\'Oie')">☆</button>
+            </a>
+
+            <a class="carte" data-jeu="Morpion" href="morpion.html">
+                <h3>Morpion</h3>
+                <p>Aligne trois symboles.</p>
+                <button class="etoile" onclick="favori(event, this, 'Morpion')">☆</button>
+            </a>
+
+            <a class="carte" data-jeu="Othello" href="othello.html">
+                <h3>Othello</h3>
+                <p>Retourne les pions de ton adversaire.</p>
+                <button class="etoile" onclick="favori(event, this, 'Othello')">☆</button>
+            </a>
+
+            <a class="carte" data-jeu="Puissance 4" href="puissance-4.html">
+                <h3>Puissance 4</h3>
+                <p>Aligne quatre pions.</p>
+                <button class="etoile" onclick="favori(event, this, 'Puissance 4')">☆</button>
+            </a>
+
+            <a class="carte" data-jeu="Rami" href="rami.html">
+                <h3>Rami</h3>
+                <p>Forme des combinaisons avec tes cartes.</p>
+                <button class="etoile" onclick="favori(event, this, 'Rami')">☆</button>
+            </a>
+
+            <a class="carte" data-jeu="Tarot" href="tarot.html">
+                <h3>Tarot</h3>
+                <p>Un jeu de cartes stratégique.</p>
+                <button class="etoile" onclick="favori(event, this, 'Tarot')">☆</button>
+            </a>
+
+            <a class="carte" data-jeu="Uno" href="uno.html">
+                <h3>Uno</h3>
+                <p>Un jeu de cartes rapide et amusant.</p>
+                <button class="etoile" onclick="favori(event, this, 'Uno')">☆</button>
+            </a>
+
+            <a class="carte" data-jeu="Yams" href="yams.html">
+                <h3>Yams</h3>
+                <p>Lance les dés et réalise des combinaisons.</p>
+                <button class="etoile" onclick="favori(event, this, 'Yams')">☆</button>
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>🎲 Règles de jeux — Créé par Eliott</p>
+    </footer>
+
+    <script>
+
+        function ouvrirMenu() {
+
+            let menu = document.getElementById("menu");
+
+            if (menu.style.display === "block") {
+                menu.style.display = "none";
+            } else {
+                menu.style.display = "block";
+            }
+
+        }
+
+
+        function favori(event, bouton, nom) {
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            let favoris = JSON.parse(localStorage.getItem("favoris")) || [];
+
+            if (favoris.includes(nom)) {
+
+                favoris = favoris.filter(function(jeu) {
+                    return jeu !== nom;
+                });
+
+                bouton.textContent = "☆";
+                bouton.classList.remove("favori");
+
+            } else {
+
+                favoris.push(nom);
+
+                bouton.textContent = "★";
+                bouton.classList.add("favori");
+
+            }
+
+            localStorage.setItem("favoris", JSON.stringify(favoris));
+
+            afficherFavoris();
+
+        }
+
+
+        function afficherFavoris() {
+
+            let grille = document.getElementById("grille");
+
+            let cartes = Array.from(
+                grille.querySelectorAll(".carte")
+            );
+
+            let favoris = JSON.parse(
+                localStorage.getItem("favoris")
+            ) || [];
+
+
+            cartes.sort(function(a, b) {
+
+                let favoriA = favoris.includes(a.dataset.jeu);
+                let favoriB = favoris.includes(b.dataset.jeu);
+
+                if (favoriA && !favoriB) {
+                    return -1;
+                }
+
+                if (!favoriA && favoriB) {
+                    return 1;
+                }
+
+                return 0;
+
+            });
+
+
+            cartes.forEach(function(carte) {
+                grille.appendChild(carte);
+            });
+
+        }
+
+
+        function chargerFavoris() {
+
+            let favoris = JSON.parse(
+                localStorage.getItem("favoris")
+            ) || [];
+
+            let cartes = document.querySelectorAll(".carte");
+
+
+            cartes.forEach(function(carte) {
+
+                let nom = carte.dataset.jeu;
+                let bouton = carte.querySelector(".etoile");
+
+                if (favoris.includes(nom)) {
+
+                    bouton.textContent = "★";
+                    bouton.classList.add("favori");
+
+                }
+
+            });
+
+
+            afficherFavoris();
+
+        }
+
+
+        chargerFavoris();
+
+    </script>
+
+</body>
+
+</html>

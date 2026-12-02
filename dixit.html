@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dixit - Règles de jeux</title>
+
+    <style>
+
+        :root {
+            --fond: #f3ead8;
+            --marron: #3b271c;
+            --marron-clair: #654936;
+            --creme: #fffaf0;
+            --dore: #c89b3c;
+            --dore-clair: #e4c77d;
+            --texte: #2b211b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--fond);
+            color: var(--texte);
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background-color: var(--marron);
+            color: white;
+            padding: 18px 30px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .menu-bouton {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .menu-bouton span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background-color: white;
+            margin: 5px 0;
+            border-radius: 5px;
+        }
+
+        .menu {
+            display: none;
+
+            position: absolute;
+            right: 25px;
+            top: 70px;
+
+            background-color: var(--creme);
+
+            width: 190px;
+
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+
+            border-radius: 10px;
+
+            overflow: hidden;
+
+            z-index: 10;
+        }
+
+        .menu a {
+            display: block;
+
+            padding: 14px 18px;
+
+            color: var(--texte);
+
+            text-decoration: none;
+
+            font-weight: bold;
+        }
+
+        .menu a:hover {
+            background-color: var(--dore-clair);
+        }
+
+        .contenu {
+            max-width: 950px;
+
+            margin: 40px auto;
+
+            padding: 0 20px;
+        }
+
+        h1 {
+            text-align: center;
+
+            color: var(--marron);
+
+            font-size: 40px;
+
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            color: var(--marron);
+
+            font-size: 27px;
+
+            margin-top: 0;
+        }
+
+        h3 {
+            color: var(--marron-clair);
+
+            font-size: 21px;
+        }
+
+        p,
+        li {
+            font-size: 18px;
+
+            line-height: 1.7;
+        }
+
+        .bloc {
+            background-color: var(--creme);
+
+            padding: 28px;
+
+            margin-bottom: 25px;
+
+            border-radius: 15px;
+
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .important {
+            border-left: 6px solid var(--dore);
+        }
+
+        .etape {
+            background-color: #f8efdf;
+
+            padding: 18px;
+
+            margin: 15px 0;
+
+            border-radius: 10px;
+        }
+
+        .numero {
+            color: var(--dore);
+
+            font-weight: bold;
+        }
+
+        .carte {
+            display: inline-block;
+
+            background-color: white;
+
+            border: 2px solid var(--marron);
+
+            border-radius: 9px;
+
+            padding: 15px 20px;
+
+            margin: 5px;
+
+            font-size: 18px;
+
+            font-weight: bold;
+        }
+
+        .retour {
+            display: inline-block;
+
+            margin-top: 10px;
+
+            padding: 13px 22px;
+
+            background-color: var(--marron);
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 8px;
+
+            font-weight: bold;
+        }
+
+        .retour:hover {
+            background-color: var(--marron-clair);
+        }
+
+        footer {
+            margin-top: 50px;
+
+            background-color: var(--marron);
+
+            color: white;
+
+            text-align: center;
+
+            padding: 20px;
+        }
+
+        @media (max-width: 800px) {
+
+            h1 {
+                font-size: 32px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            p,
+            li {
+                font-size: 16px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <div class="logo">
+        🎲 Règles de jeux
+    </div>
+
+
+    <button
+        class="menu-bouton"
+        onclick="ouvrirMenu()">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </button>
+
+</header>
+
+
+
+<div class="menu" id="menu">
+
+    <a href="index.html">
+        Accueil
+    </a>
+
+    <a href="index.html#jeux">
+        Tous les jeux
+    </a>
+
+    <a href="a-propos.html">
+        À propos
+    </a>
+
+</div>
+
+
+
+<main class="contenu">
+
+
+<h1>🎨 Dixit</h1>
+
+
+
+<!-- =========================
+     BUT
+========================= -->
+
+<div class="bloc">
+
+    <h2>🎯 1. But du jeu</h2>
+
+    <p>
+
+        Dixit est un jeu d'association d'idées
+        basé sur des cartes illustrées.
+
+    </p>
+
+    <p>
+
+        À chaque tour, un joueur devient
+        le <strong>conteur</strong>.
+
+    </p>
+
+    <p>
+
+        Le conteur choisit une carte de sa main
+        et donne un indice permettant de la décrire
+        sans être trop évident.
+
+    </p>
+
+    <p>
+
+        Les autres joueurs doivent alors choisir
+        dans leur propre main une carte qui pourrait
+        également correspondre à l'indice.
+
+    </p>
+
+    <p>
+
+        Le but est de donner un indice suffisamment
+        précis pour qu'au moins certains joueurs
+        trouvent la bonne carte, mais pas forcément
+        tout le monde.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     JOUEURS
+========================= -->
+
+<div class="bloc">
+
+    <h2>👥 2. Nombre de joueurs</h2>
+
+    <p>
+
+        Dixit se joue avec plusieurs joueurs.
+        Selon l'édition, le nombre exact peut varier.
+
+    </p>
+
+    <p>
+
+        Chaque joueur possède une main
+        de cartes illustrées.
+
+    </p>
+
+    <p>
+
+        Un joueur différent devient conteur
+        à chaque tour.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     CARTES
+========================= -->
+
+<div class="bloc">
+
+    <h2>🃏 3. Les cartes</h2>
+
+    <p>
+
+        Les cartes de Dixit représentent
+        des illustrations imaginaires,
+        mystérieuses ou symboliques.
+
+    </p>
+
+    <p>
+
+        Elles ne possèdent généralement
+        pas de valeur numérique.
+
+    </p>
+
+    <p>
+
+        Leur importance vient de la manière
+        dont les joueurs les interprètent.
+
+    </p>
+
+    <div class="carte">
+        🖼️ Illustration
+    </div>
+
+    <div class="carte">
+        🌙 Image mystérieuse
+    </div>
+
+    <div class="carte">
+        🏰 Image fantastique
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     MISE EN PLACE
+========================= -->
+
+<div class="bloc">
+
+    <h2>🏁 4. Mise en place</h2>
+
+    <p>
+
+        Chaque joueur reçoit une main
+        de cartes.
+
+    </p>
+
+    <p>
+
+        Les cartes restantes forment
+        une pioche.
+
+    </p>
+
+    <p>
+
+        Les joueurs disposent également
+        de moyens permettant de voter
+        pour les cartes proposées.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            Le premier conteur est déterminé
+            selon les règles de l'édition utilisée.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     LE CONTEUR
+========================= -->
+
+<div class="bloc important">
+
+    <h2>🗣️ 5. Le rôle du conteur</h2>
+
+    <p>
+
+        Le conteur regarde les cartes
+        qu'il possède dans sa main.
+
+    </p>
+
+    <p>
+
+        Il choisit secrètement une carte.
+
+    </p>
+
+    <p>
+
+        Il donne ensuite un indice lié
+        à cette carte.
+
+    </p>
+
+    <h3>Exemples d'indices</h3>
+
+    <ul>
+
+        <li>
+            un mot ;
+        </li>
+
+        <li>
+            une phrase ;
+        </li>
+
+        <li>
+            une expression ;
+        </li>
+
+        <li>
+            une référence ;
+        </li>
+
+        <li>
+            une idée.
+        </li>
+
+    </ul>
+
+    <div class="etape">
+
+        <p>
+
+            Exemple :
+
+            le conteur pose une carte
+            représentant une scène étrange.
+
+        </p>
+
+        <p>
+
+            Il annonce :
+
+            <strong>« Le rêve »</strong>.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     CHOIX DES AUTRES
+========================= -->
+
+<div class="bloc important">
+
+    <h2>🃏 6. Le choix des autres joueurs</h2>
+
+    <p>
+
+        Chaque autre joueur regarde
+        les cartes de sa main.
+
+    </p>
+
+    <p>
+
+        Il choisit une carte qui correspond,
+        selon lui, à l'indice donné.
+
+    </p>
+
+    <p>
+
+        Il donne cette carte au conteur
+        sans montrer aux autres joueurs
+        quelle carte il a choisie.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     MELANGE
+========================= -->
+
+<div class="bloc">
+
+    <h2>🔀 7. Mélanger les cartes</h2>
+
+    <p>
+
+        Le conteur récupère sa carte
+        et toutes les cartes proposées
+        par les autres joueurs.
+
+    </p>
+
+    <p>
+
+        Il les mélange afin que les joueurs
+        ne sachent pas quelle carte appartient
+        à quel joueur.
+
+    </p>
+
+    <p>
+
+        Les cartes sont ensuite placées
+        face visible.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     VOTE
+========================= -->
+
+<div class="bloc important">
+
+    <h2>🗳️ 8. Le vote</h2>
+
+    <p>
+
+        Les joueurs observent toutes
+        les cartes révélées.
+
+    </p>
+
+    <p>
+
+        Chacun doit essayer de déterminer
+        quelle carte appartient au conteur.
+
+    </p>
+
+    <p>
+
+        Chaque joueur vote secrètement
+        pour la carte qu'il pense être
+        celle du conteur.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            ⚠️ Le conteur ne vote pas
+            pour sa propre carte.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     REVELATION
+========================= -->
+
+<div class="bloc">
+
+    <h2>🔎 9. Révélation des votes</h2>
+
+    <p>
+
+        Une fois que tout le monde a voté,
+        les votes sont révélés.
+
+    </p>
+
+    <p>
+
+        On identifie alors la carte
+        qui appartenait au conteur.
+
+    </p>
+
+    <p>
+
+        Les joueurs peuvent ensuite
+        compter les points obtenus
+        pendant le tour.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     POINTS
+========================= -->
+
+<div class="bloc important">
+
+    <h2>⭐ 10. Comment gagner des points ?</h2>
+
+    <p>
+
+        Le système de points dépend
+        du résultat des votes.
+
+    </p>
+
+    <h3>Tout le monde trouve la carte du conteur</h3>
+
+    <p>
+
+        Si tous les joueurs trouvent
+        la carte du conteur, ou si personne
+        ne la trouve, le conteur ne marque
+        pas les points normalement attribués
+        lorsqu'une partie des joueurs seulement
+        trouve sa carte.
+
+    </p>
+
+    <p>
+
+        Dans ce cas, les autres joueurs
+        marquent des points selon les règles
+        de la partie.
+
+    </p>
+
+
+    <h3>Certains joueurs trouvent la bonne carte</h3>
+
+    <p>
+
+        Lorsque certains joueurs seulement
+        trouvent la carte du conteur,
+        le conteur et les joueurs ayant trouvé
+        la bonne carte gagnent des points.
+
+    </p>
+
+
+    <h3>Des joueurs votent pour ta carte</h3>
+
+    <p>
+
+        Si la carte proposée par un joueur
+        reçoit des votes, ce joueur peut
+        également obtenir des points.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     POURQUOI LES AUTRES CARTES
+========================= -->
+
+<div class="bloc">
+
+    <h2>🧠 11. Pourquoi proposer une autre carte ?</h2>
+
+    <p>
+
+        Les joueurs ne doivent pas simplement
+        chercher une carte qui correspond
+        exactement à l'indice.
+
+    </p>
+
+    <p>
+
+        Ils essaient également de choisir
+        une carte qui pourrait tromper
+        les autres joueurs.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            Exemple :
+
+        </p>
+
+        <p>
+
+            Indice du conteur :
+            <strong>« La liberté »</strong>
+
+        </p>
+
+        <p>
+
+            Un joueur possède une carte
+            représentant un oiseau.
+
+        </p>
+
+        <p>
+
+            Il peut décider de jouer cette carte
+            car les autres joueurs pourraient
+            penser qu'elle appartient au conteur.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     FIN DU TOUR
+========================= -->
+
+<div class="bloc">
+
+    <h2>🔄 12. Fin d'un tour</h2>
+
+    <p>
+
+        Une fois les votes terminés
+        et les points comptés,
+        le tour est terminé.
+
+    </p>
+
+    <p>
+
+        Les cartes utilisées sont remplacées
+        afin que les joueurs puissent
+        reconstituer leur main.
+
+    </p>
+
+    <p>
+
+        Le rôle de conteur passe ensuite
+        au joueur suivant.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     TOUR SUIVANT
+========================= -->
+
+<div class="bloc important">
+
+    <h2>🔄 13. Que change à chaque tour ?</h2>
+
+    <p>
+
+        Le conteur change.
+
+    </p>
+
+    <p>
+
+        Les cartes présentes dans les mains
+        des joueurs changent également.
+
+    </p>
+
+    <p>
+
+        Les indices changent à chaque tour
+        puisque chaque conteur choisit
+        une nouvelle carte.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">Tour 1 :</span>
+            Joueur A est conteur.
+
+        </p>
+
+        <p>
+
+            <span class="numero">Tour 2 :</span>
+            Joueur B devient conteur.
+
+        </p>
+
+        <p>
+
+            <span class="numero">Tour 3 :</span>
+            Joueur C devient conteur.
+
+        </p>
+
+        <p>
+
+            Et ainsi de suite.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     STRATEGIE DE L'INDICE
+========================= -->
+
+<div class="bloc">
+
+    <h2>💡 14. Un indice ni trop facile ni trop difficile</h2>
+
+    <p>
+
+        Le conteur doit essayer de trouver
+        un équilibre.
+
+    </p>
+
+    <p>
+
+        Si son indice est trop évident,
+        presque tout le monde peut trouver
+        sa carte.
+
+    </p>
+
+    <p>
+
+        Si son indice est trop compliqué,
+        personne ne risque de la reconnaître.
+
+    </p>
+
+    <p>
+
+        Le principe du jeu repose donc
+        beaucoup sur l'interprétation
+        des joueurs.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     EXEMPLE COMPLET
+========================= -->
+
+<div class="bloc important">
+
+    <h2>🎮 15. Exemple d'un tour complet</h2>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">1️⃣</span>
+
+            Léa devient conteuse.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">2️⃣</span>
+
+            Elle choisit secrètement
+            une carte dans sa main.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">3️⃣</span>
+
+            Elle donne l'indice :
+
+            <strong>« Voyage »</strong>.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">4️⃣</span>
+
+            Les autres joueurs choisissent
+            chacun une carte correspondant
+            à l'indice.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">5️⃣</span>
+
+            Toutes les cartes sont mélangées
+            et révélées.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">6️⃣</span>
+
+            Les joueurs votent pour la carte
+            qu'ils pensent être celle de Léa.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">7️⃣</span>
+
+            Les votes sont révélés.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">8️⃣</span>
+
+            Les points sont attribués.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">9️⃣</span>
+
+            Le joueur suivant devient conteur.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     FIN
+========================= -->
+
+<div class="bloc important">
+
+    <h2>🏁 16. Fin de la partie</h2>
+
+    <p>
+
+        Les joueurs continuent à jouer
+        plusieurs tours.
+
+    </p>
+
+    <p>
+
+        Les scores sont mis à jour
+        après chaque tour.
+
+    </p>
+
+    <p>
+
+        La partie se termine lorsque
+        les conditions prévues par
+        l'édition jouée sont atteintes,
+        notamment lorsque la piste de score
+        ou le nombre de tours prévu arrive
+        à son terme.
+
+    </p>
+
+    <p>
+
+        Le joueur qui possède le plus
+        de points à la fin de la partie
+        remporte la partie.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     RESUME
+========================= -->
+
+<div class="bloc">
+
+    <h2>📌 17. Résumé rapide</h2>
+
+    <ol>
+
+        <li>
+            Un joueur devient conteur.
+        </li>
+
+        <li>
+            Il choisit une carte.
+        </li>
+
+        <li>
+            Il donne un indice.
+        </li>
+
+        <li>
+            Les autres joueurs choisissent
+            une carte de leur main.
+        </li>
+
+        <li>
+            Toutes les cartes sont mélangées.
+        </li>
+
+        <li>
+            Les cartes sont révélées.
+        </li>
+
+        <li>
+            Les joueurs votent.
+        </li>
+
+        <li>
+            Les votes sont révélés.
+        </li>
+
+        <li>
+            Les points sont comptés.
+        </li>
+
+        <li>
+            Le joueur suivant devient conteur.
+        </li>
+
+    </ol>
+
+</div>
+
+
+
+<a
+    class="retour"
+    href="index.html">
+
+    ← Retour à tous les jeux
+
+</a>
+
+
+</main>
+
+
+
+<footer>
+
+    © 2026 - Règles de jeux
+
+</footer>
+
+
+
+<script>
+
+function ouvrirMenu() {
+
+    let menu = document.getElementById("menu");
+
+    if (menu.style.display === "block") {
+
+        menu.style.display = "none";
+
+    }
+
+    else {
+
+        menu.style.display = "block";
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Othello - Règles de jeux</title>
+
+    <style>
+
+        :root {
+            --fond: #f3ead8;
+            --marron: #3b271c;
+            --marron-clair: #654936;
+            --creme: #fffaf0;
+            --dore: #c89b3c;
+            --dore-clair: #e4c77d;
+            --texte: #2b211b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--fond);
+            color: var(--texte);
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background-color: var(--marron);
+            color: white;
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .menu-bouton {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .menu-bouton span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background-color: white;
+            margin: 5px 0;
+            border-radius: 5px;
+        }
+
+        .menu {
+            display: none;
+            position: absolute;
+            right: 25px;
+            top: 70px;
+            background-color: var(--creme);
+            width: 190px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .menu a {
+            display: block;
+            padding: 14px 18px;
+            color: var(--texte);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .menu a:hover {
+            background-color: var(--dore-clair);
+        }
+
+        .contenu {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--marron);
+            font-size: 40px;
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            color: var(--marron);
+            font-size: 27px;
+            margin-top: 0;
+        }
+
+        h3 {
+            color: var(--marron-clair);
+            font-size: 21px;
+        }
+
+        p,
+        li {
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .bloc {
+            background-color: var(--creme);
+            padding: 28px;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .important {
+            border-left: 6px solid var(--dore);
+        }
+
+        .etape {
+            background-color: #f8efdf;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+
+        .numero {
+            color: var(--dore);
+            font-weight: bold;
+        }
+
+        .plateau {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            max-width: 430px;
+            margin: 25px auto;
+            border: 5px solid var(--marron);
+            background-color: #315b3a;
+        }
+
+        .case {
+            aspect-ratio: 1;
+            border: 1px solid #f0dfb8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 25px;
+        }
+
+        .pion-noir {
+            width: 30px;
+            height: 30px;
+            background-color: #171717;
+            border-radius: 50%;
+        }
+
+        .pion-blanc {
+            width: 30px;
+            height: 30px;
+            background-color: white;
+            border-radius: 50%;
+            border: 2px solid #555;
+        }
+
+        .exemple {
+            background-color: white;
+            border: 2px solid var(--dore-clair);
+            padding: 18px;
+            margin-top: 15px;
+            border-radius: 10px;
+        }
+
+        .retour {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 13px 22px;
+            background-color: var(--marron);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .retour:hover {
+            background-color: var(--marron-clair);
+        }
+
+        footer {
+            margin-top: 50px;
+            background-color: var(--marron);
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media (max-width: 800px) {
+
+            h1 {
+                font-size: 32px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            p,
+            li {
+                font-size: 16px;
+            }
+
+            .contenu {
+                margin-top: 25px;
+            }
+
+            .plateau {
+                max-width: 330px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <div class="logo">
+        🎲 Règles de jeux
+    </div>
+
+    <button
+        class="menu-bouton"
+        onclick="ouvrirMenu()">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </button>
+
+</header>
+
+
+
+<div class="menu" id="menu">
+
+    <a href="index.html">
+        Accueil
+    </a>
+
+    <a href="index.html#jeux">
+        Tous les jeux
+    </a>
+
+    <a href="a-propos.html">
+        À propos
+    </a>
+
+</div>
+
+
+
+<main class="contenu">
+
+
+<h1>⚫⚪ Othello</h1>
+
+
+
+<!-- BUT DU JEU -->
+
+<div class="bloc">
+
+    <h2>🎯 1. But du jeu</h2>
+
+    <p>
+
+        Othello est un jeu de stratégie
+        qui se joue à deux joueurs.
+
+    </p>
+
+    <p>
+
+        Chaque joueur possède des pions
+        d'une couleur différente.
+
+    </p>
+
+    <p>
+
+        Le but est de terminer la partie
+        avec <strong>plus de pions de sa couleur
+        que son adversaire</strong>.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            ⚫ Le joueur noir possède les pions noirs.
+
+        </p>
+
+        <p>
+
+            ⚪ Le joueur blanc possède les pions blancs.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- JOUEURS -->
+
+<div class="bloc">
+
+    <h2>👥 2. Nombre de joueurs</h2>
+
+    <p>
+
+        Othello se joue exclusivement
+        à <strong>2 joueurs</strong>.
+
+    </p>
+
+    <p>
+
+        Un joueur joue avec les pions noirs
+        et l'autre avec les pions blancs.
+
+    </p>
+
+    <p>
+
+        Les joueurs utilisent toujours
+        la même couleur pendant la partie.
+
+    </p>
+
+</div>
+
+
+
+<!-- MATERIEL -->
+
+<div class="bloc">
+
+    <h2>🧩 3. Matériel</h2>
+
+    <p>
+
+        Pour jouer à Othello, il faut :
+
+    </p>
+
+    <ul>
+
+        <li>
+            un plateau de <strong>8 × 8 cases</strong> ;
+        </li>
+
+        <li>
+            64 cases au total ;
+        </li>
+
+        <li>
+            des pions réversibles noirs et blancs.
+        </li>
+
+    </ul>
+
+    <p>
+
+        Chaque pion possède donc une face noire
+        et une face blanche.
+
+    </p>
+
+</div>
+
+
+
+<!-- PLATEAU -->
+
+<div class="bloc">
+
+    <h2>⬛ 4. Le plateau</h2>
+
+    <p>
+
+        Le plateau comporte
+        <strong>64 cases</strong> réparties
+        en 8 lignes et 8 colonnes.
+
+    </p>
+
+    <p>
+
+        Au début de la partie,
+        seules quatre cases centrales
+        sont occupées.
+
+    </p>
+
+    <div class="plateau">
+
+        <div class="case"></div>
+        <div class="case"></div>
+        <div class="case"></div>
+        <div class="case"></div>
+        <div class="case"></div>
+        <div class="case"></div>
+        <div class="case"></div>
+        <div class="case"></div>
+
+        <div class="case"></div>
+        <div class="case"></div>
+        <div class="case"></div>
+        <div class="case"></div>
+        <div class="case"></div>
+        <div class="case"></div>
+        <div class="case"></div>
+        <div class="case"></div>
+
+        <div class="case"></div>
+        <div class="case"></div>
+        <div class="case"></div>
+        <div class="case"></div>
+        <div class="case"></div>
+        <div class="case"></div>
+        <div class="case"></div>
+        <div class="case"></div>
+
+        <div class="case"></div>
+        <div class="case"></div>
+        <div class="case"></div>
+
+        <div class="case">
+            <div class="pion-blanc"></div>
+        </div>
+
+        <div class="case">
+            <div class="pion-noir"></div>
+        </div>
+
+        <div class="case"></div>
+        <div class="case"></div>
+        <div class="case"></div>
+
+        <div class="case"></div>
+        <div class="case"></div>
+
+        <div class="case"></div>
+
+        <div class="case">
+            <div class="pion-noir"></div>
+        </div>
+
+        <div class="case">
+            <div class="pion-blanc"></div>
+        </div>
+
+        <div class="case"></div>
+
+        <div class="case"></div>
+        <div class="case"></div>
+
+        <div class="case"></div>
+        <div class="case"></div>
+        <div class="case"></div>
+        <div class="case"></div>
+        <div class="case"></div>
+        <div class="case"></div>
+
+        <div class="case"></div>
+        <div class="case"></div>
+        <div class="case"></div>
+        <div class="case"></div>
+        <div class="case"></div>
+        <div class="case"></div>
+        <div class="case"></div>
+        <div class="case"></div>
+
+        <div class="case"></div>
+        <div class="case"></div>
+        <div class="case"></div>
+        <div class="case"></div>
+        <div class="case"></div>
+        <div class="case"></div>
+        <div class="case"></div>
+        <div class="case"></div>
+
+        <div class="case"></div>
+        <div class="case"></div>
+        <div class="case"></div>
+        <div class="case"></div>
+        <div class="case"></div>
+        <div class="case"></div>
+        <div class="case"></div>
+        <div class="case"></div>
+
+    </div>
+
+</div>
+
+
+
+<!-- MISE EN PLACE -->
+
+<div class="bloc">
+
+    <h2>🏁 5. Mise en place</h2>
+
+    <p>
+
+        Avant de commencer, quatre pions
+        sont placés au centre du plateau.
+
+    </p>
+
+    <p>
+
+        Ils sont disposés en carré,
+        avec deux pions noirs et deux pions blancs.
+
+    </p>
+
+    <div class="exemple">
+
+        <p>
+
+            La disposition de départ est :
+
+        </p>
+
+        <p>
+
+            ⚪ ⚫
+
+        </p>
+
+        <p>
+
+            ⚫ ⚪
+
+        </p>
+
+    </div>
+
+    <p>
+
+        Le joueur noir commence la partie.
+
+    </p>
+
+</div>
+
+
+
+<!-- DEROULEMENT -->
+
+<div class="bloc important">
+
+    <h2>🔄 6. Déroulement d'un tour</h2>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">1️⃣</span>
+
+            Le joueur cherche une case vide
+            sur laquelle il peut légalement poser
+            un pion de sa couleur.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">2️⃣</span>
+
+            Il pose son pion sur cette case.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">3️⃣</span>
+
+            Il regarde les lignes de pions
+            adverses qu'il vient d'entourer.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">4️⃣</span>
+
+            Tous les pions adverses
+            correctement encadrés sont retournés.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">5️⃣</span>
+
+            Le tour passe à l'autre joueur.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- PRISE -->
+
+<div class="bloc important">
+
+    <h2>🔄 7. Comment retourner les pions ?</h2>
+
+    <p>
+
+        C'est la règle principale d'Othello.
+
+    </p>
+
+    <p>
+
+        Pour pouvoir poser un pion,
+        il faut qu'il permette d'<strong>encadrer
+        au moins un pion adverse</strong> entre
+        le nouveau pion et un pion déjà présent
+        de sa propre couleur.
+
+    </p>
+
+    <p>
+
+        Les pions adverses doivent former
+        une ligne continue.
+
+    </p>
+
+    <p>
+
+        Cette ligne peut être :
+
+    </p>
+
+    <ul>
+
+        <li>horizontale ;</li>
+
+        <li>verticale ;</li>
+
+        <li>diagonale.</li>
+
+    </ul>
+
+</div>
+
+
+
+<!-- EXEMPLE -->
+
+<div class="bloc">
+
+    <h2>📖 8. Exemple simple</h2>
+
+    <div class="exemple">
+
+        <p>
+
+            ⚫ ⚪ ⚪ ⬜
+
+        </p>
+
+        <p>
+
+            Si le joueur noir place
+            un pion sur la case vide :
+
+        </p>
+
+        <p>
+
+            ⚫ ⚪ ⚪ ⚫
+
+        </p>
+
+        <p>
+
+            Les deux pions blancs sont
+            encadrés par des pions noirs.
+
+        </p>
+
+        <p>
+
+            Ils sont donc retournés :
+
+        </p>
+
+        <p>
+
+            ⚫ ⚫ ⚫ ⚫
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- PLUSIEURS DIRECTIONS -->
+
+<div class="bloc important">
+
+    <h2>↔️ 9. Plusieurs directions en même temps</h2>
+
+    <p>
+
+        Un seul pion posé peut retourner
+        des pions dans plusieurs directions
+        en même temps.
+
+    </p>
+
+    <p>
+
+        Par exemple, un placement peut
+        retourner des pions horizontalement
+        et diagonalement.
+
+    </p>
+
+    <p>
+
+        Toutes les lignes correctement
+        encadrées doivent être retournées.
+
+    </p>
+
+</div>
+
+
+
+<!-- COUP LEGAL -->
+
+<div class="bloc important">
+
+    <h2>✅ 10. Qu'est-ce qu'un coup légal ?</h2>
+
+    <p>
+
+        Un coup est légal uniquement si
+        le nouveau pion retourne au moins
+        un pion adverse.
+
+    </p>
+
+    <p>
+
+        Il est donc interdit de poser
+        simplement un pion sur une case vide
+        sans retourner de pion.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            ❌ Case vide mais aucun pion adverse
+            encadré → coup interdit.
+
+        </p>
+
+        <p>
+
+            ✅ Au moins un pion adverse encadré
+            → coup autorisé.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- PAS DE COUP -->
+
+<div class="bloc important">
+
+    <h2>⏭️ 11. Si un joueur ne peut pas jouer</h2>
+
+    <p>
+
+        Il peut arriver qu'un joueur
+        n'ait aucun coup légal.
+
+    </p>
+
+    <p>
+
+        Dans ce cas, il passe son tour.
+
+    </p>
+
+    <p>
+
+        L'adversaire joue alors normalement.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            ⚠️ Si aucun des deux joueurs
+            ne peut jouer, la partie se termine.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- POSITION -->
+
+<div class="bloc">
+
+    <h2>📍 12. Les cases occupées</h2>
+
+    <p>
+
+        Une case qui contient déjà un pion
+        ne peut jamais recevoir un nouveau pion.
+
+    </p>
+
+    <p>
+
+        Les joueurs jouent uniquement
+        sur les cases encore vides.
+
+    </p>
+
+</div>
+
+
+
+<!-- PIONS -->
+
+<div class="bloc">
+
+    <h2>⚫⚪ 13. Les pions réversibles</h2>
+
+    <p>
+
+        Les pions d'Othello possèdent
+        une face noire et une face blanche.
+
+    </p>
+
+    <p>
+
+        Lorsqu'un pion est capturé,
+        il n'est pas retiré du plateau.
+
+    </p>
+
+    <p>
+
+        Il est simplement retourné
+        pour afficher la couleur du joueur
+        qui vient de le capturer.
+
+    </p>
+
+</div>
+
+
+
+<!-- OCCUPATION -->
+
+<div class="bloc">
+
+    <h2>📊 14. Le nombre de pions change</h2>
+
+    <p>
+
+        Après chaque coup, le nombre de pions
+        de chaque couleur peut changer.
+
+    </p>
+
+    <p>
+
+        Un joueur peut donc avoir beaucoup
+        de pions à un moment de la partie,
+        puis en perdre plusieurs coups plus tard.
+
+    </p>
+
+    <p>
+
+        Avoir le plus de pions au milieu
+        de la partie ne garantit donc pas
+        la victoire.
+
+    </p>
+
+</div>
+
+
+
+<!-- BORDS -->
+
+<div class="bloc important">
+
+    <h2>🧱 15. Les bords et les coins</h2>
+
+    <p>
+
+        Les cases situées sur les bords
+        du plateau ont moins de directions
+        possibles autour d'elles.
+
+    </p>
+
+    <p>
+
+        Les coins sont également des cases
+        particulières car un pion placé dans
+        un coin ne peut plus être retourné
+        puisqu'il n'existe aucune case
+        extérieure au plateau.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            Les coins sont donc des positions
+            importantes pendant une partie.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- FIN -->
+
+<div class="bloc important">
+
+    <h2>🏁 16. Quand la partie se termine-t-elle ?</h2>
+
+    <p>
+
+        La partie se termine lorsqu'il n'est
+        plus possible de jouer.
+
+    </p>
+
+    <p>
+
+        Cela peut arriver lorsque le plateau
+        est entièrement rempli.
+
+    </p>
+
+    <p>
+
+        La partie peut également se terminer
+        lorsque les deux joueurs ne disposent
+        plus d'aucun coup légal.
+
+    </p>
+
+</div>
+
+
+
+<!-- COMPTAGE -->
+
+<div class="bloc important">
+
+    <h2>🔢 17. Comment déterminer le gagnant ?</h2>
+
+    <p>
+
+        À la fin de la partie,
+        on compte les pions de chaque couleur.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            Exemple :
+
+        </p>
+
+        <p>
+
+            ⚫ 38 pions
+
+        </p>
+
+        <p>
+
+            ⚪ 26 pions
+
+        </p>
+
+        <p>
+
+            Le joueur noir possède
+            le plus de pions et remporte
+            cette partie.
+
+        </p>
+
+    </div>
+
+    <p>
+
+        Si les deux joueurs possèdent
+        exactement le même nombre de pions,
+        la partie est égalitaire.
+
+    </p>
+
+</div>
+
+
+
+<!-- EXEMPLE COMPLET -->
+
+<div class="bloc important">
+
+    <h2>🎮 18. Exemple d'un tour complet</h2>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">1️⃣</span>
+
+            Le joueur noir cherche une case vide.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">2️⃣</span>
+
+            Il trouve une case qui encadre
+            une ligne de pions blancs.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">3️⃣</span>
+
+            Il pose son pion noir.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">4️⃣</span>
+
+            Les pions blancs situés entre
+            les deux pions noirs sont retournés.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">5️⃣</span>
+
+            Le joueur blanc joue à son tour.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- CAS PARTICULIERS -->
+
+<div class="bloc">
+
+    <h2>⚠️ 19. Cas particuliers à connaître</h2>
+
+    <ul>
+
+        <li>
+            Un joueur doit toujours retourner
+            au moins un pion avec son coup.
+        </li>
+
+        <li>
+            Les pions adverses doivent être
+            encadrés par deux pions de la même
+            couleur.
+        </li>
+
+        <li>
+            Une ligne peut être horizontale,
+            verticale ou diagonale.
+        </li>
+
+        <li>
+            Plusieurs lignes peuvent être
+            retournées avec un seul placement.
+        </li>
+
+        <li>
+            Une case déjà occupée ne peut pas
+            recevoir un nouveau pion.
+        </li>
+
+        <li>
+            Un joueur sans coup légal
+            doit passer son tour.
+        </li>
+
+        <li>
+            Si aucun joueur ne peut jouer,
+            la partie se termine.
+        </li>
+
+    </ul>
+
+</div>
+
+
+
+<!-- RESUME -->
+
+<div class="bloc important">
+
+    <h2>📌 20. Résumé des règles</h2>
+
+    <ol>
+
+        <li>
+            Othello se joue à deux joueurs.
+        </li>
+
+        <li>
+            Le plateau possède 64 cases.
+        </li>
+
+        <li>
+            Quatre pions sont placés au centre
+            au début de la partie.
+        </li>
+
+        <li>
+            Le joueur noir commence.
+        </li>
+
+        <li>
+            Un joueur pose un pion sur une case vide.
+        </li>
+
+        <li>
+            Le placement doit encadrer au moins
+            un pion adverse.
+        </li>
+
+        <li>
+            Les pions adverses encadrés
+            sont retournés.
+        </li>
+
+        <li>
+            Les retournements peuvent se faire
+            horizontalement, verticalement
+            ou diagonalement.
+        </li>
+
+        <li>
+            Si un joueur ne peut pas jouer,
+            il passe son tour.
+        </li>
+
+        <li>
+            La partie se termine lorsqu'il
+            n'est plus possible de jouer.
+        </li>
+
+        <li>
+            On compte les pions à la fin.
+        </li>
+
+        <li>
+            Le joueur ayant le plus de pions
+            remporte la partie.
+        </li>
+
+    </ol>
+
+</div>
+
+
+
+<a
+    class="retour"
+    href="index.html">
+
+    ← Retour à tous les jeux
+
+</a>
+
+
+</main>
+
+
+
+<footer>
+
+    © 2026 - Règles de jeux
+
+</footer>
+
+
+
+<script>
+
+function ouvrirMenu() {
+
+    let menu = document.getElementById("menu");
+
+    if (menu.style.display === "block") {
+
+        menu.style.display = "none";
+
+    }
+
+    else {
+
+        menu.style.display = "block";
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>

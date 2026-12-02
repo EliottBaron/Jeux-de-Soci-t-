@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bataille navale - Règles de jeux</title>
+
+
+    <style>
+
+        :root {
+            --fond: #f3ead8;
+            --marron: #3b271c;
+            --marron-clair: #654936;
+            --creme: #fffaf0;
+            --dore: #c89b3c;
+            --dore-clair: #e4c77d;
+            --texte: #2b211b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--fond);
+            color: var(--texte);
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background-color: var(--marron);
+            color: white;
+            padding: 18px 30px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .menu-bouton {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .menu-bouton span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background-color: white;
+            margin: 5px 0;
+            border-radius: 5px;
+        }
+
+        .menu {
+            display: none;
+            position: absolute;
+            right: 25px;
+            top: 70px;
+            background-color: var(--creme);
+            width: 190px;
+
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+
+            border-radius: 10px;
+            overflow: hidden;
+
+            z-index: 10;
+        }
+
+        .menu a {
+            display: block;
+            padding: 14px 18px;
+
+            color: var(--texte);
+            text-decoration: none;
+
+            font-weight: bold;
+        }
+
+        .menu a:hover {
+            background-color: var(--dore-clair);
+        }
+
+        .contenu {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--marron);
+            font-size: 40px;
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            color: var(--marron);
+            font-size: 27px;
+            margin-top: 0;
+        }
+
+        h3 {
+            color: var(--marron-clair);
+            font-size: 21px;
+        }
+
+        p,
+        li {
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .bloc {
+            background-color: var(--creme);
+            padding: 28px;
+            margin-bottom: 25px;
+
+            border-radius: 15px;
+
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .important {
+            border-left: 6px solid var(--dore);
+        }
+
+        .etape {
+            background-color: #f8efdf;
+
+            padding: 18px;
+            margin: 15px 0;
+
+            border-radius: 10px;
+        }
+
+        .numero {
+            color: var(--dore);
+            font-weight: bold;
+        }
+
+        .navire {
+            background-color: white;
+
+            border: 2px solid var(--marron);
+
+            border-radius: 10px;
+
+            padding: 15px 20px;
+
+            margin: 10px 0;
+
+            font-size: 18px;
+        }
+
+        .coord {
+            display: inline-block;
+
+            background-color: white;
+
+            border: 2px solid var(--marron);
+
+            border-radius: 8px;
+
+            padding: 10px 15px;
+
+            margin: 4px;
+
+            font-weight: bold;
+        }
+
+        .retour {
+            display: inline-block;
+
+            margin-top: 10px;
+
+            padding: 13px 22px;
+
+            background-color: var(--marron);
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 8px;
+
+            font-weight: bold;
+        }
+
+        .retour:hover {
+            background-color: var(--marron-clair);
+        }
+
+        footer {
+            margin-top: 50px;
+
+            background-color: var(--marron);
+
+            color: white;
+
+            text-align: center;
+
+            padding: 20px;
+        }
+
+        @media (max-width: 800px) {
+
+            h1 {
+                font-size: 32px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            p,
+            li {
+                font-size: 16px;
+            }
+
+            .contenu {
+                margin-top: 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <div class="logo">
+        🎲 Règles de jeux
+    </div>
+
+
+    <button
+        class="menu-bouton"
+        onclick="ouvrirMenu()">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </button>
+
+</header>
+
+
+
+<div class="menu" id="menu">
+
+    <a href="index.html">
+        Accueil
+    </a>
+
+    <a href="index.html#jeux">
+        Tous les jeux
+    </a>
+
+    <a href="a-propos.html">
+        À propos
+    </a>
+
+</div>
+
+
+
+<main class="contenu">
+
+
+<h1>🚢 Bataille navale</h1>
+
+
+
+<!-- =========================
+     BUT DU JEU
+========================= -->
+
+<div class="bloc">
+
+    <h2>🎯 1. But du jeu</h2>
+
+    <p>
+
+        Le but de la Bataille navale est de
+        <strong>couler tous les navires de son adversaire</strong>
+        avant que celui-ci ne coule les siens.
+
+    </p>
+
+    <p>
+
+        Chaque joueur possède une flotte cachée
+        sur sa propre grille.
+
+    </p>
+
+    <p>
+
+        Pendant la partie, les joueurs essaient
+        de découvrir les positions des navires
+        adverses en annonçant des coordonnées.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     JOUEURS
+========================= -->
+
+<div class="bloc">
+
+    <h2>👥 2. Nombre de joueurs</h2>
+
+    <p>
+
+        La Bataille navale classique se joue
+        à <strong>2 joueurs</strong>.
+
+    </p>
+
+    <p>
+
+        Chaque joueur possède sa propre flotte
+        et une grille pour essayer de trouver
+        la flotte adverse.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     MATÉRIEL
+========================= -->
+
+<div class="bloc">
+
+    <h2>🧰 3. Matériel</h2>
+
+    <p>
+
+        Chaque joueur dispose généralement
+        de deux grilles de jeu.
+
+    </p>
+
+    <ul>
+
+        <li>
+            Une grille pour placer ses propres navires.
+        </li>
+
+        <li>
+            Une grille pour noter ses tirs
+            contre l'adversaire.
+        </li>
+
+    </ul>
+
+    <p>
+
+        Dans la version classique,
+        chaque grille possède
+        <strong>10 colonnes et 10 lignes</strong>.
+
+    </p>
+
+    <p>
+
+        Les colonnes sont généralement identifiées
+        par des lettres et les lignes par des chiffres.
+
+    </p>
+
+    <div class="coord">
+        A1
+    </div>
+
+    <div class="coord">
+        B4
+    </div>
+
+    <div class="coord">
+        F7
+    </div>
+
+    <div class="coord">
+        J10
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     NAVIRES
+========================= -->
+
+<div class="bloc">
+
+    <h2>🚢 4. Les navires</h2>
+
+    <p>
+
+        Chaque joueur possède une flotte composée
+        de plusieurs navires.
+
+    </p>
+
+
+    <div class="navire">
+
+        <strong>🚢 Porte-avions</strong>
+
+        <br>
+
+        Il occupe généralement
+        <strong>5 cases</strong>.
+
+    </div>
+
+
+    <div class="navire">
+
+        <strong>🚢 Cuirassé</strong>
+
+        <br>
+
+        Il occupe généralement
+        <strong>4 cases</strong>.
+
+    </div>
+
+
+    <div class="navire">
+
+        <strong>🚢 Croiseur</strong>
+
+        <br>
+
+        Il occupe généralement
+        <strong>3 cases</strong>.
+
+    </div>
+
+
+    <div class="navire">
+
+        <strong>🚤 Sous-marin</strong>
+
+        <br>
+
+        Il occupe généralement
+        <strong>3 cases</strong>.
+
+    </div>
+
+
+    <div class="navire">
+
+        <strong>🚤 Destroyer</strong>
+
+        <br>
+
+        Il occupe généralement
+        <strong>2 cases</strong>.
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     PLACEMENT
+========================= -->
+
+<div class="bloc">
+
+    <h2>🏁 5. Mise en place des navires</h2>
+
+    <p>
+
+        Avant de commencer à tirer,
+        chaque joueur place secrètement
+        ses navires sur sa grille.
+
+    </p>
+
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">
+                Étape 1 :
+            </span>
+
+            Chaque joueur prend sa flotte.
+
+        </p>
+
+    </div>
+
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">
+                Étape 2 :
+            </span>
+
+            Les navires sont placés
+            horizontalement ou verticalement.
+
+        </p>
+
+    </div>
+
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">
+                Étape 3 :
+            </span>
+
+            Les navires doivent rester
+            entièrement dans la grille.
+
+        </p>
+
+    </div>
+
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">
+                Étape 4 :
+            </span>
+
+            Les joueurs cachent leur grille
+            à leur adversaire.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     RÈGLES DE PLACEMENT
+========================= -->
+
+<div class="bloc important">
+
+    <h2>📐 6. Règles de placement</h2>
+
+    <p>
+
+        Un navire doit occuper des cases
+        qui se suivent.
+
+    </p>
+
+    <p>
+
+        Il peut être placé :
+
+    </p>
+
+    <ul>
+
+        <li>
+            horizontalement ;
+        </li>
+
+        <li>
+            verticalement.
+        </li>
+
+    </ul>
+
+
+    <p>
+
+        Dans les règles classiques,
+        les navires ne sont pas placés
+        en diagonale.
+
+    </p>
+
+
+    <p>
+
+        Un navire ne doit pas sortir
+        de la grille.
+
+    </p>
+
+
+    <p>
+
+        Les navires ne doivent pas non plus
+        occuper deux fois la même case.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     QUI COMMENCE ?
+========================= -->
+
+<div class="bloc">
+
+    <h2>🎲 7. Déterminer le premier joueur</h2>
+
+    <p>
+
+        Les joueurs peuvent décider
+        au hasard qui commence.
+
+    </p>
+
+    <p>
+
+        Par exemple, ils peuvent lancer
+        une pièce, tirer au sort ou simplement
+        choisir au hasard.
+
+    </p>
+
+    <p>
+
+        Une fois le premier joueur déterminé,
+        les joueurs jouent ensuite
+        chacun leur tour.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     TOUR COMPLET
+========================= -->
+
+<div class="bloc important">
+
+    <h2>🔄 8. Déroulement d'un tour</h2>
+
+    <p>
+
+        Un tour de Bataille navale est
+        relativement simple.
+
+    </p>
+
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">
+                1️⃣ Annoncer une coordonnée
+            </span>
+
+        </p>
+
+        <p>
+
+            Le joueur choisit une case
+            sur la grille adverse.
+
+        </p>
+
+        <p>
+
+            Il annonce par exemple :
+
+            <strong>« F6 ! »</strong>
+
+        </p>
+
+    </div>
+
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">
+                2️⃣ L'adversaire vérifie
+            </span>
+
+        </p>
+
+        <p>
+
+            L'adversaire regarde si un de ses
+            navires occupe la case F6.
+
+        </p>
+
+    </div>
+
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">
+                3️⃣ Répondre
+            </span>
+
+        </p>
+
+        <p>
+
+            Si aucun navire n'est présent,
+            le tir est annoncé comme
+            <strong>« à l'eau »</strong>.
+
+        </p>
+
+        <p>
+
+            Si un navire occupe la case,
+            le tir est annoncé comme
+            <strong>« touché »</strong>.
+
+        </p>
+
+    </div>
+
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">
+                4️⃣ Noter le résultat
+            </span>
+
+        </p>
+
+        <p>
+
+            Le joueur peut noter le résultat
+            sur sa grille de tirs.
+
+        </p>
+
+    </div>
+
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">
+                5️⃣ Changement de joueur
+            </span>
+
+        </p>
+
+        <p>
+
+            Le tour se termine.
+
+            C'est ensuite à l'autre joueur
+            de tirer.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     TIR DANS L'EAU
+========================= -->
+
+<div class="bloc">
+
+    <h2>🌊 9. Quand le tir tombe dans l'eau</h2>
+
+    <p>
+
+        Si la case choisie ne contient
+        aucun navire, l'adversaire annonce
+        que le tir est dans l'eau.
+
+    </p>
+
+    <p>
+
+        Le joueur ne touche donc aucun navire.
+
+    </p>
+
+    <p>
+
+        Son tour se termine normalement
+        et l'adversaire joue ensuite.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     TOUCHÉ
+========================= -->
+
+<div class="bloc">
+
+    <h2>🎯 10. Quand un navire est touché</h2>
+
+    <p>
+
+        Si la case annoncée contient
+        une partie d'un navire,
+        l'adversaire annonce
+        <strong>« touché »</strong>.
+
+    </p>
+
+    <p>
+
+        La case est alors considérée
+        comme touchée.
+
+    </p>
+
+    <p>
+
+        Le joueur peut utiliser cette information
+        pour essayer de découvrir les autres cases
+        du même navire.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     COULÉ
+========================= -->
+
+<div class="bloc important">
+
+    <h2>💥 11. Quand un navire est coulé</h2>
+
+    <p>
+
+        Un navire est coulé lorsque
+        <strong>toutes les cases qu'il occupe
+        ont été touchées</strong>.
+
+    </p>
+
+
+    <h3>
+        Exemple
+    </h3>
+
+
+    <p>
+
+        Imaginons qu'un destroyer occupe
+        deux cases :
+
+    </p>
+
+
+    <div class="coord">
+        C4
+    </div>
+
+    <div class="coord">
+        D4
+    </div>
+
+
+    <p>
+
+        Si C4 est touchée puis D4 est touchée,
+        toutes les cases du destroyer
+        ont été touchées.
+
+    </p>
+
+
+    <p>
+
+        Le destroyer est donc
+        <strong>coulé</strong>.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     AUTRES NAVIRES
+========================= -->
+
+<div class="bloc">
+
+    <h2>🚢 12. Couler les autres navires</h2>
+
+    <p>
+
+        Le même principe fonctionne
+        pour tous les navires.
+
+    </p>
+
+    <p>
+
+        Chaque fois qu'une case contenant
+        un navire est touchée,
+        cette partie du navire est endommagée.
+
+    </p>
+
+    <p>
+
+        Lorsque toutes ses cases ont été touchées,
+        le navire est coulé.
+
+    </p>
+
+
+    <ul>
+
+        <li>
+            Le porte-avions doit avoir toutes
+            ses cases touchées.
+        </li>
+
+        <li>
+            Le cuirassé doit avoir toutes
+            ses cases touchées.
+        </li>
+
+        <li>
+            Le croiseur doit avoir toutes
+            ses cases touchées.
+        </li>
+
+        <li>
+            Le sous-marin doit avoir toutes
+            ses cases touchées.
+        </li>
+
+        <li>
+            Le destroyer doit avoir toutes
+            ses cases touchées.
+        </li>
+
+    </ul>
+
+</div>
+
+
+
+<!-- =========================
+     STRATÉGIE DE RECHERCHE
+========================= -->
+
+<div class="bloc">
+
+    <h2>🔎 13. Rechercher les navires</h2>
+
+    <p>
+
+        Au début de la partie,
+        le joueur ne connaît aucune position
+        des navires adverses.
+
+    </p>
+
+    <p>
+
+        Il doit donc choisir des coordonnées
+        pour essayer de les trouver.
+
+    </p>
+
+    <p>
+
+        Lorsqu'un tir touche un navire,
+        cela donne une information importante :
+        une partie d'un navire se trouve
+        à cet endroit.
+
+    </p>
+
+    <p>
+
+        Le joueur peut alors essayer
+        des cases voisines pour déterminer
+        l'emplacement du reste du navire.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     CHAQUE TOUR
+========================= -->
+
+<div class="bloc">
+
+    <h2>🔢 14. Que se passe-t-il à chaque tour ?</h2>
+
+    <p>
+
+        Contrairement à certains jeux,
+        le fonctionnement d'un tour
+        ne change normalement pas.
+
+    </p>
+
+
+    <div class="etape">
+
+        <p>
+            <strong>Tour 1 :</strong>
+            le joueur annonce une coordonnée.
+        </p>
+
+    </div>
+
+
+    <div class="etape">
+
+        <p>
+            <strong>Tour 2 :</strong>
+            l'autre joueur annonce une coordonnée.
+        </p>
+
+    </div>
+
+
+    <div class="etape">
+
+        <p>
+            <strong>Tour 3 :</strong>
+            le premier joueur tire à nouveau.
+        </p>
+
+    </div>
+
+
+    <p>
+
+        Les tours continuent ainsi
+        jusqu'à ce que tous les navires
+        d'un joueur soient coulés.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     GAGNER
+========================= -->
+
+<div class="bloc important">
+
+    <h2>🏆 15. Condition de victoire</h2>
+
+    <p>
+
+        Pour gagner, il faut réussir à
+        <strong>couler tous les navires
+        de l'adversaire</strong>.
+
+    </p>
+
+    <p>
+
+        Dès que le dernier navire adverse
+        est entièrement touché,
+        la partie est terminée.
+
+    </p>
+
+    <p>
+
+        Le joueur dont la flotte possède
+        encore au moins un navire intact
+        ou partiellement intact remporte
+        la partie si tous les navires adverses
+        ont été coulés.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     EXEMPLE
+========================= -->
+
+<div class="bloc">
+
+    <h2>🎮 16. Exemple d'une partie</h2>
+
+
+    <h3>Tour du joueur 1</h3>
+
+    <p>
+
+        Le joueur 1 annonce :
+
+        <strong>« B5 ! »</strong>
+
+    </p>
+
+    <p>
+
+        Le joueur 2 regarde sa grille.
+
+        Aucun navire n'est présent en B5.
+
+    </p>
+
+    <p>
+
+        Il répond :
+
+        <strong>« À l'eau ! »</strong>
+
+    </p>
+
+
+    <h3>Tour du joueur 2</h3>
+
+    <p>
+
+        Le joueur 2 annonce :
+
+        <strong>« G3 ! »</strong>
+
+    </p>
+
+    <p>
+
+        Le joueur 1 possède une partie
+        de son croiseur en G3.
+
+    </p>
+
+    <p>
+
+        Il répond :
+
+        <strong>« Touché ! »</strong>
+
+    </p>
+
+
+    <h3>Tour suivant du joueur 1</h3>
+
+    <p>
+
+        Le joueur 1 essaie une case voisine
+        pour chercher le reste du navire.
+
+    </p>
+
+    <p>
+
+        Si une autre case du même navire
+        est touchée, le joueur continue
+        à obtenir des informations
+        sur sa position.
+
+    </p>
+
+</div>
+
+
+
+<!-- =========================
+     FIN
+========================= -->
+
+<div class="bloc">
+
+    <h2>📌 17. Résumé des règles</h2>
+
+    <ul>
+
+        <li>
+            Chaque joueur possède une flotte cachée.
+        </li>
+
+        <li>
+            Les navires sont placés horizontalement
+            ou verticalement.
+        </li>
+
+        <li>
+            Chaque joueur tire à tour de rôle.
+        </li>
+
+        <li>
+            Un tir sans navire est « à l'eau ».
+        </li>
+
+        <li>
+            Un tir sur un navire est « touché ».
+        </li>
+
+        <li>
+            Toutes les cases d'un navire touchées
+            signifient que le navire est « coulé ».
+        </li>
+
+        <li>
+            Le premier joueur qui coule
+            toute la flotte adverse gagne.
+        </li>
+
+    </ul>
+
+</div>
+
+
+
+<a
+    class="retour"
+    href="index.html">
+
+    ← Retour à tous les jeux
+
+</a>
+
+
+</main>
+
+
+
+<footer>
+
+    © 2026 - Règles de jeux
+
+</footer>
+
+
+
+<script>
+
+function ouvrirMenu() {
+
+    let menu = document.getElementById("menu");
+
+
+    if (menu.style.display === "block") {
+
+        menu.style.display = "none";
+
+    }
+
+    else {
+
+        menu.style.display = "block";
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>

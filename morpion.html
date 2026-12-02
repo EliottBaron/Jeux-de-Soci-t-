@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Morpion - Règles de jeux</title>
+
+    <style>
+
+        :root {
+            --fond: #f3ead8;
+            --marron: #3b271c;
+            --marron-clair: #654936;
+            --creme: #fffaf0;
+            --dore: #c89b3c;
+            --dore-clair: #e4c77d;
+            --texte: #2b211b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--fond);
+            color: var(--texte);
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background-color: var(--marron);
+            color: white;
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .menu-bouton {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .menu-bouton span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background-color: white;
+            margin: 5px 0;
+            border-radius: 5px;
+        }
+
+        .menu {
+            display: none;
+            position: absolute;
+            right: 25px;
+            top: 70px;
+            background-color: var(--creme);
+            width: 190px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .menu a {
+            display: block;
+            padding: 14px 18px;
+            color: var(--texte);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .menu a:hover {
+            background-color: var(--dore-clair);
+        }
+
+        .contenu {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--marron);
+            font-size: 40px;
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            color: var(--marron);
+            font-size: 27px;
+            margin-top: 0;
+        }
+
+        h3 {
+            color: var(--marron-clair);
+            font-size: 21px;
+        }
+
+        p,
+        li {
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .bloc {
+            background-color: var(--creme);
+            padding: 28px;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .important {
+            border-left: 6px solid var(--dore);
+        }
+
+        .etape {
+            background-color: #f8efdf;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+
+        .numero {
+            color: var(--dore);
+            font-weight: bold;
+        }
+
+        .exemple {
+            background-color: white;
+            border: 2px solid var(--dore-clair);
+            padding: 18px;
+            margin-top: 15px;
+            border-radius: 10px;
+        }
+
+        .retour {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 13px 22px;
+            background-color: var(--marron);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .retour:hover {
+            background-color: var(--marron-clair);
+        }
+
+        footer {
+            margin-top: 50px;
+            background-color: var(--marron);
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media (max-width: 800px) {
+
+            h1 {
+                font-size: 32px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            p,
+            li {
+                font-size: 16px;
+            }
+
+            .contenu {
+                margin-top: 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <div class="logo">
+        🎲 Règles de jeux
+    </div>
+
+    <button
+        class="menu-bouton"
+        onclick="ouvrirMenu()">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </button>
+
+</header>
+
+
+
+<div class="menu" id="menu">
+
+    <a href="index.html">
+        Accueil
+    </a>
+
+    <a href="index.html#jeux">
+        Tous les jeux
+    </a>
+
+    <a href="a-propos.html">
+        À propos
+    </a>
+
+</div>
+
+
+
+<main class="contenu">
+
+
+<h1>❌⭕ Le Morpion</h1>
+
+
+
+<!-- BUT -->
+
+<div class="bloc">
+
+    <h2>🎯 1. But du jeu</h2>
+
+    <p>
+
+        Le Morpion est un jeu de stratégie
+        très simple qui se joue généralement
+        à deux joueurs.
+
+    </p>
+
+    <p>
+
+        Le but est d'être le premier joueur
+        à aligner <strong>trois de ses symboles</strong>
+        sur une même ligne.
+
+    </p>
+
+    <p>
+
+        L'alignement peut être :
+
+    </p>
+
+    <ul>
+
+        <li>horizontal ;</li>
+
+        <li>vertical ;</li>
+
+        <li>diagonal.</li>
+
+    </ul>
+
+</div>
+
+
+
+<!-- JOUEURS -->
+
+<div class="bloc">
+
+    <h2>👥 2. Nombre de joueurs</h2>
+
+    <p>
+
+        Le Morpion se joue à
+        <strong>2 joueurs</strong>.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            👤 Joueur 1 : <strong>X</strong>
+
+        </p>
+
+        <p>
+
+            👤 Joueur 2 : <strong>O</strong>
+
+        </p>
+
+    </div>
+
+    <p>
+
+        Les joueurs gardent le même symbole
+        pendant toute la partie.
+
+    </p>
+
+</div>
+
+
+
+<!-- MATERIEL -->
+
+<div class="bloc">
+
+    <h2>🧩 3. Matériel</h2>
+
+    <p>
+
+        Il faut simplement :
+
+    </p>
+
+    <ul>
+
+        <li>
+            une grille de <strong>3 × 3 cases</strong> ;
+        </li>
+
+        <li>
+            un moyen de placer les symboles X et O.
+        </li>
+
+    </ul>
+
+    <p>
+
+        Le jeu peut être joué sur du papier,
+        sur un tableau ou sur une grille numérique.
+
+    </p>
+
+</div>
+
+
+
+<!-- GRILLE -->
+
+<div class="bloc">
+
+    <h2>⬜ 4. La grille</h2>
+
+    <p>
+
+        La grille comporte
+        <strong>9 cases</strong>.
+
+    </p>
+
+    <p>
+
+        Elle est composée de trois lignes
+        et de trois colonnes.
+
+    </p>
+
+    <div class="exemple">
+
+        <p>
+            Exemple de grille vide :
+        </p>
+
+        <p>
+            ⬜ ⬜ ⬜
+        </p>
+
+        <p>
+            ⬜ ⬜ ⬜
+        </p>
+
+        <p>
+            ⬜ ⬜ ⬜
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- MISE EN PLACE -->
+
+<div class="bloc">
+
+    <h2>🏁 5. Mise en place</h2>
+
+    <p>
+
+        Au début de la partie,
+        toutes les cases sont vides.
+
+    </p>
+
+    <p>
+
+        Les deux joueurs choisissent
+        leur symbole.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            Joueur 1 → <strong>X</strong>
+
+        </p>
+
+        <p>
+
+            Joueur 2 → <strong>O</strong>
+
+        </p>
+
+    </div>
+
+    <p>
+
+        Le joueur qui possède X commence
+        généralement la partie.
+
+    </p>
+
+</div>
+
+
+
+<!-- DEROULEMENT -->
+
+<div class="bloc important">
+
+    <h2>🔄 6. Déroulement d'un tour</h2>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">1️⃣</span>
+
+            Le joueur regarde les cases encore libres.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">2️⃣</span>
+
+            Il choisit une case vide.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">3️⃣</span>
+
+            Il place son symbole dans cette case.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">4️⃣</span>
+
+            On vérifie s'il possède maintenant
+            trois symboles alignés.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">5️⃣</span>
+
+            Si personne n'a gagné,
+            le tour passe à l'autre joueur.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- PLACEMENT -->
+
+<div class="bloc">
+
+    <h2>✏️ 7. Où peut-on placer son symbole ?</h2>
+
+    <p>
+
+        Un joueur peut placer son symbole
+        dans <strong>n'importe quelle case vide</strong>.
+
+    </p>
+
+    <p>
+
+        Il ne peut pas placer son symbole
+        dans une case déjà occupée.
+
+    </p>
+
+    <div class="exemple">
+
+        <p>
+
+            Si une case contient déjà X,
+            le joueur O ne peut pas remplacer X
+            par O.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- LIGNES -->
+
+<div class="bloc">
+
+    <h2>📏 8. Les trois types d'alignement</h2>
+
+    <h3>➡️ Horizontal</h3>
+
+    <p>
+
+        Trois symboles identiques
+        sur une même ligne.
+
+    </p>
+
+    <div class="exemple">
+
+        <p>
+            X X X
+        </p>
+
+    </div>
+
+
+    <h3>⬇️ Vertical</h3>
+
+    <p>
+
+        Trois symboles identiques
+        dans une même colonne.
+
+    </p>
+
+    <div class="exemple">
+
+        <p>
+            X
+        </p>
+
+        <p>
+            X
+        </p>
+
+        <p>
+            X
+        </p>
+
+    </div>
+
+
+    <h3>↘️ Diagonal</h3>
+
+    <p>
+
+        Trois symboles identiques
+        en diagonale.
+
+    </p>
+
+    <div class="exemple">
+
+        <p>
+            X ⬜ ⬜
+        </p>
+
+        <p>
+            ⬜ X ⬜
+        </p>
+
+        <p>
+            ⬜ ⬜ X
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- VICTOIRE -->
+
+<div class="bloc important">
+
+    <h2>🏆 9. Comment gagner ?</h2>
+
+    <p>
+
+        Un joueur gagne immédiatement
+        lorsqu'il possède trois symboles
+        alignés.
+
+    </p>
+
+    <p>
+
+        Il n'est pas nécessaire de remplir
+        toute la grille.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            Exemple :
+
+        </p>
+
+        <p>
+
+            X X X
+
+        </p>
+
+        <p>
+
+            ⭕ ⬜ ⭕
+        </p>
+
+        <p>
+
+            ⬜ ⬜ ⬜
+
+        </p>
+
+        <p>
+
+            Les trois X sont alignés :
+            <strong>le joueur X gagne.</strong>
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- BLOCAGE -->
+
+<div class="bloc">
+
+    <h2>🛡️ 10. Bloquer l'adversaire</h2>
+
+    <p>
+
+        Un joueur peut essayer d'empêcher
+        son adversaire de gagner.
+
+    </p>
+
+    <p>
+
+        Par exemple, si l'adversaire possède
+        déjà deux symboles alignés et qu'une
+        troisième case permettrait de gagner,
+        le joueur peut occuper cette case.
+
+    </p>
+
+    <div class="exemple">
+
+        <p>
+
+            O O ⬜
+
+        </p>
+
+        <p>
+
+            X ⬜ ⬜
+
+        </p>
+
+        <p>
+
+            ⬜ X ⬜
+
+        </p>
+
+        <p>
+
+            Le joueur X peut jouer dans
+            la troisième case de la première ligne
+            pour empêcher O de compléter son alignement.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- CENTRE -->
+
+<div class="bloc">
+
+    <h2>🎯 11. La case centrale</h2>
+
+    <p>
+
+        La case centrale appartient
+        aux possibilités normales de jeu.
+
+    </p>
+
+    <p>
+
+        Elle peut être utilisée pour créer
+        des alignements horizontaux,
+        verticaux ou diagonaux.
+
+    </p>
+
+    <p>
+
+        Elle peut également participer
+        à plusieurs lignes différentes.
+
+    </p>
+
+</div>
+
+
+
+<!-- DOUBLE MENACE -->
+
+<div class="bloc important">
+
+    <h2>⚡ 12. Créer une double menace</h2>
+
+    <p>
+
+        Une situation intéressante apparaît
+        lorsqu'un joueur crée deux possibilités
+        différentes de gagner au prochain tour.
+
+    </p>
+
+    <p>
+
+        L'adversaire ne peut alors généralement
+        bloquer qu'une seule des deux possibilités.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            Le joueur prépare donc deux
+            alignements presque terminés.
+
+        </p>
+
+        <p>
+
+            Au tour suivant, il pourra compléter
+            l'un des deux.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- MATCH NUL -->
+
+<div class="bloc important">
+
+    <h2>🤝 13. Match nul</h2>
+
+    <p>
+
+        Si les neuf cases sont occupées
+        et qu'aucun joueur n'a réussi
+        à aligner trois symboles,
+        la partie est nulle.
+
+    </p>
+
+    <div class="etape">
+
+        <p>
+
+            Il n'y a alors aucun gagnant
+            pour cette partie.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- FIN DE PARTIE -->
+
+<div class="bloc">
+
+    <h2>🏁 14. Quand la partie s'arrête-t-elle ?</h2>
+
+    <p>
+
+        La partie s'arrête dès qu'une
+        des deux situations suivantes arrive :
+
+    </p>
+
+    <ol>
+
+        <li>
+            un joueur réussit un alignement
+            de trois symboles ;
+        </li>
+
+        <li>
+            les neuf cases sont remplies
+            sans alignement gagnant.
+        </li>
+
+    </ol>
+
+</div>
+
+
+
+<!-- EXEMPLE COMPLET -->
+
+<div class="bloc important">
+
+    <h2>🎮 15. Exemple d'une partie</h2>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">Tour 1 :</span>
+
+            X place son symbole au centre.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">Tour 2 :</span>
+
+            O place son symbole dans un coin.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            <span class="numero">Tour 3 :</span>
+
+            X choisit une autre case.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            Les joueurs continuent
+            d'alterner leurs tours.
+
+        </p>
+
+    </div>
+
+    <div class="etape">
+
+        <p>
+
+            Dès qu'un joueur obtient
+            trois symboles alignés,
+            la partie s'arrête immédiatement.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- CAS PARTICULIERS -->
+
+<div class="bloc">
+
+    <h2>⚠️ 16. Cas particuliers</h2>
+
+    <ul>
+
+        <li>
+            Une case occupée ne peut pas
+            être utilisée une deuxième fois.
+        </li>
+
+        <li>
+            Un joueur ne peut pas déplacer
+            un symbole déjà placé.
+        </li>
+
+        <li>
+            Les symboles restent sur la grille
+            jusqu'à la fin de la partie.
+        </li>
+
+        <li>
+            Dès qu'un alignement gagnant
+            apparaît, la partie est terminée.
+        </li>
+
+        <li>
+            Si toute la grille est remplie
+            sans alignement, la partie est nulle.
+        </li>
+
+    </ul>
+
+</div>
+
+
+
+<!-- RESUME -->
+
+<div class="bloc important">
+
+    <h2>📌 17. Résumé des règles</h2>
+
+    <ol>
+
+        <li>
+            Le jeu se joue à deux.
+        </li>
+
+        <li>
+            Un joueur utilise X et l'autre O.
+        </li>
+
+        <li>
+            La grille possède 9 cases.
+        </li>
+
+        <li>
+            X commence généralement.
+        </li>
+
+        <li>
+            Chaque joueur place un symbole
+            dans une case vide à son tour.
+        </li>
+
+        <li>
+            Les symboles ne peuvent pas
+            être déplacés.
+        </li>
+
+        <li>
+            Le premier à aligner trois symboles
+            gagne.
+        </li>
+
+        <li>
+            L'alignement peut être horizontal,
+            vertical ou diagonal.
+        </li>
+
+        <li>
+            Si toutes les cases sont remplies
+            sans alignement, la partie est nulle.
+        </li>
+
+    </ol>
+
+</div>
+
+
+
+<a
+    class="retour"
+    href="index.html">
+
+    ← Retour à tous les jeux
+
+</a>
+
+
+</main>
+
+
+
+<footer>
+
+    © 2026 - Règles de jeux
+
+</footer>
+
+
+
+<script>
+
+function ouvrirMenu() {
+
+    let menu = document.getElementById("menu");
+
+    if (menu.style.display === "block") {
+
+        menu.style.display = "none";
+
+    }
+
+    else {
+
+        menu.style.display = "block";
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>

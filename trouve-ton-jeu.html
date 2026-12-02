@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Trouve ton jeu</title>
+
+    <style>
+        body {
+            background-color: #f3ead8;
+            font-family: Arial, sans-serif;
+            color: #2b211b;
+            margin: 0;
+        }
+
+        header {
+            background-color: #3b271c;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            margin: 0;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .question {
+            background-color: #fffaf0;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .question h2 {
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            background-color: #f3ead8;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        label:hover {
+            background-color: #e4c77d;
+        }
+
+        input {
+            margin-right: 10px;
+        }
+
+        button {
+            display: block;
+            margin: 30px auto;
+            padding: 15px 30px;
+            background-color: #c89b3c;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #96705A;
+        }
+
+        #resultat {
+            display: none;
+            background-color: #fffaf0;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        #resultat h2 {
+            color: #654936;
+        }
+
+        .jeu {
+            font-size: 28px;
+            font-weight: bold;
+            color: #c89b3c;
+        }
+
+        .lien {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 20px;
+            background-color: #3b271c;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🎲 Trouve ton jeu</h1>
+        <p>Réponds aux questions et découvre le jeu qui te correspond !</p>
+    </header>
+
+    <main>
+
+        <div class="question">
+            <h2>1. Combien êtes-vous ?</h2>
+
+            <label>
+                <input type="radio" name="q1" value="2">
+                2 joueurs
+            </label>
+
+            <label>
+                <input type="radio" name="q1" value="4">
+                3 à 4 joueurs
+            </label>
+
+            <label>
+                <input type="radio" name="q1" value="6">
+                5 joueurs ou plus
+            </label>
+        </div>
+
+
+        <div class="question">
+            <h2>2. Combien de temps voulez-vous jouer ?</h2>
+
+            <label>
+                <input type="radio" name="q2" value="rapide">
+                Moins de 15 minutes
+            </label>
+
+            <label>
+                <input type="radio" name="q2" value="moyen">
+                15 à 45 minutes
+            </label>
+
+            <label>
+                <input type="radio" name="q2" value="long">
+                Plus de 45 minutes
+            </label>
+        </div>
+
+
+        <div class="question">
+            <h2>3. Vous préférez quel type de jeu ?</h2>
+
+            <label>
+                <input type="radio" name="q3" value="strategie">
+                🧠 Stratégie
+            </label>
+
+            <label>
+                <input type="radio" name="q3" value="hasard">
+                🎲 Hasard
+            </label>
+
+            <label>
+                <input type="radio" name="q3" value="ambiance">
+                😂 Ambiance
+            </label>
+        </div>
+
+
+        <div class="question">
+            <h2>4. Vous aimez réfléchir ?</h2>
+
+            <label>
+                <input type="radio" name="q4" value="beaucoup">
+                🧠 Beaucoup
+            </label>
+
+            <label>
+                <input type="radio" name="q4" value="unpeu">
+                🤔 Un peu
+            </label>
+
+            <label>
+                <input type="radio" name="q4" value="non">
+                😎 Pas vraiment
+            </label>
+        </div>
+
+
+        <div class="question">
+            <h2>5. Quel matériel préférez-vous ?</h2>
+
+            <label>
+                <input type="radio" name="q5" value="cartes">
+                🃏 Cartes
+            </label>
+
+            <label>
+                <input type="radio" name="q5" value="plateau">
+                🎲 Plateau
+            </label>
+
+            <label>
+                <input type="radio" name="q5" value="pions">
+                ♟️ Pions
+            </label>
+        </div>
+
+
+        <div class="question">
+            <h2>6. Vous voulez jouer plutôt...</h2>
+
+            <label>
+                <input type="radio" name="q6" value="calme">
+                😌 Tranquillement
+            </label>
+
+            <label>
+                <input type="radio" name="q6" value="rapide">
+                ⚡ Rapidement
+            </label>
+
+            <label>
+                <input type="radio" name="q6" value="competitif">
+                🏆 En compétition
+            </label>
+        </div>
+
+
+        <div class="question">
+            <h2>7. Quel niveau de difficulté voulez-vous ?</h2>
+
+            <label>
+                <input type="radio" name="q7" value="facile">
+                🟢 Facile
+            </label>
+
+            <label>
+                <input type="radio" name="q7" value="moyen">
+                🟡 Moyen
+            </label>
+
+            <label>
+                <input type="radio" name="q7" value="difficile">
+                🔴 Difficile
+            </label>
+        </div>
+
+
+        <div class="question">
+            <h2>8. Vous aimez la chance ?</h2>
+
+            <label>
+                <input type="radio" name="q8" value="oui">
+                🎲 Oui
+            </label>
+
+            <label>
+                <input type="radio" name="q8" value="unpeu">
+                🤏 Un peu
+            </label>
+
+            <label>
+                <input type="radio" name="q8" value="non">
+                ❌ Non
+            </label>
+        </div>
+
+
+        <div class="question">
+            <h2>9. Vous voulez pouvoir jouer souvent au même jeu ?</h2>
+
+            <label>
+                <input type="radio" name="q9" value="oui">
+                🔥 Oui
+            </label>
+
+            <label>
+                <input type="radio" name="q9" value="peutetre">
+                🤔 Peut-être
+            </label>
+
+            <label>
+                <input type="radio" name="q9" value="non">
+                🆕 Non, je veux changer
+            </label>
+        </div>
+
+
+        <div class="question">
+            <h2>10. Quel style vous attire le plus ?</h2>
+
+            <label>
+                <input type="radio" name="q10" value="reflexion">
+                ♟️ Réflexion
+            </label>
+
+            <label>
+                <input type="radio" name="q10" value="fun">
+                😂 Fun
+            </label>
+
+            <label>
+                <input type="radio" name="q10" value="cartes">
+                🃏 Cartes
+            </label>
+        </div>
+
+
+        <button onclick="trouverJeu()">
+            🎯 Trouver mon jeu
+        </button>
+
+
+        <div id="resultat">
+
+            <h2>🎉 Ton jeu recommandé :</h2>
+
+            <div id="nomJeu" class="jeu"></div>
+
+            <p id="description"></p>
+
+            <a id="lienJeu" class="lien" href="#">
+                📖 Voir les règles
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <script>
+
+        function trouverJeu() {
+
+            let reponses = document.querySelectorAll("input:checked");
+
+            if (reponses.length < 10) {
+                alert("⚠️ Réponds à toutes les questions !");
+                return;
+            }
+
+
+            let scores = {
+
+                "6 qui prend !": 0,
+                "Bataille": 0,
+                "Bataille navale": 0,
+                "Belote": 0,
+                "Dames": 0,
+                "Dixit": 0,
+                "Échecs": 0,
+                "Jeu de l'Oie": 0,
+                "Morpion": 0,
+                "Othello": 0,
+                "Puissance 4": 0,
+                "Rami": 0,
+                "Tarot": 0,
+                "Uno": 0,
+                "Yams": 0
+
+            };
+
+
+            let joueurs = document.querySelector('input[name="q1"]:checked').value;
+            let temps = document.querySelector('input[name="q2"]:checked').value;
+            let type = document.querySelector('input[name="q3"]:checked').value;
+            let reflexion = document.querySelector('input[name="q4"]:checked').value;
+            let materiel = document.querySelector('input[name="q5"]:checked').value;
+            let rythme = document.querySelector('input[name="q6"]:checked').value;
+            let difficulte = document.querySelector('input[name="q7"]:checked').value;
+            let chance = document.querySelector('input[name="q8"]:checked').value;
+            let rejouer = document.querySelector('input[name="q9"]:checked').value;
+            let style = document.querySelector('input[name="q10"]:checked').value;
+
+
+            if (joueurs == "2") {
+                scores["Échecs"] += 3;
+                scores["Dames"] += 3;
+                scores["Morpion"] += 3;
+                scores["Puissance 4"] += 2;
+                scores["Bataille navale"] += 2;
+                scores["Othello"] += 3;
+            }
+
+            if (joueurs == "4") {
+                scores["Uno"] += 3;
+                scores["Belote"] += 3;
+                scores["Rami"] += 3;
+                scores["Dixit"] += 2;
+                scores["Tarot"] += 3;
+            }
+
+            if (joueurs == "6") {
+                scores["Uno"] += 3;
+                scores["6 qui prend !"] += 3;
+                scores["Bataille"] += 2;
+                scores["Dixit"] += 3;
+                scores["Jeu de l'Oie"] += 2;
+            }
+
+
+            if (temps == "rapide") {
+                scores["Morpion"] += 3;
+                scores["Bataille"] += 3;
+                scores["Uno"] += 3;
+                scores["Puissance 4"] += 2;
+            }
+
+            if (temps == "moyen") {
+                scores["6 qui prend !"] += 3;
+                scores["Dames"] += 2;
+                scores["Othello"] += 3;
+                scores["Rami"] += 3;
+                scores["Yams"] += 3;
+            }
+
+            if (temps == "long") {
+                scores["Échecs"] += 3;
+                scores["Tarot"] += 3;
+                scores["Belote"] += 2;
+                scores["Bataille navale"] += 2;
+            }
+
+
+            if (type == "strategie") {
+                scores["Échecs"] += 4;
+                scores["Dames"] += 4;
+                scores["Othello"] += 4;
+                scores["Puissance 4"] += 3;
+                scores["Bataille navale"] += 2;
+            }
+
+            if (type == "hasard") {
+                scores["Yams"] += 4;
+                scores["Jeu de l'Oie"] += 4;
+                scores["Bataille"] += 4;
+                scores["Uno"] += 3;
+            }
+
+            if (type == "ambiance") {
+                scores["Dixit"] += 4;
+                scores["Uno"] += 3;
+                scores["6 qui prend !"] += 3;
+            }
+
+
+            if (reflexion == "beaucoup") {
+                scores["Échecs"] += 4;
+                scores["Dames"] += 3;
+                scores["Othello"] += 4;
+                scores["Bataille navale"] += 3;
+            }
+
+            if (reflexion == "unpeu") {
+                scores["6 qui prend !"] += 3;
+                scores["Rami"] += 2;
+                scores["Puissance 4"] += 2;
+            }
+
+            if (reflexion == "non") {
+                scores["Uno"] += 3;
+                scores["Bataille"] += 3;
+                scores["Jeu de l'Oie"] += 3;
+            }
+
+
+            if (materiel == "cartes") {
+                scores["Uno"] += 4;
+                scores["Rami"] += 4;
+                scores["Belote"] += 4;
+                scores["Tarot"] += 4;
+                scores["6 qui prend !"] += 4;
+            }
+
+            if (materiel == "plateau") {
+                scores["Dixit"] += 2;
+                scores["Jeu de l'Oie"] += 4;
+                scores["Bataille navale"] += 3;
+            }
+
+            if (materiel == "pions") {
+                scores["Échecs"] += 4;
+                scores["Dames"] += 4;
+                scores["Othello"] += 4;
+                scores["Puissance 4"] += 4;
+                scores["Morpion"] += 3;
+            }
+
+
+            if (rythme == "rapide") {
+                scores["Uno"] += 3;
+                scores["Bataille"] += 3;
+                scores["Morpion"] += 3;
+            }
+
+            if (rythme == "competitif") {
+                scores["Échecs"] += 3;
+                scores["Dames"] += 3;
+                scores["Puissance 4"] += 3;
+                scores["Othello"] += 3;
+            }
+
+
+            if (difficulte == "facile") {
+                scores["Uno"] += 3;
+                scores["Bataille"] += 3;
+                scores["Morpion"] += 3;
+                scores["Jeu de l'Oie"] += 3;
+            }
+
+            if (difficulte == "moyen") {
+                scores["6 qui prend !"] += 3;
+                scores["Rami"] += 3;
+                scores["Yams"] += 3;
+                scores["Dixit"] += 3;
+            }
+
+            if (difficulte == "difficile") {
+                scores["Échecs"] += 4;
+                scores["Dames"] += 3;
+                scores["Tarot"] += 3;
+                scores["Othello"] += 4;
+            }
+
+
+            if (chance == "oui") {
+                scores["Yams"] += 4;
+                scores["Bataille"] += 4;
+                scores["Jeu de l'Oie"] += 4;
+                scores["Uno"] += 3;
+            }
+
+            if (chance == "non") {
+                scores["Échecs"] += 3;
+                scores["Dames"] += 3;
+                scores["Othello"] += 3;
+            }
+
+
+            if (rejouer == "oui") {
+                scores["Échecs"] += 2;
+                scores["Uno"] += 3;
+                scores["Dames"] += 2;
+                scores["6 qui prend !"] += 3;
+            }
+
+
+            if (style == "reflexion") {
+                scores["Échecs"] += 4;
+                scores["Dames"] += 4;
+                scores["Othello"] += 4;
+            }
+
+            if (style == "fun") {
+                scores["Uno"] += 4;
+                scores["Dixit"] += 4;
+                scores["6 qui prend !"] += 3;
+            }
+
+            if (style == "cartes") {
+                scores["Rami"] += 4;
+                scores["Belote"] += 4;
+                scores["Tarot"] += 4;
+            }
+
+
+            let meilleurJeu = "";
+            let meilleurScore = -1;
+
+            for (let jeu in scores) {
+
+                if (scores[jeu] > meilleurScore) {
+
+                    meilleurScore = scores[jeu];
+                    meilleurJeu = jeu;
+
+                }
+
+            }
+
+
+            let descriptions = {
+
+                "6 qui prend !":
+                    "Un jeu de cartes rapide, simple et plein de surprises.",
+
+                "Bataille":
+                    "Un jeu très simple basé principalement sur le hasard.",
+
+                "Bataille navale":
+                    "Un duel stratégique où vous devez trouver les navires adverses.",
+
+                "Belote":
+                    "Un jeu de cartes stratégique idéal pour jouer en équipe.",
+
+                "Dames":
+                    "Un jeu de stratégie où chaque déplacement compte.",
+
+                "Dixit":
+                    "Un jeu créatif et amusant basé sur les images et l'imagination.",
+
+                "Échecs":
+                    "Un grand classique de stratégie où chaque décision peut changer la partie.",
+
+                "Jeu de l'Oie":
+                    "Un jeu familial simple où le hasard joue un rôle important.",
+
+                "Morpion":
+                    "Un petit jeu rapide et stratégique à deux joueurs.",
+
+                "Othello":
+                    "Un jeu de stratégie où vous devez retourner les pions adverses.",
+
+                "Puissance 4":
+                    "Un jeu rapide où vous devez aligner quatre pions.",
+
+                "Rami":
+                    "Un jeu de cartes où vous devez créer des combinaisons.",
+
+                "Tarot":
+                    "Un jeu de cartes stratégique avec des enchères et des atouts.",
+
+                "Uno":
+                    "Un jeu de cartes rapide, simple et amusant.",
+
+                "Yams":
+                    "Un jeu de dés où vous essayez de réaliser les meilleures combinaisons."
+
+            };
+
+
+            let liens = {
+
+                "6 qui prend !": "6-qui-prend.html",
+                "Bataille": "bataille.html",
+                "Bataille navale": "bataille-navale.html",
+                "Belote": "belote.html",
+                "Dames": "dames.html",
+                "Dixit": "dixit.html",
+                "Échecs": "echecs.html",
+                "Jeu de l'Oie": "jeu-de-loie.html",
+                "Morpion": "morpion.html",
+                "Othello": "othello.html",
+                "Puissance 4": "puissance-4.html",
+                "Rami": "rami.html",
+                "Tarot": "tarot.html",
+                "Uno": "uno.html",
+                "Yams": "yams.html"
+
+            };
+
+
+            document.getElementById("nomJeu").textContent = meilleurJeu;
+
+            document.getElementById("description").textContent =
+                descriptions[meilleurJeu];
+
+            document.getElementById("lienJeu").href =
+                liens[meilleurJeu];
+
+            document.getElementById("resultat").style.display = "block";
+
+            document.getElementById("resultat").scrollIntoView({
+                behavior: "smooth"
+            });
+
+        }
+
+    </script>
+
+</body>
+
+</html>
