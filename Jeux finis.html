@@ -1,0 +1,526 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nos jeux de société</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f0e9;
+    color: #33271f;
+}
+
+header {
+    background: #96705A;
+    color: white;
+    padding: 30px 7%;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #f2e7dc;
+}
+
+nav {
+    background: #fff;
+    padding: 17px 7%;
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 8px #0000000c;
+}
+
+nav a {
+    text-decoration: none;
+    color: #684832;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #b77c50;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.intro {
+    margin-bottom: 30px;
+}
+
+.intro h2 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.search {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #d6c5b7;
+    border-radius: 12px;
+    font-size: 16px;
+    margin-bottom: 20px;
+    outline-color: #96705A;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.filters button {
+    border: none;
+    padding: 11px 18px;
+    border-radius: 20px;
+    background: #e8ded3;
+    color: #60432e;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.filters button.active,
+.filters button:hover {
+    background: #96705A;
+    color: white;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: 0.2s;
+    box-shadow: 0 4px 15px #0000000b;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px #00000017;
+}
+
+.card-top {
+    background: #e8ded3;
+    height: 145px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 65px;
+}
+
+.card-content {
+    padding: 19px;
+}
+
+.card h3 {
+    font-size: 21px;
+    margin-bottom: 9px;
+}
+
+.description {
+    color: #77685d;
+    font-size: 14px;
+    line-height: 1.5;
+    min-height: 43px;
+}
+
+.info {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 17px 0;
+    color: #80634f;
+    font-size: 13px;
+}
+
+.card-bottom {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.rules {
+    flex: 1;
+    background: #96705A;
+    color: white;
+    padding: 12px;
+    border-radius: 9px;
+    text-align: center;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.rules:hover {
+    background: #76523e;
+}
+
+.favorite {
+    background: #f1e8df;
+    border: none;
+    border-radius: 9px;
+    padding: 11px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.favorite.selected {
+    background: #f8dfb5;
+}
+
+.empty {
+    text-align: center;
+    padding: 50px;
+    color: #80634f;
+    display: none;
+}
+
+footer {
+    background: #96705A;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 60px;
+}
+
+@media(max-width:600px) {
+    header h1 {
+        font-size: 25px;
+    }
+
+    .container {
+        margin-top: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎲 Nos jeux de société</h1>
+    <p>Découvre nos jeux, trouve tes préférés et apprends leurs règles.</p>
+</header>
+
+<nav>
+    <a href="index.html">Accueil</a>
+    <a href="Jeux%20finis.html">Les jeux</a>
+    <a href="trouve-ton-jeu.html">Trouve ton jeu</a>
+    <a href="a-propos.html">À propos</a>
+</nav>
+
+<main class="container">
+
+    <section class="intro">
+        <h2>Explore notre collection</h2>
+        <p>Retrouve les jeux de société et découvre leurs règles.</p>
+    </section>
+
+    <input
+        type="text"
+        id="search"
+        class="search"
+        placeholder="🔎 Rechercher un jeu..."
+    >
+
+    <div class="filters">
+        <button class="active" data-filter="all">Tous les jeux</button>
+        <button data-filter="strategie">Stratégie</button>
+        <button data-filter="cartes">Cartes</button>
+        <button data-filter="ambiance">Ambiance</button>
+        <button data-filter="classique">Classiques</button>
+        <button data-filter="favoris">⭐ Mes favoris</button>
+    </div>
+
+    <div class="grid" id="gameGrid"></div>
+
+    <div class="empty" id="empty">
+        <h2>Aucun jeu trouvé</h2>
+        <p>Essaie une autre recherche.</p>
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2026 - Nos jeux de société</p>
+</footer>
+
+<script>
+const games = [
+    {
+        name: "6 qui prend !",
+        emoji: "🐂",
+        category: "cartes",
+        players: "2 à 10 joueurs",
+        duration: "45 min",
+        description: "Un jeu de cartes où il faut éviter de récupérer des pénalités.",
+        link: "6quiprend.html"
+    },
+    {
+        name: "Bataille",
+        emoji: "🃏",
+        category: "cartes",
+        players: "2 joueurs",
+        duration: "15 min",
+        description: "Un jeu de cartes classique basé sur la comparaison des valeurs.",
+        link: "bataille.html"
+    },
+    {
+        name: "Bataille navale",
+        emoji: "🚢",
+        category: "strategie",
+        players: "2 joueurs",
+        duration: "20 min",
+        description: "Localise les bateaux de ton adversaire avant qu'il trouve les tiens.",
+        link: "bataillenavale.html"
+    },
+    {
+        name: "Belote",
+        emoji: "♠️",
+        category: "cartes",
+        players: "4 joueurs",
+        duration: "30 min",
+        description: "Un jeu de cartes en équipes où la stratégie est essentielle.",
+        link: "belote.html"
+    },
+    {
+        name: "Dames",
+        emoji: "⚫",
+        category: "strategie",
+        players: "2 joueurs",
+        duration: "20 min",
+        description: "Déplace tes pions et capture ceux de ton adversaire.",
+        link: "dames.html"
+    },
+    {
+        name: "Dixit",
+        emoji: "🎨",
+        category: "ambiance",
+        players: "3 à 8 joueurs",
+        duration: "30 min",
+        description: "Fais deviner des images grâce à des indices créatifs.",
+        link: "dixit.html"
+    },
+    {
+        name: "Échecs",
+        emoji: "♟️",
+        category: "strategie",
+        players: "2 joueurs",
+        duration: "30 min",
+        description: "Un jeu de réflexion où chaque pièce possède ses propres mouvements.",
+        link: "echecs.html"
+    },
+    {
+        name: "Jeu de l'Oie",
+        emoji: "🪿",
+        category: "classique",
+        players: "2 à 6 joueurs",
+        duration: "30 min",
+        description: "Avance sur le plateau et évite les cases pièges.",
+        link: "jeudeloie.html"
+    },
+    {
+        name: "Morpion",
+        emoji: "⭕",
+        category: "classique",
+        players: "2 joueurs",
+        duration: "5 min",
+        description: "Aligne trois symboles avant ton adversaire.",
+        link: "morpion.html"
+    },
+    {
+        name: "Othello",
+        emoji: "⚪",
+        category: "strategie",
+        players: "2 joueurs",
+        duration: "20 min",
+        description: "Retourne les pions adverses pour dominer le plateau.",
+        link: "othello.html"
+    },
+    {
+        name: "Puissance 4",
+        emoji: "🔴",
+        category: "classique",
+        players: "2 joueurs",
+        duration: "15 min",
+        description: "Aligne quatre jetons de ta couleur horizontalement, verticalement ou en diagonale.",
+        link: "puissance4.html"
+    },
+    {
+        name: "Rami",
+        emoji: "🂡",
+        category: "cartes",
+        players: "2 à 4 joueurs",
+        duration: "30 min",
+        description: "Forme des combinaisons de cartes pour gagner.",
+        link: "rami.html"
+    },
+    {
+        name: "Tarot",
+        emoji: "🔮",
+        category: "cartes",
+        players: "3 à 5 joueurs",
+        duration: "45 min",
+        description: "Un jeu de cartes où les plis et les annonces sont importants.",
+        link: "tarot.html"
+    },
+    {
+        name: "Uno",
+        emoji: "🟥",
+        category: "cartes",
+        players: "2 à 10 joueurs",
+        duration: "20 min",
+        description: "Débarrasse-toi de toutes tes cartes avant les autres.",
+        link: "uno.html"
+    },
+    {
+        name: "Yams",
+        emoji: "🎲",
+        category: "classique",
+        players: "1 joueur ou plus",
+        duration: "20 min",
+        description: "Lance les dés et réalise les meilleures combinaisons.",
+        link: "yams.html"
+    }
+];
+
+const grid = document.getElementById("gameGrid");
+const search = document.getElementById("search");
+const empty = document.getElementById("empty");
+
+let currentFilter = "all";
+
+let favorites = JSON.parse(
+    localStorage.getItem("mesFavoris") || "[]"
+);
+
+function displayGames() {
+
+    const text = search.value.toLowerCase();
+
+    const filtered = games.filter(game => {
+
+        const matchesSearch =
+            game.name.toLowerCase().includes(text) ||
+            game.description.toLowerCase().includes(text);
+
+        const matchesCategory =
+            currentFilter === "all" ||
+            (currentFilter === "favoris"
+                ? favorites.includes(game.name)
+                : game.category === currentFilter);
+
+        return matchesSearch && matchesCategory;
+    });
+
+    grid.innerHTML = "";
+
+    empty.style.display =
+        filtered.length === 0 ? "block" : "none";
+
+    filtered.forEach(game => {
+
+        const isFavorite = favorites.includes(game.name);
+
+        const card = document.createElement("article");
+        card.className = "card";
+
+        card.innerHTML = `
+            <div class="card-top">${game.emoji}</div>
+
+            <div class="card-content">
+
+                <h3>${game.name}</h3>
+
+                <p class="description">
+                    ${game.description}
+                </p>
+
+                <div class="info">
+                    <span>👥 ${game.players}</span>
+                    <span>⏱️ ${game.duration}</span>
+                </div>
+
+                <div class="card-bottom">
+                    <a class="rules" href="${game.link}">
+                        Voir les règles →
+                    </a>
+
+                    <button
+                        class="favorite ${isFavorite ? "selected" : ""}"
+                        aria-label="Ajouter aux favoris"
+                        title="Ajouter aux favoris"
+                    >
+                        ${isFavorite ? "⭐" : "☆"}
+                    </button>
+                </div>
+
+            </div>
+        `;
+
+        card.querySelector(".favorite").addEventListener(
+            "click", () => toggleFavorite(game.name)
+        );
+
+        grid.appendChild(card);
+    });
+}
+
+function toggleFavorite(name) {
+
+    if (favorites.includes(name)) {
+        favorites = favorites.filter(item => item !== name);
+    } else {
+        favorites.push(name);
+    }
+
+    localStorage.setItem(
+        "mesFavoris",
+        JSON.stringify(favorites)
+    );
+
+    displayGames();
+}
+
+search.addEventListener("input", displayGames);
+
+document.querySelectorAll(".filters button").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        document.querySelectorAll(".filters button")
+            .forEach(btn => btn.classList.remove("active"));
+
+        button.classList.add("active");
+
+        currentFilter = button.dataset.filter;
+
+        displayGames();
+    });
+});
+
+displayGames();
+</script>
+
+</body>
+</html>
